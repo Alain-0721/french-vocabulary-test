@@ -1,5 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {Upload,FileSpreadsheet,CheckCircle2,AlertCircle,X,ArrowRight,BookOpen,Download,Copy,ChevronRight,Info} from 'lucide-react';
+import {ChoiceMenu} from './choice-menu.jsx';
 import {readVocabularyFile,VOCABULARY_FIELDS,blankCSVTemplate,sameVocabulary} from './vocabulary-import.js';
 import {AI_VOCABULARY_PROMPT,GUIDE_STEPS,guideMarkdown,downloadText} from './vocabulary-guide.js';
 
@@ -26,7 +27,7 @@ export function ImportVocabulary({books,defaultTarget='',storageError,close,onIm
   const ref=useRef(null),fileRef=useRef(null),ticket=useRef(0),closeRef=useRef(close);closeRef.current=close;
   const duplicate=result&&books.find(b=>b.bank&&sameVocabulary(b.bank,result.entries));
   useEffect(()=>{const previous=document.activeElement,overflow=document.body.style.overflow;document.body.style.overflow='hidden';ref.current.querySelector('button')?.focus();
-    function keys(e){if(e.key==='Escape')closeRef.current();if(e.key==='Tab'){const els=[...ref.current.querySelectorAll('button,input,select,a,textarea')].filter(el=>!el.disabled&&el.getClientRects().length);if(e.shiftKey&&document.activeElement===els[0]){e.preventDefault();els.at(-1)?.focus();}else if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0]?.focus();}}}
+    function keys(e){if(e.defaultPrevented||!ref.current)return;if(e.key==='Escape')closeRef.current();if(e.key==='Tab'){const els=[...ref.current.querySelectorAll('button,input,a,textarea')].filter(el=>!el.disabled&&el.getClientRects().length&&!el.closest('.choice-popup'));if(e.shiftKey&&document.activeElement===els[0]){e.preventDefault();els.at(-1)?.focus();}else if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0]?.focus();}}}
     window.addEventListener('keydown',keys);return()=>{ticket.current++;window.removeEventListener('keydown',keys);document.body.style.overflow=overflow;previous?.focus();};
   },[]);
   async function select(file){const current=++ticket.current;setError(null);setResult(null);setBusy(true);
@@ -45,8 +46,20 @@ export function ImportVocabulary({books,defaultTarget='',storageError,close,onIm
     {result?<form onSubmit={confirm}>
       {duplicate&&<div className="vi-message"><BookOpen size={17}/><span>这份词库已存在于“{duplicate.name}”。确认后将打开已有课本，保留已有自评与进度。</span></div>}
       <div className="vi-success"><CheckCircle2 size={17}/><strong>核心字段检查通过</strong><span>内容请对照原书核实</span></div><div className="vi-counts">{[['词条',result.summary.words],['单元',result.summary.units],['Part',result.summary.parts],['主题',result.summary.themes]].map(([label,n])=><div key={label}><strong>{n.toLocaleString()}</strong><span>{label}</span></div>)}</div>
-      <label>导入到<select value={target} onChange={e=>targetChange(e.target.value)}><option value="">创建新课本</option>{books.filter(b=>!b.bank).map(b=><option key={b.id} value={b.id}>{b.name} · {b.level}</option>)}</select></label>
-      <div className="vi-book-fields"><label>课本名称<input required maxLength={48} value={name} onChange={e=>setName(e.target.value)} readOnly={!!target}/></label><label>级别<select value={level} disabled={!!target} onChange={e=>setLevel(e.target.value)}>{['A1','A2','B1','B2','C1','C2','自由'].map(l=><option key={l}>{l}</option>)}</select></label><label>版本 / 年份<input maxLength={36} value={edition} onChange={e=>setEdition(e.target.value)}/></label></div>
+      <div className="choice-field">
+        <span>导入到</span>
+        <ChoiceMenu presentation="dropdown" label="导入到" value={target} onChange={value=>{if(value!==target)targetChange(value);}}
+          options={[{value:'',label:'创建新课本'},...books.filter(b=>!b.bank).map(b=>({value:b.id,label:`${b.name} · ${b.level}`}))]} />
+      </div>
+      <div className="vi-book-fields">
+        <label>课本名称<input required maxLength={48} value={name} onChange={e=>setName(e.target.value)} readOnly={!!target}/></label>
+        <div className="choice-field">
+          <span>级别</span>
+          <ChoiceMenu presentation="dropdown" label="词库级别" value={level} disabled={!!target} onChange={setLevel}
+            options={['A1','A2','B1','B2','C1','C2','自由'].map(value=>({value,label:value}))} />
+        </div>
+        <label>版本 / 年份<input maxLength={36} value={edition} onChange={e=>setEdition(e.target.value)}/></label>
+      </div>
       <div className="vi-sample"><strong>词条预览 <span>前 3 条</span></strong>{result.entries.slice(0,3).map(e=><div key={e.id}><span><b lang="fr">{e.fr}</b><small>U{e.unite} · P{e.partie} · {e.group}</small></span><span>{e.zh}</span></div>)}</div>
       {result.warnings.length>0&&<details className="vi-warnings"><summary><Info size={15}/>{result.warnings.length} 项建议核对<ChevronRight size={14}/></summary><ul>{result.warnings.map(w=><li key={w}>{w}</li>)}</ul></details>}
       {!production&&<label className="vi-remember"><input type="checkbox" checked={remember} disabled={!!storageError} onChange={e=>setRemember(e.target.checked)}/><span>记住导入词库<small>仅本浏览器保存；预览检测进度刷新后重置。</small></span></label>}

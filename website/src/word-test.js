@@ -1,4 +1,5 @@
 // Objective vocabulary tests use the selected book only. Self-ratings remain independent.
+import {addTestGrowth,testGrowthLedger,restoreTestGrowth} from './word-test-growth.js';
 export const TEST_SOURCES = ['study','daily','mistakes'];
 const normalize = s => s.normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase();
 const validDate = at => typeof at === 'string' && Number.isFinite(Date.parse(at));
@@ -50,10 +51,12 @@ export function testScore(session){
 }
 export function recordWordTest(tests={},session){
   if(!session.completedAt||(tests.history||[]).some(h=>h.id===session.id))return tests;
+  const previous=testGrowthLedger(tests);
+  if(previous.sessions.includes(session.id))return tests;
   const stats=structuredClone(tests.stats||{}),counts=stats[session.source]||{};
   for(const q of session.questions){const kind=session.answers[q.wordId]===q.correct?'good':'bad';const c=counts[q.wordId]||{good:0,bad:0};counts[q.wordId]={...c,[kind]:c[kind]+1};}
   stats[session.source]=counts;
-  return {...tests,serial:(tests.serial||0)+1,stats,history:[session,...(tests.history||[])].slice(0,50)};
+  return {...tests,serial:(tests.serial||0)+1,stats,growthLedger:addTestGrowth(previous,session),history:[session,...(tests.history||[])].slice(0,50)};
 }
 export function validWordTest(q,book){
   if(!q||typeof q.id!=='string'||!q.id||!TEST_SOURCES.includes(q.source)||typeof q.scope!=='string'||q.scope.length>200||!['mixed','choice','judgement'].includes(q.kind)||!['fr-zh','zh-fr'].includes(q.direction)||!validDate(q.startedAt)||q.completedAt!==null&&!validDate(q.completedAt))return false;
@@ -82,5 +85,5 @@ export function restoreWordTests(raw,book){
   const required={};
   for(const q of raw.history)for(const x of q.questions){const k=q.answers[x.wordId]===x.correct?'good':'bad',key=q.source+':'+x.wordId;required[key]||={good:0,bad:0};required[key][k]++;if((raw.stats?.[q.source]?.[x.wordId]?.[k]||0)<required[key][k])throw Error('检测累计与历史不一致。');}
   if(raw.current?.completedAt&&!raw.history.some(q=>q.id===raw.current.id&&JSON.stringify(q)===JSON.stringify(raw.current)))throw Error('检测结果尚未记入历史。');
-  return structuredClone(raw);
+  return {...structuredClone(raw),growthLedger:restoreTestGrowth(raw.growthLedger,raw,book)};
 }

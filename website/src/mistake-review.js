@@ -1,3 +1,5 @@
+import {collectGrowth} from './learning-growth.js';
+
 // 易错复习：独立副进度，只读主进度累计与最近判定，不回写学习记录。
 export const MISTAKE_RATE = 0.5;
 export const MISTAKE_MIN = 3;
@@ -26,6 +28,21 @@ export function manualMistakeRound(main,bank,manual=[],previous){
   const matchingGroup=parts.findIndex(group=>group.part===previousPart);
   const group=matchingGroup>=0?matchingGroup:Math.min(previous?.group||0,parts.length-1);
   return {round:(previous?.round||0)+1,launchId:crypto.randomUUID(),ids,parts,opened:Object.fromEntries(Object.entries(previous?.opened||{}).filter(([id])=>allowed.has(id))),votes:Object.fromEntries(Object.entries(previous?.votes||{}).filter(([id])=>allowed.has(id))),group};
+}
+
+export function toggleManualMistake(own, main, bank, id) {
+  const ids = own.manualMistakes || [];
+  const removing = ids.includes(id);
+  const consolidated = own.consolidatedMistakes || [];
+  const manualMistakes = removing ? ids.filter(value => value !== id) : [...ids, id];
+  const next = {
+    ...own,
+    manualMistakes,
+    consolidatedMistakes: removing ? [...new Set([...consolidated, id])] : consolidated.filter(value => value !== id),
+    manualQuiz: manualMistakeRound(main, bank, manualMistakes, own.manualQuiz),
+  };
+  next.growth = collectGrowth(main, next);
+  return next;
 }
 
 export function mistakeEligible(main, {exclude} = {}) {

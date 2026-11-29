@@ -3,10 +3,77 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {PGlite} from '@electric-sql/pglite';
 import {handleApi} from '../cloudflare/worker.js';
+import {fetchWiktionary} from '../src/dictionary/online.js';
 import {normalizeUser} from '../src/supabase-client.js';
 import {freshMulti,restoreMulti} from '../src/multi-learning.js';
 const env={SUPABASE_URL:'https://backend.test',SUPABASE_ANON_KEY:'public-test-key',ALLOWED_ORIGINS:'https://franmotest.netlify.app'};
 const request=(path='/api/multi-progress',{method='GET',token='a',origin='https://app.test',body,headers={}}={})=>new Request('https://app.test'+path,{method,headers:{Origin:origin,...token?{Authorization:'Bearer '+token}:{},...headers},...body!==undefined?{body:typeof body==='string'?body:JSON.stringify(body)}:{}});
+
+test('public dictionary accepts WebView origin and never sends account headers upstream', async () => {
+  const native = 'https://franmotest.netlify.app';
+  const previous = {ALLOWED_ORIGINS: native};
+  let requests = 0;
+  const upstream = async (url, options) => {
+    requests++;
+    assert.equal(url, 'https://en.wiktionary.org/api/rest_v1/page/definition/arc-en-ciel');
+    assert.equal(new Headers(options.headers).has('Authorization'), false);
+    assert.equal(options.credentials, 'omit');
+    return Response.json({fr: [
+      {partOfSpeech: 'Noun', definitions: [{definition: '<b>rainbow</b>'}]},
+      {partOfSpeech: 'Adjective', definitions: [{definition: 'rainbow-coloured'}]},
+    ]});
+  };
+  const pathname = '/api/dictionary?q=arc-en-ciel';
+  assert.equal((await handleApi(request(pathname, {origin: 'https://elsewhere.test'}), previous, upstream)).status, 403);
+  assert.equal((await handleApi(request('/api/dictionary?q=%E8%AF%8D'), previous, upstream)).status, 400);
+  assert.equal((await handleApi(request(pathname, {method: 'POST'}), previous, upstream)).status, 405);
+  assert.equal(requests, 0);
+  const response = await handleApi(request(pathname, {origin: native}), previous, upstream);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('Access-Control-Allow-Origin'), native);
+  assert.equal(requests, 1);
+  const {entry} = await response.json();
+  assert.equal(entry.defLang, 'en');
+  assert.deepEqual(entry.sections, [
+    {pos: 'noun', definitions: ['rainbow']}, {pos: 'adjective', definitions: ['rainbow-coloured']},
+  ]);
+  assert.equal(entry.sourceUrl, 'https://en.wiktionary.org/wiki/arc-en-ciel#French');
+  assert.equal(entry.licenseUrl, 'https://creativecommons.org/licenses/by-sa/4.0/');
+  const limit = await handleApi(request(pathname), previous, async () => new Response(null, {status: 429}));
+  assert.equal(limit.status, 429);
+  assert.equal(limit.headers.get('Cache-Control'), 'no-store');
+});
+
+test('online lookup enforces the deadline while reading a slow response body', async () => {
+  let upstreamSignal;
+  const fetcher = async (_url, {signal}) => {
+    upstreamSignal = signal;
+    return {ok: true, status: 200, json: () => new Promise(() => {})};
+  };
+  await assert.rejects(fetchWiktionary('bonjour', {fetcher, timeout: 20}), /在线查询超时/);
+  assert.equal(upstreamSignal.aborted, true);
+});
+
+test('older Wiki directory responses still fetch the French section by revision', async () => {
+  const calls = [];
+  const response = await handleApi(request('/api/dictionary?q=de&source=zh'), env, async (url, options) => {
+    const params = new URL(url).searchParams;
+    const prop = params.get('prop');
+    calls.push(prop);
+    assert.equal(options.credentials, 'omit');
+    if (prop === 'tocdata|revid') return Response.json({parse: {title: 'de'}});
+    if (prop === 'sections|revid') return Response.json({parse: {revid: 7, sections: [
+      {level: '2', index: '4', anchor: '法語'},
+    ]}});
+    assert.equal(params.get('oldid'), '7');
+    assert.equal(params.get('section'), '4');
+    return Response.json({parse: {title: 'de', text: '<h2 id="法語">法语</h2><h3>介词</h3><ol><li>从。</li></ol>'}});
+  });
+  assert.equal(response.status, 200);
+  assert.deepEqual(calls, ['tocdata|revid', 'sections|revid', 'text']);
+  assert.equal((await response.json()).entry.sections[0].definitions[0], '从。');
+});
+
 test('current deployment rejects the retired website before sending credentials to the backend',async()=>{
  const config=JSON.parse(await readFile('wrangler.jsonc','utf8'));
  assert.equal(config.name,'franlumi');

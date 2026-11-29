@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {LoaderCircle,ShieldCheck} from 'lucide-react';
-import {requestPasswordRecovery,verifyPasswordRecovery,resetRecoveredPassword} from './supabase-identity.js';
+const loadIdentity=()=>import('./supabase-identity.js');
 
 export function PasswordRecovery({onBusy,onComplete,onBack}){
  const [stage,setStage]=useState('email'),[email,setEmail]=useState(''),[sentEmail,setSentEmail]=useState('');
@@ -10,8 +10,9 @@ export function PasswordRecovery({onBusy,onComplete,onBack}){
  useEffect(()=>{input.current?.focus();},[stage]);
  useEffect(()=>{if(cooldown<=0)return;const timer=setTimeout(()=>setCooldown(v=>Math.max(0,v-1)),1000);return()=>clearTimeout(timer);},[cooldown]);
  async function action(fn){if(lock.current)return;lock.current=true;setBusy(true);onBusy(true);setMessage('');try{await fn();}catch(error){setMessage(error.message||'操作未完成，请稍后再试。');}finally{lock.current=false;setBusy(false);onBusy(false);}}
- async function send(){await action(async()=>{const recipient=(stage==='email'?email:sentEmail).trim();await requestPasswordRecovery(recipient);setSentEmail(recipient);setCode('');setCooldown(60);setStage('code');setMessage('如果该邮箱已注册，验证码已发送。请检查收件箱和垃圾箱。');});}
+ async function send(){await action(async()=>{const {requestPasswordRecovery}=await loadIdentity();const recipient=(stage==='email'?email:sentEmail).trim();await requestPasswordRecovery(recipient);setSentEmail(recipient);setCode('');setCooldown(60);setStage('code');setMessage('如果该邮箱已注册，验证码已发送。请检查收件箱和垃圾箱。');});}
  async function submit(event){event.preventDefault();if(stage==='email'){await send();return;}await action(async()=>{
+  const {verifyPasswordRecovery,resetRecoveredPassword}=await loadIdentity();
   if(stage==='code'){await verifyPasswordRecovery(sentEmail,code);setCode('');setStage('password');return;}
   if(password!==confirm)throw Error('两次输入的新密码不一致。');
   if(password.length<8)throw Error('新密码至少需要 8 位。');

@@ -36,7 +36,18 @@ test('formal UI persists actual scores and restores them after browser reload',a
  let d=browser();try{await waitForUI(d.window.document,'.dp-production');assert.ok(d.window.document.querySelector('.dp-production'));assert.equal(d.window.document.querySelector('.dp-preview-bar'),null);d.window.location.hash='/study';await waitForUI(d.window.document,'.dp-word-trigger');const doc=d.window.document;doc.querySelector('.dp-word-trigger').click();await wait();doc.querySelector('.dp-votes .good').click();await wait();const raw=d.window.localStorage.getItem('franmo-atelier:v2:guest'),data=JSON.parse(raw).bundle;assert.equal(Object.values(data.progress['edito-b1'].stats)[0].good,1);assert.ok(restoreMulti(data));d.window.close();d=browser({'franmo-atelier:v2:guest':raw});await waitForUI(d.window.document,'.np-activity strong',2);assert.deepEqual([...d.window.document.querySelectorAll('.np-activity strong')].map(n=>n.textContent),['1','1']);}finally{d.window.close();}
 });
 test('old local cache migrates without changing its original contents',async()=>{
- let old=fresh();old=bookAction(old,currentAttempt(old.main).id,'pass');const raw=JSON.stringify({bundle:old,dirty:false,etag:'old-etag'}),d=browser({'edito-atelier:v1:guest':raw});try{const s=JSON.parse(await waitForCache(d,'franmo-atelier:v2:guest')).bundle;assert.equal(s.progress['edito-b1'].current,1);assert.equal(d.window.localStorage.getItem('edito-atelier:v1:guest'),raw);assert.match(d.window.document.querySelector('.np-progress').textContent,/1 \/ 24 Part/);}finally{d.window.close();}
+ let old=fresh();old=bookAction(old,currentAttempt(old.main).id,'pass');
+ const raw=JSON.stringify({bundle:old,dirty:false,etag:'old-etag'});
+ const d=browser({'edito-atelier:v1:guest':raw});
+ try{
+  const s=JSON.parse(await waitForCache(d,'franmo-atelier:v2:guest')).bundle;
+  assert.equal(s.progress['edito-b1'].current,1);
+  assert.equal(d.window.localStorage.getItem('edito-atelier:v1:guest'),raw);
+  const progress=()=>d.window.document.querySelector('.np-progress')?.textContent||'';
+  // The persisted migration can finish before React commits the new dashboard.
+  for(let i=0;i<30&&!/1 \/ 24 Part/.test(progress());i++)await wait();
+  assert.match(progress(),/1 \/ 24 Part/);
+ }finally{d.window.close();}
 });
 
 test('multi-book production restores user, switching cancels without logout, failed login preserves account, logout clears session',async()=>{
@@ -64,10 +75,10 @@ test('FranLumi entry remembers space and keeps grammar and vocabulary in one res
  try{
   await waitForUI(d.window.document,'.gl-welcome .gl-space-grammar');const doc=d.window.document;doc.querySelector('.gl-space-grammar').click();await waitForUI(doc,'.gl-hero');doc.querySelector('.gl-hero .gl-primary').click();await waitForUI(doc,'.gl-read-check');doc.querySelector('.gl-read-check').click();await wait();doc.querySelector('.gl-practice-link').click();await waitForUI(doc,'.gl-answer-options button');doc.querySelector('.gl-answer-options button').click();await wait();
   let data=JSON.parse(d.window.localStorage.getItem('franmo-atelier:v2:guest')).bundle;assert.equal(Object.values(data.grammar.topics)[0].good,1);assert.equal(Object.values(data.grammar.topics)[0].read,true);assert.equal(data.progress['edito-b1'].stats[word].good,1);assert.ok(restoreMulti(data));
-  doc.querySelector('.gl-space-switch button:first-child').click();await waitForUI(doc,'.np-hero');d.window.location.hash='/words/study';await waitForUI(doc,'.dp-word-trigger');if(doc.querySelector('.dp-word-trigger').getAttribute('aria-expanded')!=='true')doc.querySelector('.dp-word-trigger').click();await wait();doc.querySelector('.dp-votes .bad').click();await wait();
+  doc.querySelector('.gl-space-switch [data-space="words"]').click();await waitForUI(doc,'.np-hero');d.window.location.hash='/words/study';await waitForUI(doc,'.dp-word-trigger');if(doc.querySelector('.dp-word-trigger').getAttribute('aria-expanded')!=='true')doc.querySelector('.dp-word-trigger').click();await wait();doc.querySelector('.dp-votes .bad').click();await wait();
   data=JSON.parse(d.window.localStorage.getItem('franmo-atelier:v2:guest')).bundle;assert.equal(Object.values(data.grammar.topics)[0].good,1);assert.equal(data.progress['edito-b1'].stats[word].bad,1);assert.equal(data.grammar.space,'words');assert.equal(data.grammar.last.words,'study');
   const raw=d.window.localStorage.getItem('franmo-atelier:v2:guest');d.window.close();d=browser({'franmo-atelier:v2:guest':raw},'');await waitForUI(d.window.document,'.dp-word-trigger');assert.ok(d.window.document.querySelector('.gl-space-words'));assert.equal(d.window.document.querySelector('.gl-welcome'),null);
-  d.window.document.querySelector('.gl-space-switch button:nth-child(2)').click();await waitForUI(d.window.document,'.gl-explanation.correct');
+  d.window.document.querySelector('.gl-space-switch [data-space="grammar"]').click();await waitForUI(d.window.document,'.gl-explanation.correct');
   const bad=structuredClone(data);bad.grammar.answers.unknown=0;assert.equal(restoreMulti(bad),null);const restored=restoreMulti(JSON.stringify(data));assert.equal(Object.values(restored.grammar.topics)[0].good,1);
  }finally{d.window.close();}
 });

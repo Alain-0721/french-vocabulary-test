@@ -87,9 +87,8 @@
 .growth-word>small{flex-shrink:0}
 .growth-chart-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:3px 0 18px}
 .growth-journey{--growth-muted:#667a95;--growth-strong:#526fa9;--growth-accent:#647dcc;--growth-active:#edf2ff;--growth-surface:var(--panel,#fff)}
-.growth-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .growth-source{min-width:0;flex-shrink:0}
-.growth-source select{width:112px;max-width:100%;min-height:36px;border:1px solid var(--line,#e0e7f2);border-radius:8px;background:var(--growth-surface);color:var(--growth-muted);font:inherit;font-size:11px;padding:7px 9px;cursor:pointer}
+.growth-source .choice-trigger{width:112px;max-width:100%;min-height:36px;font-size:11px;padding:7px 9px}
 .growth-view-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
 .growth-view{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;min-width:0;flex:1}
 .growth-journey .growth-view button{background:transparent;color:var(--growth-muted);border:0;border-radius:6px;padding:8px 10px;min-height:34px;font:inherit;font-size:11px;cursor:pointer}
@@ -150,7 +149,7 @@
 .growth-journey .growth-chart-metrics strong,.growth-journey .growth-chart-selection strong,.growth-journey .growth-legacy b{color:var(--growth-strong)}
 .growth-journey .growth-axis-label{fill:var(--growth-muted);font-size:11px}
 .growth-journey .growth-chart{color:var(--growth-accent)}
-.growth-view button:focus-visible,.growth-rules-toggle:focus-visible,.growth-source select:focus-visible{outline:2px solid #718bd1;outline-offset:2px}
+.growth-view button:focus-visible,.growth-rules-toggle:focus-visible{outline:2px solid #718bd1;outline-offset:2px}
 .growth-range button:focus-visible,.growth-filters button:focus-visible{outline:2px solid #718bd1;outline-offset:2px}
 :root[data-preview-theme=dark] .growth-range button[aria-pressed=true]{background:#293b5b;color:#b6c7f3}
 :root[data-preview-theme=dark] .growth-journey{--growth-muted:#adbed5;--growth-strong:#c0d1ff;--growth-accent:#9cb4ff;--growth-active:#293b5b;--growth-surface:#1d2b3b}
@@ -162,8 +161,8 @@
 .wt-inline h2{font-size:18px;margin-top:5px}
 .wt-inline .wt-setup{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:13px}
 .wt-inline .wt-setup>p{grid-column:1/-1;font-size:11px;line-height:1.75}
-.wt-inline .wt-setup label{min-width:0;gap:6px}
-.wt-inline .wt-setup select{min-height:38px;font-size:11px}
+.wt-inline .wt-setup .choice-field{min-width:0;gap:6px}
+.wt-inline .wt-setup .choice-trigger{min-height:38px;font-size:11px}
 .wt-inline .wt-setup>.dp-button{min-height:38px;white-space:nowrap}
 .wt-inline .wt-instruction{margin-top:16px}
 .wt-inline .wt-question h3{font-size:23px;margin-bottom:15px}
@@ -182,8 +181,7 @@
 .wt-dialog .score-good{color:#76a58d}.wt-dialog .score-bad{color:#b76a78}
 .wt-setup{display:grid;gap:20px}
 .wt-setup p{font-size:13px;line-height:1.8;color:#8a9bb2;margin:0}
-.wt-setup label{display:grid;gap:8px;font-size:12px;color:#7187a6}
-.wt-setup select{width:100%;min-height:42px;border:1px solid var(--line,#e0e7f2);background:var(--panel,#fff);border-radius:8px;padding:8px;color:inherit;font:inherit}
+.wt-setup .choice-field{display:grid;gap:8px;font-size:12px;color:#7187a6}
 .wt-question-meta{display:flex;justify-content:space-between;font-size:12px;color:#8a9bb2}
 .wt-instruction{font-size:12px;color:#8a9bb2;margin:24px 0 8px}
 .wt-question h3{font-size:25px;font-weight:500;line-height:1.6;margin:0 0 20px;overflow-wrap:anywhere}
@@ -194,7 +192,7 @@
 .wt-options>button:disabled{cursor:default;opacity:.6}
 .wt-options>button.wt-correct{border-color:#76a58d;color:#608d76;opacity:1}
 .wt-options>button.wt-wrong{border-color:#b76a78;color:#b76a78;opacity:1}
-.wt-dialog button:focus-visible,.wt-dialog select:focus-visible{outline:2px solid #718bd1;outline-offset:2px}
+.wt-dialog button:focus-visible{outline:2px solid #718bd1;outline-offset:2px}
 .wt-feedback{margin-top:20px;font-size:13px;line-height:1.8}
 .wt-feedback p{color:#8a9bb2}
 .wt-save-note{display:block;margin:20px 0 0;font-size:11px;color:#8a9bb2}
@@ -216,7 +214,7 @@
 @media(max-width:600px){
  .growth-chart-panel{padding:18px 13px 12px}.growth-chart-metrics{margin-bottom:23px;gap:8px}.growth-chart-metrics>div+div{padding-left:12px}.growth-chart-metrics strong{font-size:25px}.growth-chart-metrics span{font-size:10px}
  .growth-chart-toolbar{gap:12px}.growth-chart-selection{font-size:11px}.growth-chart-toolbar .growth-filters{gap:6px}.growth-chart-toolbar .growth-filters button{font-size:10px;padding:7px 10px}
- .growth-chart-toolbar{flex-wrap:nowrap;gap:9px;margin-top:0;margin-bottom:14px}.growth-source select{width:100px;font-size:10px}.growth-journey .growth-range button{font-size:10px;padding:7px 8px;white-space:nowrap;min-height:28px}
+ .growth-chart-toolbar{flex-wrap:nowrap;gap:9px;margin-top:0;margin-bottom:14px}.growth-source .choice-trigger{width:100px;font-size:10px}.growth-journey .growth-range button{font-size:10px;padding:7px 8px;white-space:nowrap;min-height:28px}
  .growth-chart-metrics{margin-bottom:18px}.growth-view-toolbar{gap:6px;margin-bottom:14px}.growth-journey .growth-view button{font-size:10px;padding:7px 8px}.growth-journey .growth-rules-toggle{font-size:9px}
  .growth-view{gap:2px}.growth-journey .growth-view button{padding:7px 3px;white-space:nowrap}.growth-rules-toggle>span{display:none}.growth-journey .growth-rules-toggle{padding:6px 3px}
  .growth-chart-selection{align-items:flex-start;flex-wrap:wrap;row-gap:4px}
@@ -229,4 +227,4 @@
  .study-directory .study-part-grid .chapter-item strong{font-size:10px}.study-directory .study-part-grid .chapter-item small{font-size:9px}.study-directory .study-part-grid .chapter-item svg{width:16px;height:16px}
  .np-library-tabs>button{font-size:12px;gap:5px;padding:12px 7px}.np-library-tabs>button svg{width:14px}
 }
-@media(max-width:360px){.growth-source select{width:84px}.growth-journey .growth-range button{padding:7px 6px;font-size:9px}}
+@media(max-width:360px){.growth-source .choice-trigger{width:84px}.growth-journey .growth-range button{padding:7px 6px;font-size:9px}}

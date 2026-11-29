@@ -2,6 +2,13 @@ import React,{useEffect,useId,useRef,useState} from 'react';
 import {Info,CheckCircle2,ChevronLeft,ChevronRight,ArrowRight} from 'lucide-react';
 import {growthDay,growthSeries,firstAchievements,growthComparison,growthPeriodStart,shiftGrowthPeriod,loadGrowthView,saveGrowthView,growthReviewEvents} from './learning-growth.js';
 import {testScore} from './word-test.js';
+import {ChoiceMenu} from './choice-menu.jsx';
+
+const growthSources = [
+ {value:'all',label:'全部来源'},
+ {value:'study',label:'课本达标'},
+ {value:'mistakes',label:'错题本'},
+];
 
 function GrowthChart({points,selected,onSelect,mode}){
  const host=useRef(null),[width,setWidth]=useState(600),headingId=useId(),fillId=useId().replaceAll(':','');
@@ -62,7 +69,11 @@ export function GrowthJourney({book,secondary,main,go}){
  useEffect(()=>{setDetailOpen(false);setLimit(40);},[mode,current.date,source]);
  const dateLabel=mode==='monthly'?current.label.replace('-',' 年 ')+' 月':mode==='weekly'?current.label.replaceAll('-','/'):current.date.replaceAll('-',' / ');
  return <section className="growth-journey">
-  <div className="growth-chart-toolbar"><label className="growth-source"><span className="growth-sr-only">筛选成长来源</span><select aria-label="筛选成长来源" value={source} onChange={e=>changeView({source:e.target.value})}><option value="all">全部来源</option><option value="study">课本达标</option><option value="mistakes">错题本</option></select></label><div className="growth-range" role="group" aria-label="选择曲线日期范围">{rangeOptions.map(n=><button key={n} aria-pressed={range===n} onClick={()=>changeView({ranges:{...ranges,[mode]:n}})}>近 {n} {rangeUnit}</button>)}</div></div>
+  <div className="growth-chart-toolbar">
+   <ChoiceMenu presentation="dropdown" className="growth-source" label="筛选成长来源" value={source}
+     options={growthSources} onChange={source=>changeView({source})} />
+   <div className="growth-range" role="group" aria-label="选择曲线日期范围">{rangeOptions.map(n=><button key={n} aria-pressed={range===n} onClick={()=>changeView({ranges:{...ranges,[mode]:n}})}>近 {n} {rangeUnit}</button>)}</div>
+  </div>
    <div className="growth-chart-panel"><div className="growth-chart-metrics"><div><span>今日新增</span><strong>{todayCount}<small>词</small></strong></div><div><span>今日复习</span><strong>{todayReviewCount}<small>词</small></strong></div><div><span>{anchor?'所选新增':'范围新增'}</span><strong>{periodTotal}<small>词</small></strong></div><div><span>累计掌握</span><strong>{totalCount}<small>词</small></strong></div></div>
    <div className="growth-view-toolbar"><div className="growth-view" role="group" aria-label="切换成长曲线">{modes.map(([id,label])=><button key={id} aria-pressed={mode===id} onClick={()=>changeView({mode:id})}>{label}</button>)}</div><button className="growth-rules-toggle" aria-label="查看成长统计规则" aria-expanded={rules} aria-controls={rulesId} onClick={()=>setRules(!rules)}><Info size={16}/><span>统计规则</span></button></div>
     {rules&&<div className="growth-rules" id={rulesId}><p>每个词至少完成 3 个不同轮次的有效判定，且最近 5 次判定错误率严格低于 30%（不足 5 次按已有次数），最近一次判定必须正确。课本自测与“题目”检测都计入。错题本中的词由你手动取消错题标记后也可达标。</p><p>同一个词只在首次达标时计入一次，按首次来源筛选。达标后在课本自测或题目中再次答对，只记“有效复习”，按词去重，不重复增加新增词数；再次巩固单独提示。</p><p>按北京时间统计；开始记录前留空，开始后没有新增过关的日期记为 0。无日期的此前积累只计入累计掌握。旧自测判定没有时间，不补造日期；已有时间的题目检测按原完成时间计入。每周按周一至周日、每月按自然月汇总；本周、本月截至今天。</p><p>本周与上周相同星期范围比较，本月与上月相同日期范围比较；上月天数不足时取月末。记录不完整时不作比较。查看偏好仅保存到本设备，各课本分别记忆。</p></div>}

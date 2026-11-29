@@ -1,3 +1,4 @@
+import {testGrowthLedger} from './word-test-growth.js';
 export const growthDay=at=>at?new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(at)):'此前积累';
 
 // Keep source history, but each word contributes to growth only once across sources.
@@ -31,14 +32,10 @@ export function growthJudgments(main,secondary={}){
       rows.push({wordId,vote,at,source:'study',roundId:`attempt:${attempt.id}`,order:order++});
     }
   }
-  for(const test of secondary.wordTests?.history||[]){
-    if(test.source!=='study'||!validGrowthTime(test.completedAt))continue;
-    for(const question of test.questions||[]){
-      const answer=test.answers?.[question.wordId];
-      if(answer===undefined)continue;
-      rows.push({wordId:question.wordId,vote:answer===question.correct?'good':'bad',at:test.completedAt,source:'study',roundId:`test:${test.id}`,order:order++});
-    }
-  }
+  // Five recent objective judgments per word are sufficient for the combined
+  // recent-five rule, even after full session history has been trimmed.
+  for(const [wordId,entry] of Object.entries(testGrowthLedger(secondary.wordTests).words))
+    for(const row of entry.recent)rows.push({wordId,vote:row.vote,at:row.at,source:'study',roundId:`test:${row.roundId}`,order:order++});
   return rows.sort((a,b)=>growthTime(a.at)-growthTime(b.at)||a.order-b.order);
 }
 
@@ -147,7 +144,8 @@ export function growthCandidates(main,secondary={}){
 // A correct review is a later dated correct judgment of a word that already achieved growth.
 export function growthReviewEvents(main,secondary={}){
   const achievements=firstAchievements(secondary.growth?.events||[]),events=[];
-  for(const judgment of growthJudgments(main,secondary)){
+  const objective=Object.entries(testGrowthLedger(secondary.wordTests).words).flatMap(([wordId,entry])=>Object.values(entry.correctDays).map(at=>({wordId,vote:'good',source:'study',at})));
+  for(const judgment of [...growthJudgments(main),...objective]){
     if(judgment.vote!=='good'||!judgment.at)continue;
     const achieved=achievements.get(judgment.wordId);
     if(!achieved||achieved.at&&Date.parse(judgment.at)<=Date.parse(achieved.at))continue;

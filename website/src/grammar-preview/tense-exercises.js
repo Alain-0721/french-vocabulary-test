@@ -1,4 +1,5 @@
-import bank from './tense-bank.json' with {type:'json'};
+import {grammarMeta} from './grammar-meta.js';
+const bank={verbs:grammarMeta.tenseVerbs};
 
 const questions=[];
 function choose(topic,prompt,zh,options,correct,explanation){questions.push({id:`tense-${topic}-${questions.filter(q=>q.topic===topic).length+1}`,topic,type:'choice',prompt,zh,options,correct,explanation});}

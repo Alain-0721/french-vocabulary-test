@@ -1,0 +1,358 @@
+/* ==========================================================================
+   FranLumi v2.2 Architecture, Typography, Touch-Target & Rendering Polish
+   Strictly preserves Words Indigo-Blue (#5472db) & Grammar Warm-Gold (#a57736)
+   ========================================================================== */
+
+/* 1. Unified Dual-Space Design Tokens & 3-Tier Global Font Scale */
+.gl-root {
+  --fl-font-scale: 1;
+}
+
+.gl-root.gl-font-comfortable {
+  --fl-font-scale: 1.07;
+}
+
+.gl-root.gl-font-large {
+  --fl-font-scale: 1.15;
+}
+
+/* Global font scaling across Grammar (reader, exercises, tenses) & Words */
+.gl-font-comfortable .gl-reader > .gl-fr { font-size: 19.5px; }
+.gl-font-comfortable .gl-reader > .gl-zh { font-size: 14.5px; }
+.gl-font-comfortable .gl-table-scroll .gl-fr { font-size: 16.5px; }
+.gl-font-comfortable .gl-table-scroll .gl-zh { font-size: 12.5px; }
+
+.gl-font-comfortable .gl-exercise h2,
+.gl-font-large .gl-exercise h2 {
+  font-size: calc(24px * var(--fl-font-scale));
+}
+
+.gl-font-comfortable .gl-answer-options span,
+.gl-font-large .gl-answer-options span {
+  font-size: calc(14px * var(--fl-font-scale));
+}
+
+.gl-font-comfortable .study-word-top .dp-word-trigger > strong,
+.gl-font-large .study-word-top .dp-word-trigger > strong {
+  font-size: calc(18px * var(--fl-font-scale));
+}
+
+.gl-font-comfortable .study-word-bottom .dp-answer,
+.gl-font-large .study-word-bottom .dp-answer {
+  font-size: calc(14px * var(--fl-font-scale));
+}
+
+.gl-font-comfortable .study-word-top .dp-ipa,
+.gl-font-large .study-word-top .dp-ipa {
+  font-size: calc(12.5px * var(--fl-font-scale));
+}
+
+/* 2. Unified Single-Shell Word Workspace Layout (Zero Duplicate Nav DOM) */
+.gl-word-host .dp-shell.dp-embedded .dp-main {
+  margin-left: 0;
+  padding-top: 0;
+}
+
+@media (min-width: 761px) {
+  .gl-production .gl-word-host .dp-shell.dp-embedded .dp-main,
+  .gl-word-host .dp-shell.dp-embedded .dp-main {
+    margin-left: 230px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1050px) {
+  .gl-production .gl-word-host .dp-shell.dp-embedded .dp-main,
+  .gl-word-host .dp-shell.dp-embedded .dp-main {
+    margin-left: 190px;
+  }
+  .gl-production .gl-word-title {
+    margin-left: 190px;
+  }
+}
+
+/* Shared Sidebar User / Sync Status Card in Words Space */
+.gl-sidebar .gl-side-course-card {
+  margin: 22px 4px 16px;
+  border: 1px solid var(--gl-line);
+  background: var(--gl-panel);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: left;
+}
+
+.gl-sidebar .gl-side-course-card > small {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--gl-muted);
+  margin-bottom: 8px;
+}
+
+.gl-sidebar .gl-side-course-card > strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--gl-ink);
+}
+
+.gl-sidebar .gl-side-course-card > span {
+  display: block;
+  font-size: 11px;
+  color: var(--gl-muted);
+  margin: 5px 0 11px;
+  line-height: 1.5;
+}
+
+.gl-sidebar .gl-side-course-card > button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--gl-line);
+  font-size: 11.5px;
+  color: var(--gl-gold);
+}
+
+.gl-sidebar .gl-side-user {
+  margin-top: auto;
+  padding: 15px 6px 0;
+  border-top: 1px solid var(--gl-line);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gl-sidebar .gl-side-user > span {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--gl-soft);
+  color: var(--gl-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gl-sidebar .gl-side-user strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gl-ink);
+}
+
+.gl-sidebar .gl-side-user small {
+  display: block;
+  font-size: 11px;
+  color: var(--gl-muted);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+/* 3. Desktop Keyboard Study Flow Focus Indicator & Hint Bar */
+.study-kbd-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 24px;
+  background: #f5f7fd;
+  border-top: 1px solid var(--line, #e9ebf2);
+  font-size: 11.5px;
+  color: var(--muted, #6c768a);
+}
+
+.study-kbd-bar kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  margin: 0 2px;
+  border-radius: 4px;
+  border: 1px solid #d8dfee;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 11px;
+  color: #4b5d82;
+}
+
+.study-kbd-bar > button {
+  padding: 4px;
+  border-radius: 5px;
+  color: var(--muted, #6c768a);
+  display: inline-flex;
+}
+
+:root[data-preview-theme="dark"] .study-kbd-bar {
+  background: #192635;
+  border-color: #324152;
+  color: #a1b1c6;
+}
+
+:root[data-preview-theme="dark"] .study-kbd-bar kbd {
+  background: #243549;
+  border-color: #3d526b;
+  color: #d4deec;
+}
+
+.study-quiz .study-word-row[data-kbd-focus="true"] {
+  background: #f4f7ff;
+  box-shadow: inset 3px 0 0 var(--blue, #5472db);
+}
+
+:root[data-preview-theme="dark"] .study-quiz .study-word-row[data-kbd-focus="true"] {
+  background: #213145;
+  box-shadow: inset 3px 0 0 var(--blue, #8da5f6);
+}
+
+/* 4. Expanded Touch Targets & Readable Typography Floor */
+.study-word-row .study-word-actions {
+  gap: 4px;
+  min-width: 28px;
+}
+
+.study-word-row .study-word-actions .study-mnemonic-toggle,
+.study-word-row .study-word-actions .study-manual-toggle {
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  border-radius: 6px;
+}
+
+.dp-votes {
+  gap: 7px;
+}
+
+.dp-votes button {
+  min-width: 48px;
+  width: auto;
+  padding: 5px 10px;
+  height: 34px;
+  font-size: 11.5px;
+  border-radius: 6px;
+}
+
+@media (max-width: 760px) {
+  .study-kbd-bar {
+    display: none;
+  }
+
+  /* Mobile minimum typography floor: eliminate 7px-9px micro text */
+  .study-quiz .quiz-meta {
+    font-size: 11px;
+  }
+
+  .study-quiz .quiz-word-count {
+    font-size: 11px;
+  }
+
+  .study-quiz .quiz-completion {
+    font-size: 11.5px;
+  }
+
+  .study-quiz .dp-group-tabs button {
+    font-size: 11.5px;
+    padding: 7px 12px;
+  }
+
+  .study-quiz .dp-theme p,
+  .study-quiz .dp-theme > small {
+    font-size: 11.5px;
+  }
+
+  .study-word-top .dp-word-trigger > span {
+    font-size: 11px;
+  }
+
+  .study-word-top .dp-word-trigger > strong {
+    font-size: calc(16.5px * var(--fl-font-scale, 1));
+  }
+
+  .study-word-top .dp-ipa {
+    font-size: calc(12px * var(--fl-font-scale, 1));
+    height: auto;
+    line-height: 1.5;
+  }
+
+  .study-word-bottom .dp-answer {
+    font-size: calc(13.5px * var(--fl-font-scale, 1));
+    line-height: 1.65;
+  }
+
+  /* Touch-safe auxiliary buttons on mobile */
+  .study-word-actions {
+    position: static !important;
+    flex-direction: row !important;
+    gap: 6px !important;
+  }
+
+  .study-quiz .study-word-bottom.has-mnemonic {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-areas: "mnemonic votes answer";
+    margin-left: 0;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .study-quiz.layout-right .study-word-bottom.has-mnemonic {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "mnemonic answer votes";
+  }
+
+  .study-word-row .study-word-actions .study-mnemonic-toggle,
+  .study-word-row .study-word-actions .study-manual-toggle {
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+    border-color: var(--line, #e5e9f2);
+  }
+
+  :root[data-preview-theme="dark"] .study-word-row .study-word-actions .study-mnemonic-toggle,
+  :root[data-preview-theme="dark"] .study-word-row .study-word-actions .study-manual-toggle {
+    border-color: #35475c;
+  }
+
+  .dp-votes button {
+    min-width: 46px;
+    height: 36px;
+    font-size: 12px;
+  }
+
+  .dp-quiz-footer {
+    font-size: 11px;
+  }
+
+  .dp-quiz-actions .dp-button {
+    font-size: 11.5px;
+  }
+
+  .study-directory .study-part-grid .chapter-item strong {
+    font-size: 12px;
+  }
+
+  .study-directory .study-part-grid .chapter-item small,
+  .study-directory .study-part-grid .chapter-item .chapter-now {
+    font-size: 11px;
+  }
+
+  .gl-metrics > div > span,
+  .gl-topic-row em,
+  .gl-status,
+  .gl-reading-meta,
+  .gl-source-note {
+    font-size: 11px;
+  }
+}
+
+/* 5. Long-List Offscreen Rendering Acceleration */
+.np-dictionary > details,
+.study-stats-row,
+.np-round-details {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 68px;
+}
+
+.gl-unit {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}

@@ -23,6 +23,7 @@ const extraFields = [
   {key:'partie_id',label:'Part 编号',aliases:['partie_id']},
   {key:'entry_in_group',label:'主题内词条顺序',aliases:['entry_in_group']},
   {key:'lemma_in_book',label:'课本词形',aliases:['lemma_in_book']},
+  {key:'pos',label:'词性',aliases:['pos','part_of_speech','part of speech','nature grammaticale']},
   {key:'partie_title_zh',label:'Part 中文标题',aliases:['partie_title_zh','部分标题中文']},
   {key:'group_zh',label:'主题中文名称',aliases:['group_zh','主题中文']},
 ];

@@ -16,7 +16,7 @@ if args.mcp_url:
     url = urlparse(args.mcp_url)
     if url.scheme != 'https' or not url.hostname or url.username or url.password or url.query or url.fragment:
         parser.error('MCP URL must be HTTPS without credentials, query or fragment')
-manifest = json.loads((root / 'plugin-package/plugin.json').read_text())
+manifest = json.loads((root / 'plugin-package/plugin.json').read_text(encoding='utf-8'))
 out = args.output or root / 'dist' / f'french-vocabulary-test-{manifest["version"]}.zip'
 out = out.resolve()
 out.parent.mkdir(parents=True, exist_ok=True)
@@ -29,7 +29,7 @@ with tempfile.TemporaryDirectory() as tmp:
     if args.mcp_url:
         (package / 'mcp.json').write_text(json.dumps({
             'mcpServers': {'vocabulary': {'type': 'streamable-http', 'url': args.mcp_url}}
-        }, indent=2) + '\n')
+        }, indent=2) + '\n', encoding='utf-8')
     with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as archive:
         for file in sorted(package.rglob('*')):
             if file.is_symlink():

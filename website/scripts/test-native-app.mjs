@@ -9,6 +9,23 @@ import * as Study from '../src/preview-study.js';
 const auth='export const getUser=async()=>null,refreshSession=async()=>{},getSettings=async()=>({disableSignup:false}),handleAuthCallback=async()=>null,onAuthChange=()=>()=>{},login=async()=>{},signup=async()=>({}),logout=async()=>{},requestPasswordRecovery=async()=>{},updateUser=async()=>{},acceptInvite=async()=>{},verifyPasswordRecovery=async()=>({}),resetRecoveredPassword=async()=>({unchanged:false});';
 const ui=await build({entryPoints:['src/site.jsx'],bundle:true,write:false,format:'iife',platform:'browser',define:{'import.meta.env.PROD':'true','import.meta.env.VITE_NATIVE_APP':'"true"'},loader:{'.css':'empty'},logLevel:'silent',plugins:[{name:'identity-fixture',setup(b){b.onResolve({filter:/(^|\/)supabase-identity\.js$/},()=>({path:'identity',namespace:'mock'}));b.onLoad({filter:/.*/,namespace:'mock'},()=>({contents:auth,loader:'js'}));}}]});
 const pause=()=>new Promise(r=>setTimeout(r,100));
+test('lookup uses the current site in desktop and preview, and the configured host in Android builds', async () => {
+ const path = '/api/dictionary?q=de';
+ const site = 'https://app.test';
+ for (const [mode, native, siteUrl, expected] of [
+  ['cloudflare', 'false', site, path], ['franlumi-android', 'true', site, path],
+  ['android', 'true', site, site + path], ['android', 'true', '', path],
+ ]) {
+  const {outputFiles} = await build({
+   stdin: {contents: `import {apiUrl} from './src/api-fetch.js'; export const result = apiUrl(${JSON.stringify(path)});`, resolveDir: process.cwd()},
+   bundle: true, write: false, format: 'iife', globalName: 'routing',
+   define: Object.fromEntries(Object.entries({MODE: mode, VITE_NATIVE_APP: native,
+    VITE_SITE_URL: siteUrl, VITE_SUPABASE_URL: 'https://backend.test', VITE_SUPABASE_ANON_KEY: 'public-test-key',
+   }).map(([key, value]) => ['import.meta.env.' + key, JSON.stringify(value)])),
+  });
+  assert.equal(new Function(outputFiles[0].text + '\nreturn routing.result;')(), expected, mode);
+ }
+});
 async function waitFor(w,selector){for(let i=0;i<30&&!w.document.querySelector(selector);i++)await pause();assert.ok(w.document.querySelector(selector),`UI did not render ${selector}`);}
 function app(saved,{online=false}={}){
  const dom=new JSDOM('<div id="root"></div>',{url:'https://franmotest.netlify.app/#/home',runScripts:'dangerously',pretendToBeVisual:true}),w=dom.window;

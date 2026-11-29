@@ -11,10 +11,12 @@ export function startNativeApp(){
   if(!isNativeApp)return;
   document.documentElement.dataset.nativeApp='true';
   window.franmotestBack=()=>{
+    const dropdown=document.querySelector('.choice-dropdown');
+    if(dropdown){dropdown.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));return true;}
     const dialog=document.querySelector('[aria-modal="true"]');
     if(dialog){const close=dialog.querySelector('button[aria-label^="关闭"]');if(close&&!close.disabled)close.click();return true;}
-    const menu=document.querySelector('.choice-dropdown,.dp-switch-menu,.ac-popover');
-    if(menu){const target=menu.matches('.choice-dropdown')?menu.querySelector('[aria-selected=true]')||menu:document.activeElement||document;target.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return true;}
+    const menu=document.querySelector('.dp-switch-menu,.ac-popover');
+    if(menu){(document.activeElement||document).dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return true;}
     return false;
   };
   const appearance=()=>globalThis.FranmotestNative?.setDark?.(document.documentElement.dataset.previewTheme==='dark'||document.documentElement.dataset.theme==='dark');

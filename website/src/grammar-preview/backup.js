@@ -2,6 +2,7 @@ import bank from './bank.json' with {type:'json'};
 import {exercises} from './exercises.js';
 import {freshState,summary} from './state.js';
 import {normalizeTense,tenseSummary} from './tense-state.js';
+import {normalizeSpaceAudioSettings} from '../space-transition.js';
 
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const fail=message=>{throw new Error(message);};
@@ -47,10 +48,15 @@ export function readGrammarBackup(source){
  if(s.recordsMode!==undefined&&!['book','tense'].includes(s.recordsMode))fail('记录类型无效。');
  state.practiceMode=s.practiceMode||'book';state.recordsMode=s.recordsMode||'book';
  if(!wrapped||source.scope==='full'){
-  if(s.font!==undefined&&!['normal','large'].includes(s.font))fail('阅读字号无效。');
+  if(s.font!==undefined&&!['normal','comfortable','large'].includes(s.font))fail('阅读字号无效。');
   if(s.theme!==undefined&&!['light','dark','system'].includes(s.theme))fail('界面外观无效。');
+  if(s.spaceMotion!==undefined&&typeof s.spaceMotion!=='boolean')fail('切换动画设置无效。');
   for(const key of ['translation','headerCollapsed'])if(s[key]!==undefined){if(typeof s[key]!=='boolean')fail('显示设置无效。');state[key]=s[key];}
-  state.font=s.font||base.font;state.theme=s.theme||base.theme;
+  if(s.spaceAudio!==undefined){
+   if(!object(s.spaceAudio)||typeof s.spaceAudio.enabled!=='boolean'||typeof s.spaceAudio.volume!=='number'||!Number.isFinite(s.spaceAudio.volume)||s.spaceAudio.volume<0||s.spaceAudio.volume>1)fail('切换音效设置无效。');
+   state.spaceAudio=normalizeSpaceAudioSettings(s.spaceAudio);
+  }
+  state.font=s.font||base.font;state.theme=s.theme||base.theme;state.spaceMotion=s.spaceMotion!==false;
   if(s.practiceUnit!==undefined&&(!Number.isInteger(s.practiceUnit)||s.practiceUnit<0||s.practiceUnit>12))fail('练习单元无效。');
   if(s.practiceTopic!=null&&(!valid.has(s.practiceTopic)||(s.practiceUnit&&bank.topics.find(t=>t.id===s.practiceTopic).unit!==s.practiceUnit)))fail('练习专题无效。');
   state.practiceUnit=s.practiceUnit||0;state.practiceTopic=s.practiceTopic||null;

@@ -6,8 +6,8 @@ android {
         applicationId 'app.netlify.franmotest'
         minSdk 23
         targetSdk 36
-        versionCode = (project.findProperty('qaVersionCode') ?: '19').toString().toInteger()
-        versionName = (project.findProperty('qaVersionName') ?: '2.1.7').toString()
+        versionCode = (project.findProperty('qaVersionCode') ?: '20').toString().toInteger()
+        versionName = (project.findProperty('qaVersionName') ?: '2.2.0').toString()
         def apiUrl = System.getenv('VITE_SITE_URL')
         def authUrl = System.getenv('VITE_SUPABASE_URL')
         if (!apiUrl || !authUrl) throw new GradleException('Configure Cloudflare and Supabase URLs before building')

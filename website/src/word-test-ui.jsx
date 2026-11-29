@@ -1,8 +1,18 @@
 import React,{useEffect,useId,useState} from 'react';
 import {ArrowRight,Check,RotateCcw} from 'lucide-react';
+import {ChoiceMenu} from './choice-menu.jsx';
 import {testScore} from './word-test.js';
 
 const sources={study:'课本过关',daily:'每日检测',mistakes:'错题本'};
+const questionKinds = [
+  {value:'mixed',label:'混合题 · 选择与判断'},
+  {value:'choice',label:'选择题'},
+  {value:'judgement',label:'判断题'},
+];
+const questionDirections = [
+  {value:'fr-zh',label:'看法语选中文'},
+  {value:'zh-fr',label:'看中文选法语'},
+];
 
 export function WordTopicSwitch({mode,onChange}){
   return <div className="word-topic-switch" role="group" aria-label="学习内容切换">
@@ -30,8 +40,14 @@ export function WordTestPanel({request,tests,onStart,onAnswer,onNext}){
     <header><div><small>{current?sources[current.source]:sources[request.source]} · {current?.scope||request.scope}</small><h2 id={titleId}>单词检测</h2></div></header>
     {!current?<div className="wt-setup">
       <p>检测当前组的 {request.ids.length} 个词。自动判分，结果单独保存，不覆盖翻词自评。</p>
-      <label>题型<select value={kind} onChange={e=>setKind(e.target.value)}><option value="mixed">混合题 · 选择与判断</option><option value="choice">选择题</option><option value="judgement">判断题</option></select></label>
-      <label>方向<select value={direction} onChange={e=>setDirection(e.target.value)}><option value="fr-zh">看法语选中文</option><option value="zh-fr">看中文选法语</option></select></label>
+      <div className="choice-field">
+        <span>题型</span>
+        <ChoiceMenu presentation="dropdown" label="题型" value={kind} options={questionKinds} onChange={setKind} />
+      </div>
+      <div className="choice-field">
+        <span>方向</span>
+        <ChoiceMenu presentation="dropdown" label="方向" value={direction} options={questionDirections} onChange={setDirection} />
+      </div>
       <button className="dp-button primary" onClick={()=>{if(onStart({...request,kind,direction}))setShowSession(true);}}>开始检测<ArrowRight size={16}/></button>
     </div>
     :current.completedAt?<div className="wt-result">

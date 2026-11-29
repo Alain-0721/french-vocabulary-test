@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FranLumi v2.2 · 可交互前端原型</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Self-contained outer workbench wrapper (safe without :root overrides) */
+    .proto-workbench {
+      min-height: 100vh;
+      background: #eef1f7;
+      color: #1f2937;
+      padding: 12px 16px 28px;
+      transition: background 0.25s ease;
+    }
+    .proto-workbench[data-dark="true"] {
+      background: #0d131a;
+      color: #e5ecf6;
+    }
+
+    /* Control Bar */
+    .proto-console {
+      max-width: 1180px;
+      margin: 0 auto 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #dce2ee;
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 4px 16px rgba(20, 32, 60, 0.05);
+      backdrop-filter: blur(10px);
+    }
+    .proto-workbench[data-dark="true"] .proto-console {
+      background: rgba(24, 34, 46, 0.94);
+      border-color: #2c3b4e;
+      color: #dce6f5;
+    }
+    .proto-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .proto-pill-group {
+      display: inline-flex;
+      background: #f1f4fa;
+      border: 1px solid #dde3ef;
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .proto-workbench[data-dark="true"] .proto-pill-group {
+      background: #111923;
+      border-color: #2b394a;
+    }
+    .proto-pill {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.16s ease;
+    }
+    .proto-pill.active {
+      background: #5472db;
+      color: #ffffff;
+    }
+    .proto-pill.active-warn {
+      background: #c25969;
+      color: #ffffff;
+    }
+    .proto-hud {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #dde3ef;
+      font-size: 12px;
+    }
+    .proto-workbench[data-dark="true"] .proto-hud {
+      border-top-color: #2c3b4e;
+    }
+    @media (max-width: 760px) {
+      .proto-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .proto-metric {
+      background: #f8f9fc;
+      border: 1px solid #e4e9f3;
+      border-radius: 9px;
+      padding: 7px 10px;
+    }
+    .proto-workbench[data-dark="true"] .proto-metric {
+      background: #131c27;
+      border-color: #283648;
+    }
+
+    /* FranLumi App Stage — Authentic Dual-Space Palette */
+    .fl-frame-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      transition: max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fl-frame-wrap[data-viewport="mobile"] {
+      max-width: 394px;
+    }
+
+    .fl-app {
+      --fl-bg: #f7f8fc;
+      --fl-panel: #ffffff;
+      --fl-subtle: #eef1ff;
+      --fl-subtle-2: #f3f5fb;
+      --fl-ink: #253041;
+      --fl-muted: #687387;
+      --fl-line: #e4e8f2;
+      --fl-accent: #5472db;
+      --fl-accent-ink: #ffffff;
+      --fl-good: #3d886c;
+      --fl-good-bg: #edf7f2;
+      --fl-bad: #b86473;
+      --fl-bad-bg: #fdf1f3;
+      --fl-scale: 1;
+
+      position: relative;
+      overflow: hidden;
+      background: var(--fl-bg);
+      color: var(--fl-ink);
+      border: 1px solid var(--fl-line);
+      border-radius: 18px;
+      box-shadow: 0 14px 40px rgba(22, 34, 62, 0.09);
+      min-height: 670px;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .fl-app[data-space="grammar"] {
+      --fl-bg: #fbf8f2;
+      --fl-panel: #fffefb;
+      --fl-subtle: #f2eadb;
+      --fl-subtle-2: #f6f2e8;
+      --fl-ink: #333c36;
+      --fl-muted: #6e7569;
+      --fl-line: #e7e3d8;
+      --fl-accent: #a57736;
+      --fl-accent-ink: #ffffff;
+      --fl-good: #68835c;
+      --fl-good-bg: #eef4ea;
+      --fl-bad: #a87b61;
+      --fl-bad-bg: #fbeee8;
+    }
+    .fl-app[data-space="words"][data-dark="true"] {
+      --fl-bg: #131d28;
+      --fl-panel: #1c2836;
+      --fl-subtle: #25364c;
+      --fl-subtle-2: #17222f;
+      --fl-ink: #d7e1ef;
+      --fl-muted: #9ab0c7;
+      --fl-line: #2f3e50;
+      --fl-accent: #8da5f6;
+      --fl-accent-ink: #111a24;
+      --fl-good: #65ad8f;
+      --fl-good-bg: #1d362f;
+      --fl-bad: #e6abb6;
+      --fl-bad-bg: #3b252c;
+    }
+    .fl-app[data-space="grammar"][data-dark="true"] {
+      --fl-bg: #20241f;
+      --fl-panel: #292e27;
+      --fl-subtle: #383b2d;
+      --fl-subtle-2: #242922;
+      --fl-ink: #e2e6da;
+      --fl-muted: #aeb7a3;
+      --fl-line: #3f4638;
+      --fl-accent: #d2ae70;
+      --fl-accent-ink: #1f231e;
+      --fl-good: #9ec088;
+      --fl-good-bg: #30402b;
+      --fl-bad: #edc5af;
+      --fl-bad-bg: #453029;
+    }
+    .fl-app[data-font="comfortable"] { --fl-scale: 1.08; }
+    .fl-app[data-font="large"] { --fl-scale: 1.16; }
+
+    .fl-serif { font-family: Georgia, "Times New Roman", serif; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Liquid Space Transition Curtain */
+    .fl-liquid {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(102%);
+      transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+    .fl-liquid.active {
+      opacity: 1;
+      transform: translateY(0%);
+    }
+
+    /* Unified Top Header */
+    .fl-topbar {
+      background: var(--fl-panel);
+      border-bottom: 1px solid var(--fl-line);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 30;
+    }
+    .fl-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .fl-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--fl-subtle);
+      color: var(--fl-accent);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+    .fl-space-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 12px;
+      background: var(--fl-subtle-2);
+      border: 1px solid var(--fl-line);
+      gap: 3px;
+    }
+    .fl-space-btn {
+      border: 0;
+      padding: 6px 13px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: var(--fl-muted);
+      transition: all 0.18s ease;
+    }
+    .fl-space-btn.active {
+      background: var(--fl-panel);
+      color: var(--fl-accent);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Shell Body Grid */
+    .fl-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 216px minmax(0, 1fr);
+    }
+    .fl-frame-wrap[data-viewport="mobile"] .fl-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    @media (max-width: 820px) {
+      .fl-body { grid-template-columns: minmax(0, 1fr); }
+      .fl-sidebar { display: none !important; }
+      .fl-mobile-nav { display: grid !important; }
+    }
+
+    .fl-sidebar {
+      background: var(--fl-panel);
+      border-right: 1px solid var(--fl-line);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .fl-frame-wrap[data-viewport="mobile"] .fl-sidebar {
+      display: none;
+    }
+
+    .fl-nav-btn {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--fl-muted);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      margin-bottom: 3px;
+    }
+    .fl-nav-btn:hover {
+      background: var(--fl-subtle-2);
+      color: var(--fl-ink);
+    }
+    .fl-nav-btn.active {
+      background: var(--fl-subtle);
+      color: var(--fl-accent);
+      font-weight: 600;
+    }
+
+    .fl-main {
+      padding: 18px 22px 26px;
+      overflow-y: auto;
+    }
+    .fl-frame-wrap[data-viewport="mobile"] .fl-main {
+      padding: 14px 14px 20px;
+    }
+
+    .fl-mobile-nav {
+      display: none;
+      background: var(--fl-panel);
+      border-top: 1px solid var(--fl-line);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      padding: 6px 6px;
+      gap: 4px;
+    }
+    .fl-frame-wrap[data-viewport="mobile"] .fl-mobile-nav {
+      display: grid;
+    }
+
+    /* Reusable UI Elements inside FranLumi */
+    .fl-card {
+      background: var(--fl-panel);
+      border: 1px solid var(--fl-line);
+      border-radius: 14px;
+    }
+    .fl-btn {
+      border: 1px solid var(--fl-line);
+      background: var(--fl-panel);
+      color: var(--fl-ink);
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .fl-btn:hover {
+      border-color: var(--fl-accent);
+      color: var(--fl-accent);
+    }
+    .fl-btn-primary {
+      border-color: var(--fl-accent);
+      background: var(--fl-accent);
+      color: var(--fl-accent-ink);
+    }
+    .fl-btn-primary:hover {
+      opacity: 0.92;
+      color: var(--fl-accent-ink);
+    }
+    .fl-input {
+      background: var(--fl-panel);
+      color: var(--fl-ink);
+      border: 1px solid var(--fl-line);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 13px;
+      outline: none;
+    }
+    .fl-input:focus {
+      border-color: var(--fl-accent);
+    }
+    .fl-word-row {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--fl-line);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .fl-word-row:last-child { border-bottom: 0; }
+    .fl-word-row:hover {
+      background: var(--fl-subtle-2);
+    }
+    .fl-word-row.focused {
+      box-shadow: inset 3.5px 0 0 var(--fl-accent);
+      background: var(--fl-subtle-2);
+    }
+    .fl-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 240px;
+      background: var(--fl-panel);
+      border: 1px solid var(--fl-line);
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+      padding: 6px;
+      z-index: 50;
+    }
+    .fl-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 70;
+      background: rgba(12, 18, 28, 0.46);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .fl-toast {
+      position: absolute;
+      bottom: 18px;
+      right: 18px;
+      z-index: 80;
+      background: var(--fl-ink);
+      color: var(--fl-panel);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 11px;
+      border-radius: 5px;
+      border: 1px solid var(--fl-line);
+      background: var(--fl-panel);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+  </style>
+</head>
+<body>
+  <div id="workbench" class="proto-workbench" data-dark="false">
+    <!-- Top Interactive Prototype Console -->
+    <section class="proto-console" aria-label="原型控制台">
+      <div class="proto-row">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#5472db;color:#fff;font-weight:700;font-size:12px">FL</span>
+          <div>
+            <div style="font-size:13.5px;font-weight:600">FranLumi v2.2 · 全流程可点击 HTML 原型</div>
+            <div style="font-size:11.5px;opacity:0.72">所有页面、双空间切换、课本懒加载、键盘/鼠标刷词、四选一测验、词典筛选、成长曲线、变位遮盖自测与统一设置均可直接点击操作</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
+          <div class="proto-pill-group" role="group" aria-label="版本模式">
+            <button id="ctl-opt" type="button" class="proto-pill active" onclick="setOptMode('optimized')">v2.2 优化后</button>
+            <button id="ctl-leg" type="button" class="proto-pill" onclick="setOptMode('legacy')">v2.1.7 优化前对比</button>
+          </div>
+          <div class="proto-pill-group" role="group" aria-label="视口尺寸">
+            <button id="ctl-vp-desk" type="button" class="proto-pill active" onclick="setViewport('desktop')">桌面宽屏</button>
+            <button id="ctl-vp-mob" type="button" class="proto-pill" onclick="setViewport('mobile')">手机 390px</button>
+          </div>
+          <button id="ctl-dark" type="button" class="proto-pill" style="border:1px solid #d5dceb" onclick="toggleDark()">☾ 深色模式</button>
+          <select id="ctl-font" aria-label="全局字号" onchange="setFontScale(this.value)" style="font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #d5dceb;background:transparent;color:inherit">
+            <option value="normal">标准字号 100%</option>
+            <option value="comfortable">舒适字号 108%</option>
+            <option value="large">大字模式 116%</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="proto-hud">
+        <div class="proto-metric">
+          <div style="opacity:0.68;display:flex;justify-content:space-between"><span>首屏预载 JS</span><strong id="hud-boot-tag" style="color:#2f855a">-87.8%</strong></div>
+          <div id="hud-boot" class="tabular" style="font-size:13.5px;font-weight:700;margin-top:2px">415.1 KB (134.6 KB gzip)</div>
+        </div>
+        <div class="proto-metric">
+          <div style="opacity:0.68;display:flex;justify-content:space-between"><span>本机 localStorage</span><span id="hud-idb-tag">IDB 35本</span></div>
+          <div id="hud-storage" class="tabular" style="font-size:13.5px;font-weight:700;margin-top:2px">24.2 KB 紧凑快照</div>
+        </div>
+        <div class="proto-metric">
+          <div style="opacity:0.68;display:flex;justify-content:space-between"><span>翻词数组遍历</span><span>索引引擎</span></div>
+          <div id="hud-ops" class="tabular" style="font-size:13.5px;font-weight:700;margin-top:2px">O(1) · 累计 5 次</div>
+        </div>
+        <div class="proto-metric">
+          <div style="opacity:0.68;display:flex;justify-content:space-between"><span>云端 PUT 请求</span><span id="hud-sync-note" style="color:#3d886c">翻词静默</span></div>
+          <div id="hud-puts" class="tabular" style="font-size:13.5px;font-weight:700;margin-top:2px">0 次</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FranLumi Application Frame -->
+    <div id="frame-wrap" class="fl-frame-wrap" data-viewport="desktop">
+      <div id="fl-app" class="fl-app" data-space="words" data-dark="false" data-font="normal">
+        <!-- Liquid Space Transition Curtain -->
+        <div id="fl-liquid" class="fl-liquid">
+          <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;opacity:0.75;margin-bottom:6px">FRANLUMI · ESPACE</div>
+          <div id="liquid-title" class="fl-serif" style="font-size:28px">单词之光</div>
+          <div id="liquid-sub" style="font-size:12.5px;opacity:0.82;margin-top:4px">词汇的光正在铺开</div>
+        </div>
+
+        <!-- Unified Shared Header -->
+        <header id="fl-topbar" class="fl-topbar">
+          <div class="fl-brand" onclick="navigate(state.space === 'words' ? 'home' : 'grammar')">
+            <div class="fl-logo">✦</div>
+            <div>
+              <div class="fl-serif" style="font-size:19px;line-height:1.05">FranLumi</div>
+              <div id="brand-sub" style="font-size:11.5px;color:var(--fl-muted);margin-top:2px">法语之光 · 单一统一壳层</div>
+            </div>
+          </div>
+
+          <div class="fl-space-switch" role="group" aria-label="切换学习空间">
+            <button id="btn-space-words" type="button" class="fl-space-btn active" onclick="switchSpace('words')">☾ 单词之光</button>
+            <button id="btn-space-grammar" type="button" class="fl-space-btn" onclick="switchSpace('grammar')">☀ 语法之光</button>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:8px;position:relative">
+            <!-- Book Switcher -->
+            <div style="position:relative">
+              <button type="button" class="fl-btn" onclick="toggleBookMenu(event)" aria-label="切换课本">
+                <span id="current-book-label" style="font-weight:600">Édito B1</span>
+                <span style="color:var(--fl-muted);font-size:11px">▾</span>
+              </button>
+              <div id="book-dropdown" class="fl-dropdown" style="display:none"></div>
+            </div>
+
+            <button type="button" class="fl-btn" onclick="navigate('settings')" title="统一设置">
+              ⚙ <span>设置</span>
+            </button>
+            <button type="button" class="fl-btn" onclick="state.headerFolded=!state.headerFolded;renderAll()" title="收起或展开顶栏说明" style="padding:6px 9px">
+              <span id="fold-icon">▴</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Optional Legacy Warning Banner -->
+        <div id="legacy-banner" style="display:none;padding:8px 16px;font-size:12px;background:var(--fl-bad-bg);color:var(--fl-bad);border-bottom:1px solid var(--fl-line)">
+          ⚠ <strong>v2.1.7 对比态</strong>：双层导航 DOM 重叠挂载；每次翻词执行 79,920 次线性扫描并直接触发云端 <code>PUT</code>；移动端音标仅 8.5px、助记/错题按钮仅 22×22px，无键盘刷词快捷键。
+        </div>
+
+        <!-- Body: Unified Sidebar + Main View -->
+        <div class="fl-body">
+          <aside class="fl-sidebar">
+            <div>
+              <div id="side-eyebrow" style="font-size:11px;font-weight:700;letter-spacing:0.12em;color:var(--fl-accent);padding:0 10px 8px">VOCABULAIRE</div>
+              <nav id="side-nav"></nav>
+            </div>
+
+            <div style="border-top:1px solid var(--fl-line);padding-top:12px;display:flex;flex-direction:column;gap:10px">
+              <button type="button" onclick="state.showAccountModal=true;renderAll()" class="fl-card" style="padding:10px 12px;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between">
+                <div>
+                  <div id="side-user-name" style="font-size:12.5px;font-weight:600">Alain · 已同步</div>
+                  <div id="side-user-sub" style="font-size:11px;color:var(--fl-muted);margin-top:2px">点击管理账号 / 手动拉取</div>
+                </div>
+                <span style="width:8px;height:8px;border-radius:999px;background:var(--fl-good)"></span>
+              </button>
+              <div style="font-size:11px;color:var(--fl-muted);padding:0 4px;line-height:1.5">
+                已加载分包：<span id="loaded-chunks-count" style="font-weight:600;color:var(--fl-ink)">2</span> 个
+              </div>
+            </div>
+          </aside>
+
+          <main id="main-view" class="fl-main"></main>
+        </div>
+
+        <!-- Mobile Bottom Nav -->
+        <nav id="mobile-nav" class="fl-mobile-nav"></nav>
+
+        <!-- Modal Container -->
+        <div id="modal-root" style="display:none"></div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="fl-toast" style="opacity:0;pointer-events:none;transform:translateY(8px)"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- dictionary-engine:start -->
+  <script>var FranLumiDictionary=(()=>{var p=Object.defineProperty;var b=Object.getOwnPropertyDescriptor;var M=Object.getOwnPropertyNames;var k=Object.prototype.hasOwnProperty;var w=(e,t)=>{for(var c in t)p(e,c,{get:t[c],enumerable:!0})},W=(e,t,c,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let r of M(t))!k.call(e,r)&&r!==c&&p(e,r,{get:()=>t[r],enumerable:!(n=b(t,r))||n.enumerable});return e};var z=e=>W(p({},"__esModule",{value:!0}),e);var P={};w(P,{accentKey:()=>a,canonical:()=>C,chineseMatch:()=>D,chineseSenses:()=>B,filterTextbookWords:()=>H,hasHan:()=>F,meaningParts:()=>u,prepareLookupText:()=>i,stripArticle:()=>g,stripGrammarTags:()=>x,stripReflexive:()=>T,textMatchScore:()=>S,trimSentencePunctuation:()=>_});var m=/[^\x00-\x7f]/,A=/[\u2018\u2019\u02bc\u0060\uff07]/,L=/[\u2010-\u2015\u2212]/,N=/\s{2,}|[^\S ]| '|'\s/u;function a(e){let t=String(e??"").toLowerCase().trim();return m.test(t)&&(t=t.normalize("NFC")),A.test(t)&&(t=t.replace(/[\u2018\u2019\u02bc\u0060\uff07]/g,"'")),L.test(t)&&(t=t.replace(/[\u2010-\u2015\u2212]/g,"-")),N.test(t)&&(t=t.replace(/\s+/g," ").replace(/ *' */g,"'")),t}var h=e=>m.test(e)?e.replace(/œ/g,"oe").replace(/æ/g,"ae").normalize("NFD").replace(/\p{M}/gu,""):e,C=e=>h(a(e)),F=e=>/\p{Script=Han}/u.test(e);function x(e){return e.replace(/\s*\((?:n\.\s*)?(?:m\.|f\.|pl\.|m\.\/f\.)\)/gi,"").trim()}function g(e){return e.replace(/^(?:(?:le\/la|un\/une|de la|du|des|les|le|la|un|une)\s+|l['’](?=\p{L}))/iu,"").trim()}function T(e){return e.replace(/^(?:se\s+|s['’](?=\p{L}))/iu,"").trim()}function u(e){return a(e).split(/[；;，,／/、]+/u).map(t=>t.trim()).filter(Boolean)}function i(e){let t=a(e);return{exact:t,folded:h(t)}}var _=e=>e.replace(/[.!?…]+$/u,"").trimEnd();function B(e){let t=new Set,c=new Set,n=[];for(let r of e){let o=a(r);t.add(o);let f=o.replace(/[（(]([^）)]*)[）)]/gu,(s,l)=>(n.push(l),""));for(let s of u(o.replace(/[（(][^）)]*[）)]/gu,l=>l.replace(/[；;，,／/、]/gu," "))))t.add(s);for(let s of u(f))c.add(s)}return{exact:t,plain:c,notes:n}}function D({exact:e,plain:t,notes:c},n){if(e.has(n))return 1300;if(t.has(n))return 1240;let r=1/0;for(let o of t){if(o.startsWith(n))return 920;o.includes(n)&&(r=Math.min(r,o.length))}return Number.isFinite(r)?680-Math.min(r*4,160):c.some(o=>o.includes(n))?460:0}function S(e,t){return e.exact===t.exact?800:e.folded===t.folded?700:e.exact.startsWith(t.exact)?460:e.folded.startsWith(t.folded)?390:e.folded.includes(t.folded)?170:0}var d=new WeakMap;function H(e,t){let c=i(t);if(!c.exact)return e;let n=d.get(e);return n||(n=e.map(r=>({entry:r,french:[r.fr,g(x(r.fr)),r.lemma_in_book].filter(Boolean).map(i),chinese:[r.zh,...u(r.zh)].map(i)})),d.set(e,n)),n.map(({entry:r,french:o,chinese:f})=>({entry:r,score:Math.max(0,...[...o,...f].map(s=>S(s,c)))})).filter(r=>r.score).sort((r,o)=>o.score-r.score).map(r=>r.entry)}return z(P);})();
+</script>
+  <!-- dictionary-engine:end -->
+
+  <script>
+    // ==========================================
+    // Rich Authentic French Dataset for Prototype
+    // ==========================================
+    const BOOKS = {
+      'edito-b1': {
+        id: 'edito-b1', title: 'Édito B1', level: 'B1 · 2022', totalWords: 1419, chunk: 'word-edito-b1.js (151 KB gzip)', builtin: true, loaded: true,
+        parts: [
+          {
+            id: 'U1P1', label: 'Unité 1 · Part 1', frTitle: 'La vie quotidienne et le travail', zhTitle: '日常生活与职场新形态 · P.14–17',
+            groups: [
+              [
+                { id: 'b1-1', fr: 's’épanouir', ipa: '/se.pa.nwiʁ/', zh: 'v.pr. 充分发展，绽放；身心舒展', mn: '词根 épanouir（花朵盛开）→ 人在理想环境中像花一样舒展绽放。' },
+                { id: 'b1-2', fr: 'le télétravail', ipa: '/lə te.le.tʁa.vaj/', zh: 'n.m. 远程办公，居家办公', mn: 'télé-（远距离）+ travail（工作）→ 远程办公（faire du télétravail）。' },
+                { id: 'b1-3', fr: 'un logement', ipa: '/œ̃ lɔʒ.mɑ̃/', zh: 'n.m. 住房，住所', mn: '动词 loger（居住/留宿）+ 名词后缀 -ment → 住所。' },
+                { id: 'b1-4', fr: 'avoir le coup de foudre', ipa: '/a.vwaʁ lə ku də fudʁ/', zh: 'loc. 一见钟情；一眼迷上某物', mn: 'coup（一击）+ foudre（闪电）→ 像被闪电击中般心动 → 一见钟情。' },
+                { id: 'b1-5', fr: 'la convivialité', ipa: '/la kɔ̃.vi.vja.li.te/', zh: 'n.f. 融洽氛围，亲切好客', mn: 'convivial（亲切欢聚的，源自同桌共餐 convive）+ -ité → 融洽人际氛围。' }
+              ],
+              [
+                { id: 'b1-6', fr: 'démissionner', ipa: '/de.mi.sjɔ.ne/', zh: 'v.i. 辞职，辞去职务', mn: 'dé-（离开/解除）+ mission（职务/使命）→ 解除使命即辞职。' },
+                { id: 'b1-7', fr: 'un entretien d’embauche', ipa: '/œ̃.n‿ɑ̃.tʁə.tjɛ̃ dɑ̃.boʃ/', zh: 'n.m. 求职面试', mn: 'entretien（面谈）+ embauche（招聘录用）→ 求职面试。' },
+                { id: 'b1-8', fr: 'polyvalent(e)', ipa: '/pɔ.li.va.lɑ̃/', zh: 'adj. 多才多艺的，多面手的', mn: 'poly-（多）+ valent（价值/能力）→ 具备多种业务能力的。' },
+                { id: 'b1-9', fr: 'se reconvertir', ipa: '/sə ʁə.kɔ̃.vɛʁ.tiʁ/', zh: 'v.pr. 转行，改行', mn: 're-（重新）+ convertir（转变）→ 职业生涯重新转型。' }
+              ]
+            ]
+          },
+          {
+            id: 'U1P2', label: 'Unité 1 · Part 2', frTitle: 'Habiter autrement en ville', zhTitle: '城市居住与邻里共享 · P.18–21',
+            groups: [
+              [
+                { id: 'b1-10', fr: 'la colocation', ipa: '/la kɔ.lɔ.ka.sjɔ̃/', zh: 'n.f. 合租，共同租房', mn: 'co-（共同）+ location（租房）→ 合租（un colocataire 室友）。' },
+                { id: 'b1-11', fr: 'le loyer', ipa: '/lə lwa.je/', zh: 'n.m. 房租，租金', mn: '源自 louer（租借），每月支付的房租 payer le loyer。' },
+                { id: 'b1-12', fr: 'un quartier animé', ipa: '/œ̃ kaʁ.tje a.ni.me/', zh: 'n.m. 热闹活力的街区', mn: 'quartier（街区）+ animé（有生气的）→ 热闹街区。' },
+                { id: 'b1-13', fr: 'aménager', ipa: '/a.me.na.ʒe/', zh: 'v.t. 布置，装修，规划空间', mn: 'a- + ménage（家务/居所）→ 把居所布置妥当（注意与 déménager 搬家区分）。' }
+              ]
+            ]
+          }
+        ]
+      },
+      'inspire-a1': {
+        id: 'inspire-a1', title: 'Inspire A1', level: 'A1 · 初级', totalWords: 1352, chunk: 'word-inspire-a1.js (118 KB gzip)', builtin: true, loaded: false,
+        parts: [
+          {
+            id: 'IA1-U1', label: 'Unité 1 · Part 1', frTitle: 'Premiers contacts en français', zhTitle: '初次见面与自我介绍 · P.10–13',
+            groups: [[
+              { id: 'ia1-1', fr: 'enchanté(e)', ipa: '/ɑ̃.ʃɑ̃.te/', zh: 'adj. 幸会，非常高兴认识你', mn: '字面意为“被施了魔法般欣喜的” → 初次见面礼貌用语。' },
+              { id: 'ia1-2', fr: 'épeler', ipa: '/e.pə.le/', zh: 'v.t. 拼写，拼读字母', mn: 'Vous pouvez épeler votre nom ? 您能拼一下您的名字吗？' },
+              { id: 'ia1-3', fr: 'la nationalité', ipa: '/la na.sjɔ.na.li.te/', zh: 'n.f. 国籍', mn: 'national（国家的）+ -ité → 国籍。' },
+              { id: 'ia1-4', fr: 'coordonnées', ipa: '/kɔ.ɔʁ.dɔ.ne/', zh: 'n.f.pl. 联系方式（电话/地址/邮箱）', mn: '复数名词，指找到某人的“坐标信息” → 联系方式。' }
+            ]]
+          }
+        ]
+      },
+      'edito-a2': {
+        id: 'edito-a2', title: 'Édito A2', level: 'A2 · 进阶', totalWords: 1218, chunk: 'word-edito-a2.js (108 KB gzip)', builtin: true, loaded: false,
+        parts: [
+          {
+            id: 'EA2-U1', label: 'Unité 1 · Part 1', frTitle: 'Voyages et souvenirs', zhTitle: '旅行见闻与回忆 · P.12–15',
+            groups: [[
+              { id: 'ea2-1', fr: 'un dépaysement', ipa: '/œ̃ de.pe.iz.mɑ̃/', zh: 'n.m. 异域新鲜感，换环境后的放松感', mn: 'dé-（离开）+ pays（国家/故土）+ -ement → 走出熟悉环境的新奇感。' },
+              { id: 'ea2-2', fr: 'rater sa correspondance', ipa: '/ʁa.te sa kɔ.ʁɛs.pɔ̃.dɑ̃s/', zh: 'loc. 错过中转车/换乘航班', mn: 'rater（错过/搞砸）+ correspondance（联程换乘）。' },
+              { id: 'ea2-3', fr: 'une auberge de jeunesse', ipa: '/yn o.bɛʁʒ də ʒœ.nɛs/', zh: 'n.f. 青年旅舍', mn: 'auberge（客栈）+ jeunesse（青年）→ 青年旅舍。' }
+            ]]
+          }
+        ]
+      },
+      'my-notebook': {
+        id: 'my-notebook', title: '我的生词本', level: '随手记 · 个人词库', totalWords: 3, chunk: '本机紧凑存储 (0 KB 额外下载)', builtin: true, loaded: true,
+        parts: [
+          {
+            id: 'NB-1', label: '日常积累 · 第 1 辑', frTitle: 'Mon carnet personnel', zhTitle: '阅读与听力高频表达',
+            groups: [[
+              { id: 'nb-1', fr: 'au fur et à mesure', ipa: '/o fyʁ e a mə.zyʁ/', zh: 'loc. 随着…逐步地，循序渐进地', mn: '写作听力超高频副词短语：随着进程推进逐步发生。' },
+              { id: 'nb-2', fr: 'prendre du recul', ipa: '/pʁɑ̃dʁ dy ʁə.kyl/', zh: 'loc. 退一步冷静思考，拉开审视距离', mn: 'recul（后退）→ 后退一步看全局，保持客观冷静。' },
+              { id: 'nb-3', fr: 'incontournable', ipa: '/ɛ̃.kɔ̃.tuʁ.nabl/', zh: 'adj. 不可错过的，必看的，绕不开的', mn: 'in-（不可）+ contourner（绕开）→ 必去景点/必读经典。' }
+            ]]
+          }
+        ]
+      }
+    };
+
+    const GRAMMAR_TOPICS = [
+      {
+        id: 'g-1', unit: 'U1', page: 'P. 16', title: '复合过去时与未完成过去时的叙事分工', frTitle: 'Passé composé vs Imparfait dans le récit',
+        summary: '过去叙事中，未完成过去时（Imparfait）负责铺陈背景、环境、习惯或持续状态；复合过去时（Passé composé）负责推进主线突发事件或有明确起止的动作。',
+        table: [
+          ['维度', 'Imparfait (未完成过去时)', 'Passé composé (复合过去时)'],
+          ['叙事角色', '背景画布、天气心理、过去习惯', '前景动作、打断背景的事件、先后发生链'],
+          ['典型标志词', 'toujours, d’habitude, pendant que', 'soudain, tout à coup, un jour, d’abord'],
+          ['核心例句', 'Il pleuvait et je lisais au salon.', 'Soudain, le téléphone a sonné.']
+        ],
+        examples: [
+          { fr: 'Je lisais tranquillement au café quand mon ami est entré.', zh: '我正安静地在咖啡馆看书（背景持续），这时我朋友走了进来（突发动作）。' },
+          { fr: 'Avant de déménager à Lyon, elle prenait le métro ligne 4 tous les matins.', zh: '搬去里昂之前，她每天早上都坐地铁 4 号线（过去重复性习惯）。' }
+        ],
+        quiz: [
+          { q: 'Hier soir, je ______ (dormir) profondément quand l’alarme ______ (sonner).', opts: ['dormais / a sonné', 'ai dormi / sonnait', 'dormais / sonnait'], ans: 0, exp: '“正在熟睡”是持续背景用 dormais，“闹钟突然响起”是瞬时打断事件用 a sonné。' },
+          { q: 'Quand il était petit, il ______ (aller) chez ses grands-parents chaque été.', opts: ['est allé', 'allait', 'ira'], ans: 1, exp: 'chaque été（每年夏天）表示过去规律性习惯，使用未完成过去时 allait。' }
+        ]
+      },
+      {
+        id: 'g-2', unit: 'U2', page: 'P. 34', title: '关系代词 qui, que, dont, où 精准辨析', frTitle: 'Les pronoms relatifs simples',
+        summary: '根据先行词在从句中充当的语法成分选择：作主语用 qui，作直接宾语用 que，代替 de + 名词用 dont，作地点或时间状语用 où。',
+        table: [
+          ['关系代词', '从句成分', '典型搭配结构'],
+          ['qui', '主语 (后接变位动词)', 'C’est un collègue qui parle trois langues.'],
+          ['que / qu’', '直接宾语 COD', 'Le film qu’on a vu hier est poignant.'],
+          ['dont', 'de 的补语 (动词/形容词/名词补语)', 'C’est le projet dont je t’ai parlé. (parler de)'],
+          ['où', '地点状语 / 时间状语', 'Le quartier où j’habite ; le jour où il est né.']
+        ],
+        examples: [
+          { fr: 'Voici l’application dont j’ai besoin pour réviser mon vocabulaire.', zh: '这就是我复习词汇所需要的应用程序。（avoir besoin de qqch. → dont）' },
+          { fr: 'L’entreprise où elle travaille propose deux jours de télétravail.', zh: '她就职的那家公司提供每周两天远程办公。（地点状语 → où）' }
+        ],
+        quiz: [
+          { q: 'C’est un livre ______ tout le monde parle cette semaine.', opts: ['que', 'dont', 'où'], ans: 1, exp: 'parler de qqch. 带介词 de，关系代词必须用 dont。' },
+          { q: 'Je me souviens très bien de l’année ______ nous nous sommes rencontrés.', opts: ['où', 'que', 'dont'], ans: 0, exp: '先行词 l’année 在从句中作时间状语，使用关系代词 où。' }
+        ]
+      },
+      {
+        id: 'g-3', unit: 'U3', page: 'P. 52', title: '虚拟式现在时的触发条件与不规则词干', frTitle: 'Le subjonctif présent : emplois et formes',
+        summary: '当主句表达主观意愿、情感态度、必要性（il faut que）、怀疑或特定连词（bien que, pour que, avant que）且主从句主语不同时，从句使用虚拟式。',
+        table: [
+          ['触发类别', '高频主句/连词表达', '例句示范'],
+          ['必要性/判断', 'Il faut que, Il est essentiel que', 'Il faut que tu fasses attention.'],
+          ['情感/愿望', 'Je voudrais que, Je suis ravi(e) que', 'Je suis content qu’elle vienne.'],
+          ['让步/目的连词', 'bien que (尽管), pour que (为了)', 'Bien qu’il soit tard, il continue.']
+        ],
+        examples: [
+          { fr: 'Il est indispensable que vous sachiez utiliser ces connecteurs logiques.', zh: '您必须掌握这些逻辑连接词的用法。（savoir → que vous sachiez）' },
+          { fr: 'Bien qu’il fasse froid ce matin, nous allons courir au parc.', zh: '尽管今天早上很冷，我们还是去公园跑步。（bien que + 虚拟式 fasse）' }
+        ],
+        quiz: [
+          { q: 'Il faut absolument que nous ______ (pouvoir) finir ce dossier avant midi.', opts: ['pouvons', 'puissions', 'pourrons'], ans: 1, exp: 'Il faut que 触发虚拟式，pouvoir 的虚拟式 nous 变位为 puissions。' }
+        ]
+      }
+    ];
+
+    const TENSE_CARDS = [
+      { id: 't-pc', mood: '直陈式 Indicatif', name: '复合过去时 Passé composé', formula: 'avoir / être (现在时) + 过去分词', use: '过去已完成、有明确界限或推进叙事的事件', pos: 'J’ai terminé la révision.', neg: 'Je n’ai pas encore terminé.' },
+      { id: 't-imp', mood: '直陈式 Indicatif', name: '未完成过去时 Imparfait', formula: 'nous 现在时词干 + -ais, -ais, -ait, -ions, -iez, -aient', use: '过去持续状态、景物描写、习惯性动作', pos: 'Nous habitions près de la gare.', neg: 'Nous n’habitions pas loin.' },
+      { id: 't-cond', mood: '条件式 Conditionnel', name: '条件式现在时 Conditionnel présent', formula: '简单将来时词干 + 未完成过去时词尾', use: '委婉请求、礼貌建议、非真实假设结果（si + imparfait）', pos: 'Je voudrais un café allongé, s’il vous plaît.', neg: 'À ta place, je n’attendrais pas.' },
+      { id: 't-subj', mood: '虚拟式 Subjonctif', name: '虚拟式现在时 Subjonctif présent', formula: 'ils 现在时词干 + -e, -es, -e, -ions, -iez, -ent', use: '主观意愿、情感、必要性与让步目的从句', pos: 'J’aimerais qu’il prenne le temps.', neg: 'J’ai peur qu’il ne soit en retard.' }
+    ];
+
+    const CONJ_VERBS = {
+      'être': { zh: '是 / 处于', present: ['suis','es','est','sommes','êtes','sont'], imparfait: ['étais','étais','était','étions','étiez','étaient'], pc: ['ai été','as été','a été','avons été','avez été','ont été'], futur: ['serai','seras','sera','serons','serez','seront'] },
+      'avoir': { zh: '有 / 助动词', present: ['ai','as','a','avons','avez','ont'], imparfait: ['avais','avais','avait','avions','aviez','avaient'], pc: ['ai eu','as eu','a eu','avons eu','avez eu','ont eu'], futur: ['aurai','auras','aura','aurons','aurez','auront'] },
+      'aller': { zh: '去 / 进展', present: ['vais','vas','va','allons','allez','vont'], imparfait: ['allais','allais','allait','allions','alliez','allaient'], pc: ['suis allé(e)','es allé(e)','est allé(e)','sommes allé(e)s','êtes allé(e)(s)','sont allé(e)s'], futur: ['irai','iras','ira','irons','irez','iront'] },
+      'faire': { zh: '做 / 制作 / 天气', present: ['fais','fais','fait','faisons','faites','font'], imparfait: ['faisais','faisais','faisait','faisions','faisiez','faisaient'], pc: ['ai fait','as fait','a fait','avons fait','avez fait','ont fait'], futur: ['ferai','feras','fera','ferons','ferez','feront'] },
+      'prendre': { zh: '拿 / 乘坐 / 吃喝', present: ['prends','prends','prend','prenons','prenez','prennent'], imparfait: ['prenais','prenais','prenait','prenions','preniez','prenaient'], pc: ['ai pris','as pris','a pris','avons pris','avez pris','ont pris'], futur: ['prendrai','prendras','prendra','prendrons','prendrez','prendront'] },
+      'venir': { zh: '来 / 刚做(venir de)', present: ['viens','viens','vient','venons','venez','viennent'], imparfait: ['venais','venais','venait','venions','veniez','venaient'], pc: ['suis venu(e)','es venu(e)','est venu(e)','sommes venu(e)s','êtes venu(e)(s)','sont venu(e)s'], futur: ['viendrai','viendras','viendra','viendrons','viendrez','viendront'] }
+    };
+    const PERSONS = ['je / j’', 'tu', 'il / elle / on', 'nous', 'vous', 'ils / elles'];
+
+    // ==========================================
+    // Interactive Application State
+    // ==========================================
+    const state = {
+      optMode: 'optimized',
+      viewport: 'desktop',
+      dark: false,
+      font: 'normal',
+      headerFolded: false,
+
+      space: 'words',
+      route: 'study', // words: 'home'|'study'|'dictionary'|'growth'|'books'|'settings' ; grammar: 'grammar'|'tenses'|'conjugation'|'settings'
+      bookId: 'edito-b1',
+      partIdx: 0,
+      groupIdx: 0,
+      bookLoading: null,
+
+      // Word Study state
+      studyMode: 'translation', // 'translation' | 'quiz'
+      cardLayout: 'classic',    // 'classic' | 'right'
+      defaultShuffle: false,
+      shuffledIds: null,
+      showKbdHint: true,
+      focusedIdx: 0,
+      opened: { 'b1-1': true },
+      votes: { 'b1-2': 'good' },
+      mnemonics: {},
+      mistakes: { 'b1-4': true },
+
+      // Word Quiz state
+      quizPos: 0,
+      quizSelected: null,
+      quizScore: 0,
+      quizFinished: false,
+
+      // Dictionary state (persisted across tab switches!)
+      dictQuery: '',
+      dictLimit: 40,
+      dictFilter: 'all', // 'all' | 'mistake' | 'good' | 'unvoted'
+      newWordFr: '',
+      newWordZh: '',
+
+      // Growth chart state
+      growthPeriod: 'day', // 'day' | 'week' | 'month'
+
+      // Grammar & Tense & Conjugation state
+      selectedGrammarId: 'g-1',
+      grammarBookmarks: { 'g-1': true },
+      showGrammarZh: true,
+      grammarQuizAnswers: {},
+      conjLoaded: false,
+      conjLoading: false,
+      conjVerb: 'prendre',
+      conjTense: 'present',
+      conjMaskMode: false,
+      conjRevealed: {},
+
+      // Settings & Account & Modals
+      user: { loggedIn: true, name: 'Alain', email: 'alain@franlumi.fr' },
+      guestMerged: false,
+      offlinePreloaded: false,
+      offlinePreloading: false,
+      showBookMenu: false,
+      showAccountModal: false,
+      showImportModal: false,
+      customBookCount: 1,
+
+      // Telemetry counters
+      opsCount: 5,
+      cloudPuts: 0,
+      syncStatusText: '翻词静默 (0 PUT)',
+      loadedChunks: new Set(['app-shell', 'word-edito-b1'])
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+      }, 2200);
+    }
+
+    function currentBook() { return BOOKS[state.bookId] || BOOKS['edito-b1']; }
+    function currentPart() {
+      const b = currentBook();
+      return b.parts[Math.min(state.partIdx, b.parts.length - 1)];
+    }
+    function currentWords() {
+      const p = currentPart();
+      const raw = p.groups[Math.min(state.groupIdx, p.groups.length - 1)] || [];
+      if (!state.shuffledIds) return raw;
+      const map = new Map(raw.map(w => [w.id, w]));
+      const ordered = state.shuffledIds.map(id => map.get(id)).filter(Boolean);
+      return ordered.length === raw.length ? ordered : raw;
+    }
+    function allBookWords(book = currentBook()) {
+      const out = [];
+      book.parts.forEach(p => p.groups.forEach(g => g.forEach(w => out.push({ ...w, partLabel: p.label }))));
+      return out;
+    }
+
+    // ==========================================
+    // Top Console Handlers
+    // ==========================================
+    function setOptMode(mode) {
+      state.optMode = mode;
+      state.opsCount = mode === 'legacy' ? 79920 : 5;
+      state.syncStatusText = mode === 'legacy' ? '每次翻词均触发 PUT' : '翻词静默 (0 PUT)';
+      showToast(mode === 'legacy' ? '已切换至 v2.1.7 优化前对比态' : '已切换至 v2.2 优化方案');
+      renderAll();
+    }
+    function setViewport(vp) {
+      state.viewport = vp;
+      document.getElementById('frame-wrap').dataset.viewport = vp;
+      renderAll();
+    }
+    function toggleDark() {
+      state.dark = !state.dark;
+      document.getElementById('workbench').dataset.dark = String(state.dark);
+      document.getElementById('fl-app').dataset.dark = String(state.dark);
+      document.getElementById('ctl-dark').textContent = state.dark ? '☀ 浅色模式' : '☾ 深色模式';
+      renderAll();
+    }
+    function setFontScale(scale) {
+      state.font = scale;
+      document.getElementById('fl-app').dataset.font = scale;
+      renderAll();
+    }
+
+    // ==========================================
+    // Navigation, Space Transition & Lazy Book Loader
+    // ==========================================
+    function switchSpace(targetSpace) {
+      if (state.space === targetSpace && state.route !== 'settings') return;
+      const curtain = document.getElementById('fl-liquid');
+      const toGrammar = targetSpace === 'grammar';
+      curtain.style.background = toGrammar
+        ? (state.dark ? '#292e27' : '#f3ebdb')
+        : (state.dark ? '#1c2836' : '#eef1ff');
+      curtain.style.color = toGrammar
+        ? (state.dark ? '#d2ae70' : '#967035')
+        : (state.dark ? '#8da5f6' : '#5472db');
+      document.getElementById('liquid-title').textContent = toGrammar ? '语法之光' : '单词之光';
+      document.getElementById('liquid-sub').textContent = toGrammar ? '规则与句式的光正在铺开' : '词汇与语感的光正在铺开';
+      curtain.classList.add('active');
+
+      setTimeout(() => {
+        state.space = targetSpace;
+        state.route = toGrammar ? 'grammar' : 'study';
+        if (toGrammar) state.loadedChunks.add('grammar-data');
+        document.getElementById('fl-app').dataset.space = targetSpace;
+        renderAll();
+      }, 230);
+      setTimeout(() => curtain.classList.remove('active'), 530);
+    }
+
+    function navigate(route) {
+      state.showBookMenu = false;
+      state.route = route;
+      if (route === 'conjugation' && !state.conjLoaded && !state.conjLoading && state.optMode === 'optimized') {
+        state.conjLoading = true;
+        renderAll();
+        setTimeout(() => {
+          state.conjLoading = false;
+          state.conjLoaded = true;
+          state.loadedChunks.add('conjugation-data');
+          showToast('已按需加载 conjugation-data.js (74.3 KB gzip)');
+          renderAll();
+        }, 380);
+        return;
+      }
+      renderAll();
+    }
+
+    function toggleBookMenu(e) {
+      e.stopPropagation();
+      state.showBookMenu = !state.showBookMenu;
+      renderBookDropdown();
+    }
+    window.addEventListener('click', () => {
+      if (state.showBookMenu) {
+        state.showBookMenu = false;
+        renderBookDropdown();
+      }
+    });
+
+    function selectBook(bookId) {
+      state.showBookMenu = false;
+      const target = BOOKS[bookId];
+      if (!target) return;
+      if (!target.loaded && state.optMode === 'optimized') {
+        state.bookLoading = target.title;
+        renderAll();
+        setTimeout(() => {
+          target.loaded = true;
+          state.bookLoading = null;
+          state.bookId = bookId;
+          state.partIdx = 0;
+          state.groupIdx = 0;
+          state.focusedIdx = 0;
+          state.shuffledIds = null;
+          state.loadedChunks.add(bookId);
+          if (state.space !== 'words') {
+            state.space = 'words';
+            document.getElementById('fl-app').dataset.space = 'words';
+          }
+          if (state.route === 'books') state.route = 'study';
+          showToast(`已按需加载《${target.title}》分包`);
+          renderAll();
+        }, 340);
+        return;
+      }
+      state.bookId = bookId;
+      state.partIdx = 0;
+      state.groupIdx = 0;
+      state.focusedIdx = 0;
+      state.shuffledIds = null;
+      if (state.space !== 'words') {
+        state.space = 'words';
+        document.getElementById('fl-app').dataset.space = 'words';
+      }
+      if (state.route === 'books') state.route = 'study';
+      renderAll();
+    }
+
+    // ==========================================
+    // Word Study Actions & Keyboard Controller
+    // ==========================================
+    function flipWord(idx) {
+      const words = currentWords();
+      const w = words[idx];
+      if (!w) return;
+      state.focusedIdx = idx;
+      state.opened[w.id] = !state.opened[w.id];
+      if (state.optMode === 'legacy') {
+        state.opsCount += 79920;
+        state.cloudPuts += 1;
+        state.syncStatusText = '翻词写盘 2.25MB + PUT!';
+      } else {
+        state.opsCount += 1;
+        state.syncStatusText = 'ephemeral 本机保存 (0 PUT)';
+      }
+      renderAll();
+    }
+
+    function voteWord(idx, verdict) {
+      const words = currentWords();
+      const w = words[idx];
+      if (!w) return;
+      state.focusedIdx = idx;
+      state.opened[w.id] = true;
+      state.votes[w.id] = verdict;
+      if (verdict === 'bad') state.mistakes[w.id] = true;
+
+      if (state.optMode === 'legacy') {
+        state.opsCount += 84360;
+        state.cloudPuts += 1;
+        state.syncStatusText = '全量扫描 4 书 + PUT';
+      } else {
+        state.opsCount += 2;
+        state.cloudPuts += 1;
+        state.syncStatusText = '单书增量成长 + 云同步';
+        for (let step = 1; step <= words.length; step++) {
+          const next = (idx + step) % words.length;
+          if (!state.votes[words[next].id]) {
+            state.focusedIdx = next;
+            break;
+          }
+        }
+      }
+      renderAll();
+    }
+
+    function toggleMnemonic(idx) {
+      const w = currentWords()[idx];
+      if (!w) return;
+      state.focusedIdx = idx;
+      state.mnemonics[w.id] = !state.mnemonics[w.id];
+      renderAll();
+    }
+
+    function toggleMistake(id) {
+      state.mistakes[id] = !state.mistakes[id];
+      state.cloudPuts += 1;
+      showToast(state.mistakes[id] ? '已加入错题本' : '已从错题本移出（计入掌握巩固）');
+      renderAll();
+    }
+
+    function shuffleCurrentGroup() {
+      const words = currentWords().slice();
+      for (let i = words.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [words[i], words[j]] = [words[j], words[i]];
+      }
+      state.shuffledIds = words.map(w => w.id);
+      state.focusedIdx = 0;
+      showToast('已随机打乱当前分组词序');
+      renderAll();
+    }
+
+    function toggleOpenAll() {
+      const words = currentWords();
+      const allOpen = words.every(w => state.opened[w.id]);
+      words.forEach(w => { state.opened[w.id] = !allOpen; });
+      renderAll();
+    }
+
+    function startQuizMode() {
+      state.studyMode = 'quiz';
+      state.quizPos = 0;
+      state.quizSelected = null;
+      state.quizScore = 0;
+      state.quizFinished = false;
+      renderAll();
+    }
+
+    function answerWordQuiz(choiceIdx, isCorrect) {
+      if (state.quizSelected !== null) return;
+      state.quizSelected = choiceIdx;
+      const w = currentWords()[state.quizPos];
+      if (isCorrect) {
+        state.quizScore += 1;
+        state.votes[w.id] = 'good';
+      } else {
+        state.votes[w.id] = 'bad';
+        state.mistakes[w.id] = true;
+      }
+      state.cloudPuts += 1;
+      renderAll();
+    }
+
+    function nextWordQuiz() {
+      const words = currentWords();
+      if (state.quizPos + 1 >= words.length) {
+        state.quizFinished = true;
+      } else {
+        state.quizPos += 1;
+        state.quizSelected = null;
+      }
+      renderAll();
+    }
+
+    // Desktop Keyboard Study Flow
+    window.addEventListener('keydown', e => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName)) return;
+      if (e.key === 'Escape') {
+        if (state.showAccountModal || state.showImportModal || state.showBookMenu) {
+          state.showAccountModal = false;
+          state.showImportModal = false;
+          state.showBookMenu = false;
+          renderAll();
+        }
+        return;
+      }
+      if (state.optMode === 'legacy' || state.space !== 'words' || state.route !== 'study' || state.studyMode !== 'translation') return;
+      const words = currentWords();
+      if (!words.length) return;
+
+      if (e.key === 'ArrowDown' || e.key === 'j' || e.key === 'J') {
+        e.preventDefault();
+        state.focusedIdx = (state.focusedIdx + 1) % words.length;
+        renderAll();
+      } else if (e.key === 'ArrowUp' || e.key === 'k' || e.key === 'K') {
+        e.preventDefault();
+        state.focusedIdx = (state.focusedIdx - 1 + words.length) % words.length;
+        renderAll();
+      } else if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        flipWord(state.focusedIdx);
+      } else if (e.key === '1') {
+        e.preventDefault();
+        voteWord(state.focusedIdx, 'good');
+      } else if (e.key === '2') {
+        e.preventDefault();
+        voteWord(state.focusedIdx, 'bad');
+      } else if (e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        toggleMnemonic(state.focusedIdx);
+      } else if (e.key === 'b' || e.key === 'B') {
+        e.preventDefault();
+        toggleMistake(words[state.focusedIdx].id);
+      } else if (e.key === '[') {
+        e.preventDefault();
+        const gLen = currentPart().groups.length;
+        state.groupIdx = (state.groupIdx - 1 + gLen) % gLen;
+        state.focusedIdx = 0;
+        renderAll();
+      } else if (e.key === ']') {
+        e.preventDefault();
+        const gLen = currentPart().groups.length;
+        state.groupIdx = (state.groupIdx + 1) % gLen;
+        state.focusedIdx = 0;
+        renderAll();
+      }
+    });
+
+    // ==========================================
+    // Custom Book Import & Notebook Addition
+    // ==========================================
+    function addWordToNotebook() {
+      const fr = state.newWordFr.trim();
+      const zh = state.newWordZh.trim();
+      if (!fr || !zh) {
+        showToast('请输入法语词条与中文释义');
+        return;
+      }
+      const nb = BOOKS['my-notebook'];
+      const id = 'nb-' + Date.now();
+      nb.parts[0].groups[0].unshift({
+        id, fr, ipa: '/personnalisé/', zh, mn: '个人随手记词条 · 已存入 24KB 紧凑快照'
+      });
+      nb.totalWords = nb.parts[0].groups[0].length;
+      state.newWordFr = '';
+      state.newWordZh = '';
+      state.cloudPuts += 1;
+      showToast(`已将 “${fr}” 添加至《我的生词本》`);
+      renderAll();
+    }
+
+    function createCustomIdbBook(titleInput, rawLines) {
+      const title = (titleInput || '').trim() || `DELF B2 高频冲刺 #${state.customBookCount}`;
+      const lines = (rawLines || '').split('\n').map(s => s.trim()).filter(Boolean);
+      const parsed = lines.map((line, i) => {
+        const parts = line.split(/[—\-|:：	]+/);
+        const fr = (parts[0] || 'un enjeu').trim();
+        const zh = (parts.slice(1).join(' ') || 'n.m. 重大利害关系，挑战').trim();
+        return { id: `idb-${Date.now()}-${i}`, fr, ipa: '/lexique.idb/', zh, mn: '自定义导入词库 · 落盘于 IndexedDB (不占 localStorage 5MB 配额)' };
+      });
+      const words = parsed.length ? parsed : [
+        { id: `idb-${Date.now()}-1`, fr: 'un enjeu majeur', ipa: '/œ̃.n‿ɑ̃.ʒø ma.ʒœʁ/', zh: 'n.m. 重大议题，核心挑战', mn: 'DELF B2 口语写作灵魂高频词：les enjeux écologiques 环境议题。' },
+        { id: `idb-${Date.now()}-2`, fr: 'nuancer son propos', ipa: '/ny.ɑ̃.se sɔ̃ pʁɔ.po/', zh: 'loc. 使观点更辩证严谨', mn: 'nuance（细微差别）→ 让论述不绝对化，体现 B2 思辨力。' },
+        { id: `idb-${Date.now()}-3`, fr: 'sensibiliser le public', ipa: '/sɑ̃.si.bi.li.ze/', zh: 'loc. 提高公众意识', mn: 'sensible（敏感的/有感知的）→ 唤醒公众对某议题的关注。' }
+      ];
+      const id = 'custom-' + (++state.customBookCount);
+      BOOKS[id] = {
+        id, title, level: 'IndexedDB 自定义词书', totalWords: words.length,
+        chunk: 'IndexedDB 本地词库仓 (0 网络请求)', builtin: false, loaded: true,
+        parts: [{ id: id + '-P1', label: 'Dossier 1 · 核心词表', frTitle: title, zhTitle: 'IndexedDB 导入词表 · 容量上限 35 本', groups: [words] }]
+      };
+      state.showImportModal = false;
+      state.bookId = id;
+      state.partIdx = 0;
+      state.groupIdx = 0;
+      state.route = 'study';
+      showToast(`已导入《${title}》至 IndexedDB 并切换学习`);
+      renderAll();
+    }
+
+    function preloadAllOfflineChunks() {
+      if (state.offlinePreloaded || state.offlinePreloading) return;
+      state.offlinePreloading = true;
+      renderAll();
+      setTimeout(() => {
+        Object.values(BOOKS).forEach(b => { b.loaded = true; state.loadedChunks.add(b.id); });
+        state.conjLoaded = true;
+        state.loadedChunks.add('grammar-data');
+        state.loadedChunks.add('conjugation-data');
+        state.offlinePreloading = false;
+        state.offlinePreloaded = true;
+        showToast('全部 4 本内置课本与语法/变位分包已缓存至离线仓');
+        renderAll();
+      }, 550);
+    }
+
+    function downloadMockBackup() {
+      const payload = {
+        schema: 'franlumi-multi-backup-v2',
+        exportedAt: new Date().toISOString(),
+        compatibleWithLegacyApk: true,
+        activeBook: state.bookId,
+        summary: {
+          votedCount: Object.keys(state.votes).length,
+          mistakeCount: Object.values(state.mistakes).filter(Boolean).length,
+          grammarBookmarks: Object.keys(state.grammarBookmarks).filter(k => state.grammarBookmarks[k])
+        },
+        votes: state.votes,
+        mistakes: state.mistakes
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `franlumi-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已拼装静态词库并导出兼容版 JSON 备份');
+    }
+
+    // ==========================================
+    // Render Views
+    // ==========================================
+    function renderBookDropdown() {
+      const el = document.getElementById('book-dropdown');
+      if (!state.showBookMenu) {
+        el.style.display = 'none';
+        return;
+      }
+      el.style.display = 'block';
+      el.innerHTML = Object.values(BOOKS).map(b => {
+        const active = b.id === state.bookId;
+        const badge = b.loaded ? '已就绪' : '按需加载';
+        return `<button type="button" onclick="selectBook('${b.id}')" style="width:100%;border:0;background:${active ? 'var(--fl-subtle)' : 'transparent'};color:${active ? 'var(--fl-accent)' : 'var(--fl-ink)'};padding:8px 10px;border-radius:8px;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;margin-bottom:2px">
+          <div>
+            <div style="font-weight:600">${b.title}</div>
+            <div style="font-size:11px;color:var(--fl-muted)">${b.level} · ${b.totalWords} 词</div>
+          </div>
+          <span style="font-size:10.5px;padding:2px 6px;border-radius:6px;background:var(--fl-subtle-2);color:${b.loaded ? 'var(--fl-good)' : 'var(--fl-muted)'}">${badge}</span>
+        </button>`;
+      }).join('') + `
+        <div style="border-top:1px solid var(--fl-line);margin-top:4px;padding-top:4px">
+          <button type="button" onclick="state.showBookMenu=false;state.showImportModal=true;renderAll()" style="width:100%;border:0;background:transparent;color:var(--fl-accent);padding:7px 10px;border-radius:8px;text-align:left;cursor:pointer;font-size:12px;font-weight:600">+ 导入自定义词库 (IndexedDB)</button>
+        </div>
+      `;
+    }
+
+    function renderHomeView() {
+      const b = currentBook();
+      const all = allBookWords(b);
+      const voted = all.filter(w => state.votes[w.id]).length;
+      const good = all.filter(w => state.votes[w.id] === 'good').length;
+      const mistakeCount = Object.values(state.mistakes).filter(Boolean).length;
+      const pct = Math.min(100, Math.round((voted / Math.max(1, all.length)) * 100));
+
+      return `
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <section class="fl-card" style="padding:20px 22px;background:linear-gradient(135deg, var(--fl-panel) 0%, var(--fl-subtle) 100%)">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+              <div>
+                <div style="font-size:11.5px;font-weight:700;letter-spacing:0.1em;color:var(--fl-accent)">BONJOUR · 今日词汇之光</div>
+                <h1 class="fl-serif" style="font-size:24px;margin:4px 0 6px">继续《${b.title}》学习旅程</h1>
+                <p style="font-size:13px;color:var(--fl-muted);margin:0">当前分包：<code>${b.chunk}</code> · 首屏仅预载壳层，切换其他课本时毫秒级按需拉取。</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="fl-btn fl-btn-primary" style="padding:9px 16px;font-size:13px" onclick="navigate('study')">继续课本过关 →</button>
+                <button type="button" class="fl-btn" style="padding:9px 14px;font-size:13px" onclick="state.dictFilter='mistake';navigate('dictionary')">错题巩固 (${mistakeCount})</button>
+              </div>
+            </div>
+
+            <div style="margin-top:16px">
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px">
+                <span>当前示例章节完成度</span>
+                <span class="tabular"><strong>${voted}</strong> / ${all.length} 词 (${pct}%) · 已掌握 ${good} 词</span>
+              </div>
+              <div style="height:8px;border-radius:999px;background:var(--fl-panel);overflow:hidden;border:1px solid var(--fl-line)">
+                <div style="height:100%;width:${Math.max(6, pct)}%;background:var(--fl-accent);border-radius:999px;transition:width 0.3s ease"></div>
+              </div>
+            </div>
+          </section>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">
+            <div class="fl-card" style="padding:15px;cursor:pointer" onclick="navigate('study')">
+              <div style="font-size:12px;color:var(--fl-accent);font-weight:600">⌨ 键盘刷词工作流</div>
+              <div style="font-size:15px;font-weight:600;margin:4px 0">支持 Space / 1 / 2 极速判词</div>
+              <div style="font-size:12px;color:var(--fl-muted)">无需鼠标往返移动，判完自动推进到下一词。</div>
+            </div>
+            <div class="fl-card" style="padding:15px;cursor:pointer" onclick="navigate('books')">
+              <div style="font-size:12px;color:var(--fl-good);font-weight:600">📦 IndexedDB 词库仓</div>
+              <div style="font-size:15px;font-weight:600;margin:4px 0">已加载 ${state.loadedChunks.size} 个按需分包</div>
+              <div style="font-size:12px;color:var(--fl-muted)">支持导入最多 35 本自定义 Excel / JSON 词书。</div>
+            </div>
+            <div class="fl-card" style="padding:15px;cursor:pointer" onclick="switchSpace('grammar')">
+              <div style="font-size:12px;color:#a57736;font-weight:600">☀ 双空间无缝流转</div>
+              <div style="font-size:15px;font-weight:600;margin:4px 0">前往语法之光精读与变位</div>
+              <div style="font-size:12px;color:var(--fl-muted)">保留液态幕布过场与暖金纸面阅读体验。</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStudyView() {
+      const b = currentBook();
+      const part = currentPart();
+      const words = currentWords();
+      const isOpt = state.optMode === 'optimized';
+      const isMobile = state.viewport === 'mobile';
+
+      const done = words.filter(w => state.votes[w.id]).length;
+      const good = words.filter(w => state.votes[w.id] === 'good').length;
+      const bad = done - good;
+      const acc = done ? Math.round((good / done) * 100) + '%' : '—';
+
+      const partTabs = b.parts.map((p, idx) => `
+        <button type="button" class="fl-btn ${idx === state.partIdx ? 'fl-btn-primary' : ''}" onclick="state.partIdx=${idx};state.groupIdx=0;state.focusedIdx=0;state.shuffledIds=null;renderAll()">${p.label}</button>
+      `).join('');
+
+      const groupTabs = part.groups.map((g, idx) => `
+        <button type="button" onclick="state.groupIdx=${idx};state.focusedIdx=0;state.shuffledIds=null;state.studyMode='translation';renderAll()" style="border:0;padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;background:${state.groupIdx === idx && state.studyMode === 'translation' ? 'var(--fl-subtle)' : 'transparent'};color:${state.groupIdx === idx && state.studyMode === 'translation' ? 'var(--fl-accent)' : 'var(--fl-muted)'}">第 ${idx + 1} 组 (${g.length}词)</button>
+      `).join('');
+
+      const kbdBanner = isOpt && !isMobile && state.studyMode === 'translation' && state.showKbdHint ? `
+        <div class="fl-card" style="padding:8px 13px;background:var(--fl-subtle-2);font-size:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+          <div>
+            ⌨ <strong>桌面快捷刷词已激活</strong>：<kbd>↑/↓</kbd> 选词 · <kbd>Space</kbd> 翻开释义 · <kbd>1</kbd> 判对 ✔ · <kbd>2</kbd> 判错 ✘ · <kbd>M</kbd> 助记 · <kbd>B</kbd> 错题 · <kbd>[ / ]</kbd> 切组
+          </div>
+          <button type="button" onclick="state.showKbdHint=false;renderAll()" style="border:0;background:transparent;color:var(--fl-muted);cursor:pointer;font-size:11.5px">收起提示 ×</button>
+        </div>
+      ` : '';
+
+      let deckBody = '';
+      if (state.studyMode === 'quiz') {
+        if (state.quizFinished) {
+          const pct = Math.round((state.quizScore / Math.max(1, words.length)) * 100);
+          deckBody = `
+            <div style="padding:32px 20px;text-align:center">
+              <div style="font-size:12px;font-weight:700;color:var(--fl-accent)">RÉSULTAT DU GROUPE</div>
+              <h3 class="fl-serif" style="font-size:24px;margin:6px 0">本组过关测验完成 · 正确率 ${pct}%</h3>
+              <p style="font-size:13px;color:var(--fl-muted);margin-bottom:18px">共答对 <strong>${state.quizScore}</strong> / ${words.length} 题，客观题判定已计入单书成长曲线。</p>
+              <div style="display:inline-flex;gap:10px">
+                <button type="button" class="fl-btn fl-btn-primary" onclick="startQuizMode()">再测一轮</button>
+                <button type="button" class="fl-btn" onclick="state.studyMode='translation';renderAll()">返回词表复习</button>
+              </div>
+            </div>
+          `;
+        } else {
+          const w = words[state.quizPos];
+          const distractors = [
+            'n.f. 行政审批手续，繁文缛节',
+            'v.t. 推迟，延期举办会议',
+            'adj. 临时替代的，暂定的',
+            'n.m. 财政赤字与预算削减'
+          ];
+          const correctSlot = state.quizPos % 4;
+          const opts = [];
+          let dIdx = 0;
+          for (let s = 0; s < 4; s++) {
+            opts.push(s === correctSlot ? { text: w.zh, ok: true } : { text: distractors[dIdx++], ok: false });
+          }
+
+          deckBody = `
+            <div style="padding:20px">
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--fl-muted);margin-bottom:10px">
+                <span>四选一客观题 · 看法语选中文释义</span>
+                <span class="tabular">第 ${state.quizPos + 1} / ${words.length} 题</span>
+              </div>
+              <div style="margin-bottom:16px">
+                <span lang="fr" style="font-size:calc(21px * var(--fl-scale));font-weight:700">${w.fr}</span>
+                <span style="font-size:13px;color:var(--fl-muted);margin-left:8px">${w.ipa}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:9px">
+                ${opts.map((o, idx) => {
+                  let bg = 'var(--fl-panel)', bd = 'var(--fl-line)', col = 'var(--fl-ink)';
+                  if (state.quizSelected !== null) {
+                    if (o.ok) { bg = 'var(--fl-good-bg)'; bd = 'var(--fl-good)'; col = 'var(--fl-good)'; }
+                    else if (state.quizSelected === idx) { bg = 'var(--fl-bad-bg)'; bd = 'var(--fl-bad)'; col = 'var(--fl-bad)'; }
+                  }
+                  return `<button type="button" onclick="answerWordQuiz(${idx}, ${o.ok})" style="width:100%;text-align:left;padding:11px 14px;border-radius:10px;border:1px solid ${bd};background:${bg};color:${col};cursor:pointer;display:flex;align-items:center;gap:10px;font-size:calc(13.5px * var(--fl-scale))">
+                    <span style="width:24px;height:24px;border-radius:6px;background:var(--fl-subtle-2);display:grid;place-items:center;font-size:12px;font-weight:700">${String.fromCharCode(65 + idx)}</span>
+                    <span>${o.text}</span>
+                  </button>`;
+                }).join('')}
+              </div>
+              ${state.quizSelected !== null ? `
+                <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--fl-line);display:flex;align-items:center;justify-content:space-between;gap:10px">
+                  <div style="font-size:12.5px;color:var(--fl-muted)">💡 助记：${w.mn}</div>
+                  <button type="button" class="fl-btn fl-btn-primary" onclick="nextWordQuiz()">${state.quizPos + 1 >= words.length ? '查看成绩 →' : '下一题 →'}</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+      } else {
+        const frFont = !isOpt && isMobile ? '13px' : `calc(${isMobile ? 16 : 17.5}px * var(--fl-scale))`;
+        const ipaFont = !isOpt ? '8.5px' : `calc(${isMobile ? 12 : 13}px * var(--fl-scale))`;
+        const zhFont = !isOpt && isMobile ? '10px' : `calc(${isMobile ? 13.5 : 14}px * var(--fl-scale))`;
+        const auxBtnStyle = !isOpt ? 'width:22px;height:22px;font-size:10px' : 'width:36px;height:36px;font-size:13.5px';
+        const voteStyle = !isOpt ? 'height:27px;padding:0 8px;font-size:9.5px' : 'height:36px;padding:0 13px;font-size:12.5px';
+
+        deckBody = words.map((w, i) => {
+          const open = !!state.opened[w.id];
+          const vote = state.votes[w.id];
+          const mnOpen = !!state.mnemonics[w.id];
+          const isMistake = !!state.mistakes[w.id];
+          const focused = isOpt && state.focusedIdx === i;
+
+          const voteBlock = `
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0" onclick="event.stopPropagation()">
+              <button type="button" ${!open ? 'disabled' : ''} onclick="voteWord(${i},'good')" style="${voteStyle};border-radius:8px;border:1px solid var(--fl-good);background:${vote === 'good' ? 'var(--fl-good)' : 'var(--fl-good-bg)'};color:${vote === 'good' ? '#fff' : 'var(--fl-good)'};font-weight:600;cursor:${open ? 'pointer' : 'not-allowed'};opacity:${open ? 1 : 0.42}">✔ ${vote === 'good' ? 1 : 0}</button>
+              <button type="button" ${!open ? 'disabled' : ''} onclick="voteWord(${i},'bad')" style="${voteStyle};border-radius:8px;border:1px solid var(--fl-bad);background:${vote === 'bad' ? 'var(--fl-bad)' : 'var(--fl-bad-bg)'};color:${vote === 'bad' ? '#fff' : 'var(--fl-bad)'};font-weight:600;cursor:${open ? 'pointer' : 'not-allowed'};opacity:${open ? 1 : 0.42}">✘ ${vote === 'bad' ? 1 : 0}</button>
+            </div>
+          `;
+          const zhBlock = `<div style="flex:1;min-width:0;text-align:${state.cardLayout === 'classic' ? 'right' : 'left'};font-size:${zhFont};color:var(--fl-ink);opacity:${open ? 0.9 : 0};pointer-events:none;transition:opacity 0.14s ease">${w.zh}</div>`;
+
+          return `
+            <div class="fl-word-row ${focused ? 'focused' : ''}" onclick="flipWord(${i})">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+                <div style="display:flex;align-items:baseline;gap:9px;min-width:0">
+                  <span class="tabular" style="font-size:11.5px;font-weight:600;color:var(--fl-muted)">${String(i + 1).padStart(2, '0')}</span>
+                  <strong lang="fr" style="font-size:${frFont};word-break:break-word">${w.fr}</strong>
+                  <span style="font-size:11px;color:var(--fl-muted)">${open ? '▴' : '▾'}</span>
+                </div>
+                <span style="font-size:${ipaFont};color:var(--fl-muted);visibility:${open ? 'visible' : 'hidden'};flex-shrink:0">${w.ipa}</span>
+              </div>
+
+              <div style="margin-top:9px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+                <div style="display:flex;flex-direction:${!isOpt ? 'column' : 'row'};gap:${!isOpt ? '2px' : '6px'};flex-shrink:0" onclick="event.stopPropagation()">
+                  <button type="button" title="${isMistake ? '移出错题本' : '加入错题本'}" onclick="toggleMistake('${w.id}')" style="${auxBtnStyle};border-radius:8px;border:1px solid ${isMistake ? 'var(--fl-bad)' : 'var(--fl-line)'};background:${isMistake ? 'var(--fl-bad-bg)' : 'var(--fl-panel)'};color:${isMistake ? 'var(--fl-bad)' : 'var(--fl-muted)'};cursor:pointer;display:grid;place-items:center">✎</button>
+                  <button type="button" title="查看词汇助记" onclick="toggleMnemonic(${i})" style="${auxBtnStyle};border-radius:8px;border:1px solid ${mnOpen ? 'var(--fl-accent)' : 'var(--fl-line)'};background:${mnOpen ? 'var(--fl-subtle)' : 'var(--fl-panel)'};color:${mnOpen ? 'var(--fl-accent)' : 'var(--fl-muted)'};cursor:pointer;display:grid;place-items:center">💡</button>
+                </div>
+                <div style="flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px">
+                  ${state.cardLayout === 'classic' ? voteBlock + zhBlock : zhBlock + voteBlock}
+                </div>
+              </div>
+
+              ${mnOpen ? `
+                <div onclick="event.stopPropagation()" style="margin-top:9px;padding:9px 12px;border-radius:9px;background:var(--fl-subtle-2);border:1px solid var(--fl-line);font-size:12.5px;line-height:1.55">
+                  <strong style="color:var(--fl-accent)">助记分片</strong>：${w.mn}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      return `
+        <div style="display:flex;flex-direction:column;gap:13px">
+          ${state.bookLoading ? `
+            <div class="fl-card" style="padding:14px 16px;border-color:var(--fl-accent);background:var(--fl-subtle)">
+              正在按需加载《${state.bookLoading}》独立词库分包…
+            </div>
+          ` : ''}
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+            <div style="display:flex;flex-wrap:wrap;gap:6px">${partTabs}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <button type="button" class="fl-btn" onclick="toggleOpenAll()">全部翻开/收起</button>
+              <button type="button" class="fl-btn" onclick="shuffleCurrentGroup()">🔀 乱序洗牌</button>
+              <button type="button" class="fl-btn" onclick="state.cardLayout=state.cardLayout==='classic'?'right':'classic';renderAll()">
+                ${state.cardLayout === 'classic' ? '⇄ 对错在左' : '⇄ 翻译在左'}
+              </button>
+            </div>
+          </div>
+
+          ${kbdBanner}
+
+          <section class="fl-card" style="overflow:hidden">
+            <div style="padding:13px 16px;border-bottom:1px solid var(--fl-line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+              <div>
+                <div class="fl-serif" style="font-size:17px">${part.frTitle}</div>
+                <div style="font-size:12px;color:var(--fl-muted);margin-top:2px">${part.zhTitle}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                ${groupTabs}
+                <button type="button" onclick="startQuizMode()" style="border:1px solid var(--fl-accent);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;background:${state.studyMode === 'quiz' ? 'var(--fl-accent)' : 'transparent'};color:${state.studyMode === 'quiz' ? 'var(--fl-accent-ink)' : 'var(--fl-accent)'}">✦ 四选一过关测验</button>
+              </div>
+            </div>
+
+            <div style="padding:8px 16px;background:var(--fl-subtle-2);border-bottom:1px solid var(--fl-line);display:flex;justify-content:space-between;font-size:12px" class="tabular">
+              <span style="color:var(--fl-muted)">点击任意行翻开中文与音标，翻开后点击 ✔ / ✘ 记录掌握状态</span>
+              <span>已判 <b>${done}</b>/${words.length} · <span style="color:var(--fl-good)">✔ ${good}</span> · <span style="color:var(--fl-bad)">✘ ${bad}</span> · 正确率 <b>${acc}</b></span>
+            </div>
+
+            <div>${deckBody}</div>
+          </section>
+        </div>
+      `;
+    }
+
+    const dictEscape = text => String(text ?? '').replace(/[&<>"']/g, char =>
+      ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[char]);
+
+    function dictionaryRows(all) {
+      const filtered = all.filter(w => {
+        if (state.dictFilter === 'mistake') return state.mistakes[w.id];
+        if (state.dictFilter === 'good') return state.votes[w.id] === 'good';
+        if (state.dictFilter === 'unvoted') return !state.votes[w.id];
+        return true;
+      });
+      return FranLumiDictionary.filterTextbookWords(filtered, state.dictQuery);
+    }
+
+    function updateDictionaryInput(event) {
+      if (event.type === 'compositionstart') {
+        event.target.dataset.composing = 'true';
+        return;
+      }
+      if (event.type === 'compositionend') delete event.target.dataset.composing;
+      if (event.isComposing || event.target.dataset.composing) return;
+      state.dictQuery = event.target.value;
+      state.dictLimit = 40;
+      refreshDictionaryResults();
+    }
+
+    function insertDictionaryAccent(character) {
+      const input = document.getElementById('dict-search-v2');
+      if (!input || input.dataset.composing) return;
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? start;
+      if (input.value.length - (end - start) >= input.maxLength) return;
+      input.setRangeText(character, start, end, 'end');
+      input.focus({preventScroll: true});
+      updateDictionaryInput({target: input});
+    }
+
+    function refreshDictionaryResults() {
+      const slot = document.getElementById('dict-results-v2');
+      if (slot) slot.innerHTML = renderDictionaryRows(allBookWords());
+    }
+
+    function renderDictionaryView() {
+      const b = currentBook();
+      const all = allBookWords(b);
+
+      const filters = [
+        ['all', `全部 (${all.length})`],
+        ['mistake', `错题本 (${all.filter(w => state.mistakes[w.id]).length})`],
+        ['good', `已掌握 (${all.filter(w => state.votes[w.id] === 'good').length})`],
+        ['unvoted', `未判定 (${all.filter(w => !state.votes[w.id]).length})`]
+      ];
+
+      return `
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+            <div>
+              <div style="font-size:11.5px;font-weight:700;letter-spacing:0.1em;color:var(--fl-accent)">LEXIQUE & CARNET · 筛选记忆与长列表虚拟化</div>
+              <h2 style="font-size:19px;margin:3px 0 0">《${b.title}》词典检索与错题管理</h2>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              ${filters.map(([id, label]) => `
+                <button type="button" class="fl-btn ${state.dictFilter === id ? 'fl-btn-primary' : ''}" onclick="state.dictFilter='${id}';state.dictLimit=40;renderAll()">${label}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="fl-card" style="padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+            <input id="dict-search-v2" type="text" inputmode="search" autocomplete="off" class="fl-input" style="width:100%;min-width:0"
+              aria-label="搜索法语或中文" placeholder="搜索法语或中文释义…" maxlength="120" value="${dictEscape(state.dictQuery)}"
+              oninput="updateDictionaryInput(event)" oncompositionstart="updateDictionaryInput(event)" oncompositionend="updateDictionaryInput(event)" />
+            <div style="display:flex;gap:4px;flex-wrap:wrap" aria-label="法语重音">
+              ${['é','è','ê','ë','à','â','ç','ù','û','ô','î','ï','œ'].map(char =>
+                `<button type="button" class="fl-btn" style="padding:3px 6px" aria-label="插入 ${char}"
+                  onpointerdown="event.preventDefault()" onclick="insertDictionaryAccent('${char}')">${char}</button>`).join('')}
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <input type="text" class="fl-input" style="width:135px" placeholder="新法语词条" value="${state.newWordFr.replace(/"/g, '&quot;')}" oninput="state.newWordFr=this.value" />
+              <input type="text" class="fl-input" style="width:145px" placeholder="中文释义" value="${state.newWordZh.replace(/"/g, '&quot;')}" oninput="state.newWordZh=this.value" />
+              <button type="button" class="fl-btn fl-btn-primary" onclick="addWordToNotebook()">+ 记入生词本</button>
+            </div>
+          </div>
+
+          <section id="dict-results-v2" class="fl-card" style="overflow:hidden">${renderDictionaryRows(all)}</section>
+        </div>
+      `;
+    }
+
+    function renderDictionaryRows(all) {
+      const filtered = dictionaryRows(all);
+      const limit = state.dictLimit;
+      return `
+            <p style="margin:8px 14px;color:var(--fl-muted);font-size:12px;" role="status">
+              命中 ${filtered.length} 条 · 已显示 ${Math.min(filtered.length, limit)} 条
+            </p>
+            ${filtered.length === 0 ? `
+              <div style="padding:28px;text-align:center;color:var(--fl-muted);font-size:13px">当前筛选条件下暂无词条，试试切换顶部筛选标签或清空搜索词。</div>
+            ` : filtered.slice(0, limit).map(w => `
+              <div class="fl-word-row" style="cursor:default">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+                  <div>
+                    <strong lang="fr" style="font-size:16px">${dictEscape(w.fr)}</strong>
+                    <span style="font-size:12.5px;color:var(--fl-muted);margin-left:8px">${dictEscape(w.ipa)}</span>
+                    <span style="font-size:11px;padding:2px 7px;border-radius:6px;background:var(--fl-subtle-2);color:var(--fl-muted);margin-left:8px">${dictEscape(w.partLabel)}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px">
+                    <span style="font-size:12px;color:${state.votes[w.id] === 'good' ? 'var(--fl-good)' : state.votes[w.id] === 'bad' ? 'var(--fl-bad)' : 'var(--fl-muted)'}">
+                      ${state.votes[w.id] === 'good' ? '✔ 已掌握' : state.votes[w.id] === 'bad' ? '✘ 待巩固' : '未测试'}
+                    </span>
+                    <button type="button" class="fl-btn" style="padding:4px 9px;font-size:11.5px;border-color:${state.mistakes[w.id] ? 'var(--fl-bad)' : 'var(--fl-line)'};color:${state.mistakes[w.id] ? 'var(--fl-bad)' : 'var(--fl-muted)'}" onclick="toggleMistake('${w.id}')">
+                      ${state.mistakes[w.id] ? '✎ 移出错题本' : '+ 加入错题本'}
+                    </button>
+                  </div>
+                </div>
+                <div style="font-size:13.5px;margin-top:5px">${dictEscape(w.zh)}</div>
+                <div style="font-size:12px;color:var(--fl-muted);margin-top:4px">💡 ${dictEscape(w.mn)}</div>
+              </div>
+            `).join('')}
+            ${filtered.length > limit ? `<button type="button" class="fl-btn" style="margin:9px 14px"
+              onclick="state.dictLimit+=40;refreshDictionaryResults()">加载更多</button>` : ''}
+      `;
+    }
+
+    function renderGrowthView() {
+      const liveGood = Object.values(state.votes).filter(v => v === 'good').length;
+      const seriesMap = {
+        day: { labels: ['周一','周二','周三','周四','周五','周六','今日'], values: [8, 14, 11, 19, 16, 22, 18 + liveGood * 3] },
+        week: { labels: ['第1周','第2周','第3周','第4周','本周'], values: [54, 72, 68, 91, 64 + liveGood * 4] },
+        month: { labels: ['8月','9月','10月','11月'], values: [180, 245, 312, 210 + liveGood * 5] }
+      };
+      const cur = seriesMap[state.growthPeriod];
+      const maxVal = Math.max(...cur.values, 25);
+      const totalMastered = 312 + liveGood;
+
+      const barsSvg = cur.values.map((val, idx) => {
+        const x = 48 + idx * (500 / cur.values.length);
+        const h = Math.round((val / maxVal) * 130);
+        const y = 160 - h;
+        const isLast = idx === cur.values.length - 1;
+        return `
+          <g>
+            <rect x="${x}" y="${y}" width="34" height="${h}" rx="7" fill="${isLast ? 'var(--fl-accent)' : 'var(--fl-subtle)'}" stroke="var(--fl-accent)" stroke-width="${isLast ? '0' : '1'}" />
+            <text x="${x + 17}" y="${y - 7}" text-anchor="middle" font-size="11" fill="var(--fl-ink)" font-weight="600">${val}</text>
+            <text x="${x + 17}" y="180" text-anchor="middle" font-size="11" fill="var(--fl-muted)">${cur.labels[idx]}</text>
+          </g>
+        `;
+      }).join('');
+
+      return `
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+            <div>
+              <div style="font-size:11.5px;font-weight:700;letter-spacing:0.1em;color:var(--fl-accent)">PROGRESSION · 单书事件驱动统计</div>
+              <h2 style="font-size:19px;margin:3px 0 0">词汇掌握与有效复习成长曲线</h2>
+            </div>
+            <div style="display:flex;gap:6px">
+              ${[['day','按日'],['week','按周'],['month','按月']].map(([id, label]) => `
+                <button type="button" class="fl-btn ${state.growthPeriod === id ? 'fl-btn-primary' : ''}" onclick="state.growthPeriod='${id}';renderAll()">${label}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
+            <div class="fl-card" style="padding:14px">
+              <div style="font-size:12px;color:var(--fl-muted)">累计稳固掌握</div>
+              <div class="tabular" style="font-size:22px;font-weight:700;color:var(--fl-accent);margin-top:3px">${totalMastered} 词</div>
+              <div style="font-size:11.5px;color:var(--fl-good);margin-top:2px">今日判对实时联动增长</div>
+            </div>
+            <div class="fl-card" style="padding:14px">
+              <div style="font-size:12px;color:var(--fl-muted)">连续有效复习</div>
+              <div class="tabular" style="font-size:22px;font-weight:700;margin-top:3px">12 天</div>
+              <div style="font-size:11.5px;color:var(--fl-muted);margin-top:2px">客观测验与自评去重合并</div>
+            </div>
+            <div class="fl-card" style="padding:14px">
+              <div style="font-size:12px;color:var(--fl-muted)">collectGrowth 耗时</div>
+              <div class="tabular" style="font-size:22px;font-weight:700;color:var(--fl-good);margin-top:3px">0.4 ms</div>
+              <div style="font-size:11.5px;color:var(--fl-muted);margin-top:2px">仅重算当前变更课本</div>
+            </div>
+          </div>
+
+          <section class="fl-card" style="padding:16px">
+            <div style="font-size:12.5px;color:var(--fl-muted);margin-bottom:8px">提示：回到“课本过关”多点几个 ✔ 判对，再回来看最右侧柱状图会自动升高！</div>
+            <svg viewBox="0 0 580 195" style="width:100%;height:auto;overflow:visible">
+              <line x1="28" y1="160" x2="555" y2="160" stroke="var(--fl-line)" stroke-width="1" />
+              ${barsSvg}
+            </svg>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderBooksView() {
+      return `
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+            <div>
+              <div style="font-size:11.5px;font-weight:700;letter-spacing:0.1em;color:var(--fl-accent)">BIBLIOTHÈQUE · 动态词库分包 & IndexedDB 仓</div>
+              <h2 style="font-size:19px;margin:3px 0 0">课本词库架（内置按需分片 + 自定义词库上限 35 本）</h2>
+            </div>
+            <button type="button" class="fl-btn fl-btn-primary" onclick="state.showImportModal=true;renderAll()">+ 导入自定义词书 (IndexedDB)</button>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px">
+            ${Object.values(BOOKS).map(b => {
+              const active = b.id === state.bookId;
+              return `
+                <div class="fl-card" style="padding:16px;border-color:${active ? 'var(--fl-accent)' : 'var(--fl-line)'};display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                      <span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--fl-subtle);color:var(--fl-accent)">${b.level}</span>
+                      <span style="font-size:11px;color:${b.loaded ? 'var(--fl-good)' : 'var(--fl-muted)'}">${b.loaded ? '● 已载入内存' : '○ 未下载 (0 KB)'}</span>
+                    </div>
+                    <h3 class="fl-serif" style="font-size:19px;margin:8px 0 4px">${b.title}</h3>
+                    <div style="font-size:12px;color:var(--fl-muted)">词条规模：${b.totalWords} 词 · ${b.chunk}</div>
+                  </div>
+                  <button type="button" class="fl-btn ${active ? 'fl-btn-primary' : ''}" style="justify-content:center" onclick="selectBook('${b.id}')">
+                    ${active ? '✓ 当前正在学习（进入过关）' : b.loaded ? '切换至此课本' : '按需拉取分包并学习 →'}
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // Grammar Space Views
+    // ==========================================
+    function renderGrammarView() {
+      const topic = GRAMMAR_TOPICS.find(t => t.id === state.selectedGrammarId) || GRAMMAR_TOPICS[0];
+      const bookmarked = !!state.grammarBookmarks[topic.id];
+
+      return `
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              ${GRAMMAR_TOPICS.map(t => `
+                <button type="button" class="fl-btn ${t.id === topic.id ? 'fl-btn-primary' : ''}" onclick="state.selectedGrammarId='${t.id}';renderAll()">${t.unit} · ${t.title.slice(0, 10)}…</button>
+              `).join('')}
+            </div>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="fl-btn" onclick="state.showGrammarZh=!state.showGrammarZh;renderAll()">${state.showGrammarZh ? '隐藏中文释义' : '显示中文释义'}</button>
+              <button type="button" class="fl-btn" style="color:${bookmarked ? 'var(--fl-accent)' : 'var(--fl-muted)'};border-color:${bookmarked ? 'var(--fl-accent)' : 'var(--fl-line)'}" onclick="state.grammarBookmarks['${topic.id}']=!state.grammarBookmarks['${topic.id}'];state.cloudPuts++;renderAll()">
+                ${bookmarked ? '★ 已收藏重点' : '☆ 收藏本讲'}
+              </button>
+            </div>
+          </div>
+
+          <article class="fl-card" style="padding:20px;display:flex;flex-direction:column;gap:14px">
+            <div>
+              <div style="font-size:11.5px;font-weight:700;letter-spacing:0.1em;color:var(--fl-accent)">ÉDITO B1 · ${topic.unit} · ${topic.page}</div>
+              <h2 style="font-size:calc(20px * var(--fl-scale));margin:4px 0 2px">${topic.title}</h2>
+              <div class="fl-serif" style="font-size:14px;color:var(--fl-muted)">${topic.frTitle}</div>
+            </div>
+
+            <p style="font-size:calc(13.5px * var(--fl-scale));line-height:1.65;margin:0;padding:11px 14px;border-radius:10px;background:var(--fl-subtle-2);border-left:3px solid var(--fl-accent)">
+              ${topic.summary}
+            </p>
+
+            <div style="overflow-x:auto;border:1px solid var(--fl-line);border-radius:10px">
+              <table style="width:100%;border-collapse:collapse;font-size:calc(12.5px * var(--fl-scale));text-align:left">
+                <thead>
+                  <tr style="background:var(--fl-subtle-2);border-bottom:1px solid var(--fl-line)">
+                    ${topic.table[0].map(h => `<th style="padding:9px 12px;font-weight:600">${h}</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${topic.table.slice(1).map(row => `
+                    <tr style="border-bottom:1px solid var(--fl-line)">
+                      ${row.map((cell, ci) => `<td style="padding:9px 12px;${ci === 0 ? 'font-weight:600;color:var(--fl-accent)' : ''}">${cell}</td>`).join('')}
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <div style="font-size:12.5px;font-weight:600;color:var(--fl-accent)">教材双语典型例句</div>
+              ${topic.examples.map(ex => `
+                <div style="padding:10px 13px;border-radius:10px;border:1px solid var(--fl-line)">
+                  <div lang="fr" class="fl-serif" style="font-size:calc(16px * var(--fl-scale))">${ex.fr}</div>
+                  ${state.showGrammarZh ? `<div style="font-size:calc(13px * var(--fl-scale));color:var(--fl-muted);margin-top:4px">${ex.zh}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+
+            <div style="border-top:1px solid var(--fl-line);padding-top:14px;display:flex;flex-direction:column;gap:12px">
+              <div style="font-size:13px;font-weight:700;color:var(--fl-accent)">✍ 随堂即时演练（点击选项即时批改）</div>
+              ${topic.quiz.map((qz, qi) => {
+                const key = topic.id + '-' + qi;
+                const picked = state.grammarQuizAnswers[key];
+                return `
+                  <div style="padding:12px 14px;border-radius:10px;background:var(--fl-subtle-2);border:1px solid var(--fl-line)">
+                    <div lang="fr" style="font-size:14px;font-weight:600;margin-bottom:8px">${qi + 1}. ${qz.q}</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px">
+                      ${qz.opts.map((opt, oi) => {
+                        let bd = 'var(--fl-line)', bg = 'var(--fl-panel)', col = 'var(--fl-ink)';
+                        if (picked !== undefined) {
+                          if (oi === qz.ans) { bd = 'var(--fl-good)'; bg = 'var(--fl-good-bg)'; col = 'var(--fl-good)'; }
+                          else if (picked === oi) { bd = 'var(--fl-bad)'; bg = 'var(--fl-bad-bg)'; col = 'var(--fl-bad)'; }
+                        }
+                        return `<button type="button" onclick="state.grammarQuizAnswers['${key}']=${oi};state.cloudPuts++;renderAll()" style="padding:6px 12px;border-radius:8px;border:1px solid ${bd};background:${bg};color:${col};font-size:12.5px;font-weight:600;cursor:pointer">${opt}</button>`;
+                      }).join('')}
+                    </div>
+                    ${picked !== undefined ? `<div style="font-size:12px;margin-top:8px;color:${picked === qz.ans ? 'var(--fl-good)' : 'var(--fl-bad)'}">${picked === qz.ans ? '✔ 正确：' : '✘ 解析：'}${qz.exp}</div>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </article>
+        </div>
+      `;
+    }
+
+    function renderTensesView() {
+      return `
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div>
+            <div style="font-size:11.5px;font-weight:700;letter-spacing:0.1em;color:var(--fl-accent)">SYSTÈME DES TEMPS · 22 个时态专题</div>
+            <h2 style="font-size:19px;margin:3px 0 0">语式与时态全景对照卡片</h2>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:12px">
+            ${TENSE_CARDS.map(t => `
+              <div class="fl-card" style="padding:16px;display:flex;flex-direction:column;gap:8px">
+                <div style="font-size:11px;font-weight:700;color:var(--fl-accent)">${t.mood}</div>
+                <h3 style="font-size:16.5px;margin:0">${t.name}</h3>
+                <div style="font-size:12px;padding:6px 10px;border-radius:8px;background:var(--fl-subtle-2)"><strong>构成</strong>：${t.formula}</div>
+                <div style="font-size:12.5px;color:var(--fl-muted)"><strong>核心语境</strong>：${t.use}</div>
+                <div style="border-top:1px dashed var(--fl-line);padding-top:8px;font-size:13px">
+                  <div lang="fr" class="fl-serif" style="color:var(--fl-good)">+ ${t.pos}</div>
+                  <div lang="fr" class="fl-serif" style="color:var(--fl-bad);margin-top:3px">− ${t.neg}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderConjugationView() {
+      if (state.conjLoading) {
+        return `
+          <div class="fl-card" style="padding:42px 20px;text-align:center">
+            <div style="font-size:15px;font-weight:600;color:var(--fl-accent)">正在按需加载独立变位分包 conjugation-data.js (475.9 KB)…</div>
+            <p style="font-size:12.5px;color:var(--fl-muted);margin-top:6px">首屏访问单词空间时完全不下载该文件，节省 476 KB 解析开销。</p>
+          </div>
+        `;
+      }
+      const v = CONJ_VERBS[state.conjVerb];
+      const forms = v[state.conjTense];
+
+      return `
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+            <div>
+              <div style="font-size:11.5px;font-weight:700;letter-spacing:0.1em;color:var(--fl-accent)">CONJUGAISON · 按需分包已缓存</div>
+              <h2 style="font-size:19px;margin:3px 0 0">高频不规则动词六人称变位表 & 遮盖自测</h2>
+            </div>
+            <button type="button" class="fl-btn ${state.conjMaskMode ? 'fl-btn-primary' : ''}" onclick="state.conjMaskMode=!state.conjMaskMode;state.conjRevealed={};renderAll()">
+              ${state.conjMaskMode ? '👁 退出遮盖默写模式' : '🙈 开启遮盖自测模式'}
+            </button>
+          </div>
+
+          <section class="fl-card" style="padding:16px;display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                ${Object.keys(CONJ_VERBS).map(k => `
+                  <button type="button" class="fl-btn ${state.conjVerb === k ? 'fl-btn-primary' : ''}" onclick="state.conjVerb='${k}';state.conjRevealed={};renderAll()">
+                    <strong lang="fr">${k}</strong> <span style="font-size:11px;opacity:0.85">${CONJ_VERBS[k].zh}</span>
+                  </button>
+                `).join('')}
+              </div>
+
+              <select class="fl-input" onchange="state.conjTense=this.value;state.conjRevealed={};renderAll()">
+                <option value="present" ${state.conjTense === 'present' ? 'selected' : ''}>直陈式现在时 (Présent)</option>
+                <option value="pc" ${state.conjTense === 'pc' ? 'selected' : ''}>复合过去时 (Passé composé)</option>
+                <option value="imparfait" ${state.conjTense === 'imparfait' ? 'selected' : ''}>未完成过去时 (Imparfait)</option>
+                <option value="futur" ${state.conjTense === 'futur' ? 'selected' : ''}>简单将来时 (Futur simple)</option>
+              </select>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px">
+              ${PERSONS.map((p, idx) => {
+                const hidden = state.conjMaskMode && !state.conjRevealed[idx];
+                return `
+                  <div onclick="if(state.conjMaskMode){state.conjRevealed[${idx}]=!state.conjRevealed[${idx}];renderAll();}" style="padding:13px 14px;border-radius:11px;border:1px solid var(--fl-line);background:var(--fl-subtle-2);cursor:${state.conjMaskMode ? 'pointer' : 'default'}">
+                    <div style="font-size:12px;color:var(--fl-muted)">${p}</div>
+                    <div lang="fr" class="fl-serif" style="font-size:18px;font-weight:700;margin-top:4px;color:${hidden ? 'var(--fl-accent)' : 'var(--fl-ink)'}">
+                      ${hidden ? '点击揭晓变位 ✦' : forms[idx]}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // Unified Settings View (#/settings)
+    // ==========================================
+    function renderSettingsView() {
+      return `
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div>
+            <div style="font-size:11.5px;font-weight:700;letter-spacing:0.1em;color:var(--fl-accent)">MES PRÉFÉRENCES · 双空间统一设置中心</div>
+            <h2 style="font-size:19px;margin:3px 0 0">统一设置与云端/离线管理（已完整补齐原单词空间遗漏项）</h2>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:12px">
+            <div class="fl-card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <strong>单词卡片布局与默认乱序</strong>
+                <span style="font-size:11px;padding:2px 7px;border-radius:6px;background:var(--fl-subtle);color:var(--fl-accent)">已补齐 #1 #2</span>
+              </div>
+              <div style="font-size:12.5px;color:var(--fl-muted)">切换单词行对错按钮与中文翻译的左右位置，以及重测分组时是否自动乱序。</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px">
+                <button type="button" class="fl-btn ${state.cardLayout === 'classic' ? 'fl-btn-primary' : ''}" onclick="state.cardLayout='classic';renderAll()">对错按钮在左</button>
+                <button type="button" class="fl-btn ${state.cardLayout === 'right' ? 'fl-btn-primary' : ''}" onclick="state.cardLayout='right';renderAll()">中文翻译在左</button>
+                <button type="button" class="fl-btn ${state.defaultShuffle ? 'fl-btn-primary' : ''}" onclick="state.defaultShuffle=!state.defaultShuffle;showToast(state.defaultShuffle?'已开启默认乱序':'已关闭默认乱序');renderAll()">
+                  ${state.defaultShuffle ? '✓ 默认乱序已开' : '默认乱序：关闭'}
+                </button>
+              </div>
+            </div>
+
+            <div class="fl-card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <strong>三档全局阅读字号</strong>
+                <span style="font-size:11px;padding:2px 7px;border-radius:6px;background:var(--fl-subtle);color:var(--fl-accent)">无障碍增强</span>
+              </div>
+              <div style="font-size:12.5px;color:var(--fl-muted)">同时作用于法语词头、音标、释义与语法双语例句，修复窄屏过小字号。</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                ${[['normal','标准 100%'],['comfortable','舒适 108%'],['large','大字 116%']].map(([id, label]) => `
+                  <button type="button" class="fl-btn ${state.font === id ? 'fl-btn-primary' : ''}" onclick="document.getElementById('ctl-font').value='${id}';setFontScale('${id}')">${label}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="fl-card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <strong>本机游客记录合并与云账号</strong>
+                <span style="font-size:11px;padding:2px 7px;border-radius:6px;background:var(--fl-subtle);color:var(--fl-accent)">已补齐 #3</span>
+              </div>
+              <div style="font-size:12.5px;color:var(--fl-muted)">登录后支持检测本机未登录期间积累的游客学习记录，安全合并至当前云端账号。</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="fl-btn ${state.guestMerged ? '' : 'fl-btn-primary'}" onclick="state.guestMerged=true;state.votes['b1-3']='good';state.cloudPuts++;showToast('已合并本机游客进度 (+1 掌握词)');renderAll()">
+                  ${state.guestMerged ? '✓ 已合并本机游客进度' : '导入本机游客进度'}
+                </button>
+                <button type="button" class="fl-btn" onclick="state.showAccountModal=true;renderAll()">管理云端账号</button>
+              </div>
+            </div>
+
+            <div class="fl-card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <strong>完整备份导出 & 离线分包预热</strong>
+                <span style="font-size:11px;padding:2px 7px;border-radius:6px;background:var(--fl-subtle);color:var(--fl-accent)">已补齐 #4 #5</span>
+              </div>
+              <div style="font-size:12.5px;color:var(--fl-muted)">导出备份时自动还原内置词库结构，100% 兼容旧版客户端与安卓 APK。</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="fl-btn fl-btn-primary" onclick="downloadMockBackup()">⬇ 导出完整备份 (.json)</button>
+                <button type="button" class="fl-btn" onclick="preloadAllOfflineChunks()">
+                  ${state.offlinePreloading ? '正在预热分包…' : state.offlinePreloaded ? '✓ 全部 4 本词库已离线就绪' : '⚡ 一键预热全部离线词库'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // Modals (Account & Custom Book Importer)
+    // ==========================================
+    function renderModals() {
+      const root = document.getElementById('modal-root');
+      if (!state.showAccountModal && !state.showImportModal) {
+        root.style.display = 'none';
+        root.innerHTML = '';
+        return;
+      }
+      root.style.display = 'block';
+      if (state.showAccountModal) {
+        root.innerHTML = `
+          <div class="fl-modal-backdrop" onclick="state.showAccountModal=false;renderAll()">
+            <div class="fl-card" style="width:100%;max-width:400px;padding:20px" onclick="event.stopPropagation()">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                <strong style="font-size:16px">云端账号与同步状态</strong>
+                <button type="button" class="fl-btn" style="padding:3px 8px" onclick="state.showAccountModal=false;renderAll()">✕</button>
+              </div>
+              <p style="font-size:12.5px;color:var(--fl-muted);margin:0 0 12px">Supabase SDK 仅在检测到会话或打开此弹窗时按需加载（节省首屏 214 KB）。</p>
+              <div style="padding:11px 13px;border-radius:10px;background:var(--fl-subtle-2);font-size:12.5px;margin-bottom:14px">
+                <div>当前身份：<strong>${state.user.loggedIn ? state.user.name + ' (' + state.user.email + ')' : '本机游客模式 (Guest)'}</strong></div>
+                <div style="color:var(--fl-muted);margin-top:4px">累计有效云同步 PUT：${state.cloudPuts} 次</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;gap:8px">
+                <button type="button" class="fl-btn fl-btn-primary" onclick="showToast('已从云端校验最新 ETag 快照');state.showAccountModal=false;renderAll()">↻ 立即云端同步</button>
+                <button type="button" class="fl-btn" onclick="state.user.loggedIn=!state.user.loggedIn;showToast(state.user.loggedIn?'已登录 Alain 账号':'已切换为本机游客模式');renderAll()">
+                  ${state.user.loggedIn ? '退出登录（切游客）' : '一键模拟登录 Alain'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.showImportModal) {
+        root.innerHTML = `
+          <div class="fl-modal-backdrop" onclick="state.showImportModal=false;renderAll()">
+            <div class="fl-card" style="width:100%;max-width:460px;padding:20px" onclick="event.stopPropagation()">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                <strong style="font-size:16px">导入自定义词库至 IndexedDB</strong>
+                <button type="button" class="fl-btn" style="padding:3px 8px" onclick="state.showImportModal=false;renderAll()">✕</button>
+              </div>
+              <p style="font-size:12.5px;color:var(--fl-muted);margin:0 0 12px">自定义词库直接存入浏览器 IndexedDB (<code>franlumi_library_v1</code>)，突破 localStorage 5MB 瓶颈，支持多达 35 本教材。</p>
+              <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:14px">
+                <input id="imp-title" type="text" class="fl-input" placeholder="词书名称（留空默认生成 DELF B2 高频冲刺）" value="DELF B2 口语写作思辨词表" />
+                <textarea id="imp-lines" rows="4" class="fl-input" placeholder="每行一条：法语 - 中文释义">un enjeu majeur - n.m. 重大议题，核心挑战
+nuancer son propos - loc. 使观点更辩证严谨
+sensibiliser le public - loc. 提高公众意识
+remettre en question - loc. 对…提出质疑与反思</textarea>
+              </div>
+              <div style="display:flex;justify-content:flex-end;gap:8px">
+                <button type="button" class="fl-btn" onclick="state.showImportModal=false;renderAll()">取消</button>
+                <button type="button" class="fl-btn fl-btn-primary" onclick="createCustomIdbBook(document.getElementById('imp-title').value, document.getElementById('imp-lines').value)">确认导入并开始学习 →</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // ==========================================
+    // Master Render Loop
+    // ==========================================
+    function renderAll() {
+      const isOpt = state.optMode === 'optimized';
+
+      // Top Console state
+      document.getElementById('ctl-opt').className = 'proto-pill ' + (isOpt ? 'active' : '');
+      document.getElementById('ctl-leg').className = 'proto-pill ' + (!isOpt ? 'active-warn' : '');
+      document.getElementById('ctl-vp-desk').className = 'proto-pill ' + (state.viewport === 'desktop' ? 'active' : '');
+      document.getElementById('ctl-vp-mob').className = 'proto-pill ' + (state.viewport === 'mobile' ? 'active' : '');
+
+      document.getElementById('hud-boot').textContent = isOpt ? '415.1 KB (134.6 KB gzip)' : '3,398.6 KB (全量静态捆绑)';
+      document.getElementById('hud-boot-tag').textContent = isOpt ? '-87.8%' : '首屏重度阻塞';
+      document.getElementById('hud-boot-tag').style.color = isOpt ? '#3d886c' : '#c25969';
+      document.getElementById('hud-storage').textContent = isOpt ? '24.2 KB 紧凑快照' : '2,250 KB (含静态词表)';
+      document.getElementById('hud-ops').textContent = (isOpt ? 'O(1) · 累计 ' : '线性扫描 · ') + state.opsCount.toLocaleString() + ' 次';
+      document.getElementById('hud-puts').textContent = state.cloudPuts + ' 次';
+      document.getElementById('hud-sync-note').textContent = state.syncStatusText;
+
+      // App Header & Legacy Banner
+      document.getElementById('legacy-banner').style.display = isOpt ? 'none' : 'block';
+      document.getElementById('brand-sub').style.display = state.headerFolded ? 'none' : 'block';
+      document.getElementById('fold-icon').textContent = state.headerFolded ? '▾' : '▴';
+      document.getElementById('current-book-label').textContent = currentBook().title;
+
+      document.getElementById('btn-space-words').className = 'fl-space-btn ' + (state.space === 'words' ? 'active' : '');
+      document.getElementById('btn-space-grammar').className = 'fl-space-btn ' + (state.space === 'grammar' ? 'active' : '');
+
+      // Sidebar & Mobile Nav
+      const navItems = state.space === 'words'
+        ? [
+            ['home', '首页概览'],
+            ['study', '课本过关'],
+            ['dictionary', '词典与错题'],
+            ['growth', '成长曲线'],
+            ['books', '课本词库架'],
+            ['settings', '统一设置']
+          ]
+        : [
+            ['grammar', '课本语法精读'],
+            ['tenses', '时态全景专题'],
+            ['conjugation', '动词变位速查'],
+            ['settings', '统一设置']
+          ];
+
+      document.getElementById('side-eyebrow').textContent = state.space === 'words' ? 'VOCABULAIRE · 单词之光' : 'GRAMMAIRE · 语法之光';
+      document.getElementById('side-nav').innerHTML = navItems.map(([id, label]) => `
+        <button type="button" class="fl-nav-btn ${state.route === id ? 'active' : ''}" onclick="navigate('${id}')">
+          <span>${label}</span>
+          ${state.route === id ? '<span style="width:6px;height:6px;border-radius:999px;background:var(--fl-accent)"></span>' : ''}
+        </button>
+      `).join('');
+
+      document.getElementById('side-user-name').textContent = state.user.loggedIn ? `${state.user.name} · 已同步` : '游客模式 · 本机存储';
+      document.getElementById('loaded-chunks-count').textContent = isOpt ? state.loadedChunks.size : '22 (首屏全载)';
+
+      const mobileItems = state.space === 'words'
+        ? [['home','首页'],['study','过关'],['dictionary','词典'],['books','词书'],['settings','设置']]
+        : [['grammar','语法'],['tenses','时态'],['conjugation','变位'],['settings','设置'],['to-words','切单词']];
+
+      document.getElementById('mobile-nav').innerHTML = mobileItems.map(([id, label]) => {
+        const active = state.route === id;
+        const action = id === 'to-words' ? "switchSpace('words')" : `navigate('${id}')`;
+        return `<button type="button" onclick="${action}" style="border:0;padding:8px 4px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;background:${active ? 'var(--fl-subtle)' : 'transparent'};color:${active ? 'var(--fl-accent)' : 'var(--fl-muted)'}">${label}</button>`;
+      }).join('');
+
+      renderBookDropdown();
+
+      // Main View Router
+      const main = document.getElementById('main-view');
+      if (state.route === 'settings') main.innerHTML = renderSettingsView();
+      else if (state.space === 'words') {
+        if (state.route === 'home') main.innerHTML = renderHomeView();
+        else if (state.route === 'dictionary') main.innerHTML = renderDictionaryView();
+        else if (state.route === 'growth') main.innerHTML = renderGrowthView();
+        else if (state.route === 'books') main.innerHTML = renderBooksView();
+        else main.innerHTML = renderStudyView();
+      } else {
+        if (state.route === 'tenses') main.innerHTML = renderTensesView();
+        else if (state.route === 'conjugation') main.innerHTML = renderConjugationView();
+        else main.innerHTML = renderGrammarView();
+      }
+
+      renderModals();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

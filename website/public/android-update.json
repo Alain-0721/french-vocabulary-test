@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "packageId": "app.netlify.franmotest",
-  "versionName": "2.1.7",
-  "versionCode": 19,
-  "apkUrl": "https://github.com/Alain-0721/french-vocabulary-test/releases/download/v2.1.7/Franmotest-2.1.7-Android.apk",
-  "sha256": "651276180e289dd5ea7fb209b135b9104d922fdd04634aac7c56e9f4de22b433",
-  "size": 2844108,
-  "notes": "FranLumi 2.1.7：新增成长之路曲线与主动错题本；课本过关、每日检测、易错复习支持翻译/题目切换、单词检测和手动错题标记。"
+  "versionName": "2.2.0",
+  "versionCode": 20,
+  "apkUrl": "https://github.com/Alain-0721/french-vocabulary-test/releases/download/v2.2.0/Franmotest-2.2.0-Android.apk",
+  "sha256": "a76b8232967fd74fd85d6c4762b557f39e74c941341ec3a2e3eb38bab8ed7373",
+  "size": 2861677,
+  "notes": "FranLumi 2.2.0 新增查找空间，支持法汉维基词典、变位全览、阅读点词和生词本。改进省音和短语检索，以及深色界面和学习记录同步。"
 }

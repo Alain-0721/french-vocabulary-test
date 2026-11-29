@@ -2,10 +2,31 @@
 const CACHE='franmo-app-__CACHE_VERSION__';
 const FILES=__PRECACHE_FILES__;
 const STATIC=new Set(FILES);
+const IMMUTABLE_ASSET=/^\/assets\/.+-[A-Za-z0-9_-]{6,}\.(?:js|css)$/;
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
-  await cache.addAll(FILES.map(path=>new Request(path,{cache:'reload'})));
+  const missing=[];
+  if(typeof cache.put==='function'){
+   const oldKeys=(await caches.keys()).filter(k=>k.startsWith('franmo-app-')&&k!==CACHE);
+   const oldCaches=await Promise.all(oldKeys.map(k=>caches.open(k)));
+   for(const path of FILES){
+    let reused=null;
+    if(IMMUTABLE_ASSET.test(path)){
+     for(const oldCache of oldCaches){
+      const hit=await oldCache.match(path);
+      if(hit){reused=hit.clone();break;}
+     }
+    }
+    if(reused)await cache.put(path,reused);
+    else missing.push(path);
+   }
+  }else{
+   missing.push(...FILES);
+  }
+  if(missing.length){
+   await cache.addAll(missing.map(path=>new Request(path,{cache:IMMUTABLE_ASSET.test(path)?'default':'reload'})));
+  }
  })());
 });
 self.addEventListener('activate',event=>{

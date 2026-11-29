@@ -6,6 +6,7 @@ import {D,eligible,restoreStudy,convertClassicMain} from './preview-review.js';
 import {validMistakeRound,withTestResults} from './mistake-review.js';
 import {restoreWordTests} from './word-test.js';
 import {restoreGrowth} from './learning-growth.js';
+import {readNotebook} from './dictionary/dictionary-notebook-data.js';
 
 const safeId=id=>typeof id==='string'&&id.length>0&&id.length<=150&&!['__proto__','prototype','constructor'].includes(id);
 export function fullBackup(books,progress,settings,bookId,secondary,theme){return {version:1,mode:'multi-atelier-preview',exportedAt:new Date().toISOString(),bookId,books,progress,settings,secondary,theme};}
@@ -13,7 +14,7 @@ export function mainBackup(book,main){return {version:1,mode:'multi-atelier-main
 function restoreBook(b,existing){
   if(!safeId(b?.id)||typeof b.name!=='string'||!b.name.trim()||b.name.length>48||!['A1','A2','B1','B2','C1','C2','自由'].includes(b.level)||typeof b.edition!=='string'||b.edition.length>80)throw Error('课本信息无效。');
   const known=existing.find(e=>e.id===b.id);
-  if(known&&(known.supplied||['edito-b1','my-notebook'].includes(b.id))){if(!b.bank||!sameVocabulary(b.bank,known.bank))throw Error('备份中的内置词库与网站版本不一致，请使用匹配的进度文件。');return known;}
+  if(known&&(known.supplied||['edito-b1','my-notebook'].includes(b.id))){if(b.builtin===true&&b.bank===undefined)return known;if(!b.bank||!sameVocabulary(b.bank,known.bank))throw Error('备份中的内置词库与网站版本不一致，请使用匹配的进度文件。');return known;}
   if(!b.bank)return {id:b.id,name:b.name,series:b.name,level:b.level,edition:b.edition,status:'pending',color:'sand',subtitle:'等待导入词库。'};
   const entries=validateEntries(b.bank);return {...makeImportedBook({entries,summary:vocabularySummary(entries),filename:b.sourceFilename||''},b,b.id),remember:false};
 }
@@ -45,7 +46,7 @@ export function readBackup(raw,existing,current){
     const books=[...existing.filter(b=>!ids.has(b.id)),...saved],progress={...current},secondary={};
     for(const b of saved)if(b.bank){const s=restoreStudy(data.progress[b.id],b);if(!s)throw Error(`${b.name} 的主进度或词条累计记录无效。`);progress[b.id]=s;secondary[b.id]=restoreSecondary(data.secondary?.[b.id],b,s);}
     if(!books.some(b=>b.id===data.bookId))throw Error('选中的课本不存在。');
-    return {books,progress,secondary,bookId:data.bookId,settings:{layout:data.settings.layout,shuffle:data.settings.shuffle},theme:['light','dark','system'].includes(data.theme)?data.theme:'light',...(data.grammar?{grammar:normalizeGrammarState(data.grammar)}:{}),label:data.grammar?'法语之光完整备份':'多课本完整备份'};
+    return {books,progress,secondary,bookId:data.bookId,settings:{layout:data.settings.layout,shuffle:data.settings.shuffle},theme:['light','dark','system'].includes(data.theme)?data.theme:'light',...(data.grammar?{grammar:normalizeGrammarState(data.grammar)}:{}),...(Object.hasOwn(data,'dictionary')?{dictionary:readNotebook(data.dictionary)}:{}),label:data.grammar?'法语之光完整备份':'多课本完整备份'};
   }
   if(data?.mode==='multi-atelier-main'){
     if(data.version!==1)throw Error('主进度版本无效。');

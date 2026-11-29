@@ -1,6 +1,6 @@
-# FranLumi 2.1.7 · Android App
+# FranLumi 2.2.0 · Android App
 
-APK 自带 React 学习界面、四本完整词库、语法、时态与助记，通过原生 Activity 和系统 WebView 运行，首次启动可离线学习。源码版本名为 `2.1.7`、内部版本号 `19`，最低 Android 6.0（API 23）。[下载安装说明](INSTALL.md) · [GitHub Releases](https://github.com/Alain-0721/french-vocabulary-test/releases)。
+APK 自带查找、单词和语法界面、四本完整词库和离线词典，通过原生 Activity 和系统 WebView 运行，首次启动可离线学习。源码版本名为 `2.2.0`，内部版本号为 `20`，最低 Android 6.0（API 23）。[下载安装说明](INSTALL.md) · [GitHub Releases](https://github.com/Alain-0721/french-vocabulary-test/releases)
 
 ## 本机资源与账号
 

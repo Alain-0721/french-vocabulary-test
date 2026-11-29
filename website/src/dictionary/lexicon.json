@@ -1,0 +1,3972 @@
+{
+  "offline": [
+    {
+      "fr": "l’époque",
+      "ipa": "/epɔk/",
+      "pos": "n.f.",
+      "zh": "时代；时期",
+      "examples": [
+        {
+          "fr": "À cette époque, les trains roulaient plus lentement.",
+          "zh": "那时候，火车开得更慢。"
+        }
+      ]
+    },
+    {
+      "fr": "nul",
+      "ipa": "/nyl/",
+      "pos": "adj.",
+      "zh": "没有的；无效的；很差的（口语）",
+      "aliases": [
+        "nulle",
+        "nuls",
+        "nulles"
+      ],
+      "examples": [
+        {
+          "fr": "Une quantité nulle correspond à zéro.",
+          "zh": "数量为零就是没有。"
+        }
+      ]
+    },
+    {
+      "fr": "individuel",
+      "ipa": "/ɛ̃dividɥɛl/",
+      "pos": "adj.",
+      "zh": "个人的；单独的；个别的",
+      "examples": [
+        {
+          "fr": "Chaque personne reçoit une fiche individuelle.",
+          "zh": "每个人都会收到一张自己的表格。"
+        }
+      ]
+    },
+    {
+      "fr": "indéterminé(e)",
+      "ipa": "/ɛ̃detɛʁmine/",
+      "pos": "adj.",
+      "zh": "不确定的；未限定的",
+      "examples": [
+        {
+          "fr": "La date de retour reste indéterminée.",
+          "zh": "返回日期仍未确定。"
+        }
+      ]
+    },
+    {
+      "fr": "la totalité",
+      "ipa": "/tɔtalite/",
+      "pos": "n.f.",
+      "zh": "全部；整体",
+      "examples": [
+        {
+          "fr": "Il a lu la totalité du dossier.",
+          "zh": "他看完了整份材料。"
+        }
+      ]
+    },
+    {
+      "fr": "final(e)",
+      "ipa": "/final/",
+      "pos": "adj.",
+      "zh": "最后的；结尾的",
+      "examples": [
+        {
+          "fr": "Le s final est souvent muet.",
+          "zh": "词尾的 s 经常不发音。"
+        }
+      ]
+    },
+    {
+      "fr": "oser",
+      "ipa": "/oze/",
+      "pos": "v.",
+      "zh": "敢于；有勇气做某事",
+      "examples": [
+        {
+          "fr": "Elle a osé poser la question.",
+          "zh": "她敢于把问题提出来。"
+        }
+      ]
+    },
+    {
+      "fr": "prononcer",
+      "ipa": "/pʁɔnɔ̃se/",
+      "pos": "v.tr.",
+      "zh": "发音；读出；宣判",
+      "examples": [
+        {
+          "fr": "Comment prononce-t-on ce mot ?",
+          "zh": "这个词怎么发音？"
+        }
+      ]
+    },
+    {
+      "fr": "annuler",
+      "ipa": "/anyle/",
+      "pos": "v.tr.",
+      "zh": "取消；撤销；作废",
+      "examples": [
+        {
+          "fr": "Je dois annuler ma réservation.",
+          "zh": "我得取消预订。"
+        }
+      ]
+    },
+    {
+      "fr": "le rendez-vous",
+      "ipa": "/ʁɑ̃devu/",
+      "pos": "n.m.",
+      "zh": "约会；预约；会面",
+      "examples": [
+        {
+          "fr": "J’ai un rendez-vous à dix heures.",
+          "zh": "我十点有个预约。"
+        }
+      ]
+    },
+    {
+      "fr": "cette",
+      "ipa": "/sɛt/",
+      "pos": "dét.",
+      "zh": "这、那（阴性单数）",
+      "examples": [
+        {
+          "fr": "Cette idée me plaît.",
+          "zh": "我喜欢这个想法。"
+        }
+      ]
+    },
+    {
+      "fr": "cet",
+      "ipa": "/sɛt/",
+      "pos": "dét.",
+      "zh": "这、那（阳性单数，以元音或哑音 h 开头）",
+      "examples": [
+        {
+          "fr": "Cet atelier ferme tôt.",
+          "zh": "这个工作坊关得早。"
+        }
+      ]
+    },
+    {
+      "fr": "ces",
+      "ipa": "/se/",
+      "pos": "dét.",
+      "zh": "这些；那些（复数）",
+      "examples": [
+        {
+          "fr": "Ces cartes sont utiles.",
+          "zh": "这些卡片很有用。"
+        }
+      ]
+    },
+    {
+      "fr": "mon",
+      "ipa": "/mɔ̃/",
+      "pos": "dét.",
+      "zh": "我的（阳性单数，也用于元音或哑音 h 前的阴性单数）",
+      "examples": [
+        {
+          "fr": "Mon bureau est au premier étage.",
+          "zh": "我的办公室在二楼。"
+        }
+      ]
+    },
+    {
+      "fr": "ma",
+      "ipa": "/ma/",
+      "pos": "dét.",
+      "zh": "我的（阴性单数）",
+      "examples": [
+        {
+          "fr": "Ma voisine travaille ici.",
+          "zh": "我的邻居在这里工作。"
+        }
+      ]
+    },
+    {
+      "fr": "mes",
+      "ipa": "/me/",
+      "pos": "dét.",
+      "zh": "我的（复数）",
+      "examples": [
+        {
+          "fr": "Mes clés sont dans le sac.",
+          "zh": "我的钥匙在包里。"
+        }
+      ]
+    },
+    {
+      "fr": "ton",
+      "ipa": "/tɔ̃/",
+      "pos": "dét.",
+      "zh": "你的（阳性单数，也用于元音或哑音 h 前的阴性单数）",
+      "examples": [
+        {
+          "fr": "Ton train part à midi.",
+          "zh": "你的火车中午发车。"
+        }
+      ]
+    },
+    {
+      "fr": "ta",
+      "ipa": "/ta/",
+      "pos": "dét.",
+      "zh": "你的（阴性单数）",
+      "examples": [
+        {
+          "fr": "Ta place est près de la fenêtre.",
+          "zh": "你的座位在窗边。"
+        }
+      ]
+    },
+    {
+      "fr": "tes",
+      "ipa": "/te/",
+      "pos": "dét.",
+      "zh": "你的（复数）",
+      "examples": [
+        {
+          "fr": "Tes notes sont très claires.",
+          "zh": "你的笔记很清楚。"
+        }
+      ]
+    },
+    {
+      "fr": "son",
+      "ipa": "/sɔ̃/",
+      "pos": "dét.",
+      "zh": "他、她或它的（阳性单数，也用于元音或哑音 h 前的阴性单数）",
+      "examples": [
+        {
+          "fr": "Elle a rangé son téléphone.",
+          "zh": "她把手机收起来了。"
+        }
+      ]
+    },
+    {
+      "fr": "sa",
+      "ipa": "/sa/",
+      "pos": "dét.",
+      "zh": "他、她或它的（阴性单数）",
+      "examples": [
+        {
+          "fr": "Il cherche sa veste.",
+          "zh": "他在找自己的外套。"
+        }
+      ]
+    },
+    {
+      "fr": "ses",
+      "ipa": "/se/",
+      "pos": "dét.",
+      "zh": "他、她或它的（复数）",
+      "examples": [
+        {
+          "fr": "Elle va voir ses grands-parents.",
+          "zh": "她要去看望自己的祖父母。"
+        }
+      ]
+    },
+    {
+      "fr": "notre",
+      "ipa": "/nɔtʁ/",
+      "pos": "dét.",
+      "zh": "我们的（单数）",
+      "examples": [
+        {
+          "fr": "Notre réunion commence bientôt.",
+          "zh": "我们的会议快开始了。"
+        }
+      ]
+    },
+    {
+      "fr": "votre",
+      "ipa": "/vɔtʁ/",
+      "pos": "dét.",
+      "zh": "您或你们的（单数）",
+      "examples": [
+        {
+          "fr": "Votre chambre est au deuxième étage.",
+          "zh": "您的房间在三楼。"
+        }
+      ]
+    },
+    {
+      "fr": "leur",
+      "ipa": "/lœʁ/",
+      "pos": "dét. / pron.",
+      "zh": "他们或她们的（所拥有的人或物为单数）；给他们或她们",
+      "examples": [
+        {
+          "fr": "Je leur montre leur chambre.",
+          "zh": "我带他们看自己的房间。"
+        }
+      ]
+    },
+    {
+      "fr": "leurs",
+      "ipa": "/lœʁ/",
+      "pos": "dét.",
+      "zh": "他们或她们的（所拥有的人或物为复数）",
+      "examples": [
+        {
+          "fr": "Leurs enfants jouent dehors.",
+          "zh": "他们的孩子们在外面玩。"
+        }
+      ]
+    },
+    {
+      "fr": "tout",
+      "ipa": "/tu/",
+      "pos": "dét. / pron. / adv.",
+      "zh": "整个；一切；完全、十分",
+      "examples": [
+        {
+          "fr": "Tout est prêt pour demain.",
+          "zh": "明天的一切都准备好了。"
+        }
+      ]
+    },
+    {
+      "fr": "tous",
+      "ipa": "/tu/；/tus/",
+      "pos": "dét. / pron.",
+      "zh": "所有的（阳性复数，多读 /tu/）；大家、全都（作代词读 /tus/）",
+      "examples": [
+        {
+          "fr": "Tous les invités sont arrivés. Ils sont tous là.",
+          "zh": "所有客人都到了。他们都在。"
+        }
+      ]
+    },
+    {
+      "fr": "toutes",
+      "ipa": "/tut/",
+      "pos": "dét. / pron.",
+      "zh": "所有的；她们或这些事物全都（阴性复数）",
+      "examples": [
+        {
+          "fr": "Elles sont toutes présentes.",
+          "zh": "她们全都到场了。"
+        }
+      ]
+    },
+    {
+      "fr": "chaque",
+      "ipa": "/ʃak/",
+      "pos": "dét.",
+      "zh": "每一（后接单数名词）",
+      "examples": [
+        {
+          "fr": "Chaque élève donne un exemple.",
+          "zh": "每个学生举一个例子。"
+        }
+      ]
+    },
+    {
+      "fr": "chacun",
+      "ipa": "/ʃakœ̃/",
+      "pos": "pron.",
+      "zh": "每个人；各自（阴性为 chacune）",
+      "examples": [
+        {
+          "fr": "Chacun peut choisir un livre.",
+          "zh": "每个人都可以选一本书。"
+        }
+      ]
+    },
+    {
+      "fr": "quelqu’un",
+      "ipa": "/kɛlkœ̃/",
+      "pos": "pron.",
+      "zh": "某人；有人",
+      "examples": [
+        {
+          "fr": "Quelqu’un frappe à la porte.",
+          "zh": "有人在敲门。"
+        }
+      ]
+    },
+    {
+      "fr": "quoi",
+      "ipa": "/kwa/",
+      "pos": "pron.",
+      "zh": "什么（可用于介词后或口语疑问句末）",
+      "examples": [
+        {
+          "fr": "À quoi penses-tu ?",
+          "zh": "你在想什么？"
+        }
+      ]
+    },
+    {
+      "fr": "parce que",
+      "ipa": "/paʁs kə/",
+      "pos": "conj.",
+      "zh": "因为（引出原因）",
+      "examples": [
+        {
+          "fr": "Je rentre parce qu’il fait froid.",
+          "zh": "我回去，因为天气冷。"
+        }
+      ]
+    },
+    {
+      "fr": "puisque",
+      "ipa": "/pɥiskə/",
+      "pos": "conj.",
+      "zh": "既然；因为（理由通常已知）",
+      "examples": [
+        {
+          "fr": "Puisque tu es là, commençons.",
+          "zh": "既然你来了，我们就开始吧。"
+        }
+      ]
+    },
+    {
+      "fr": "lorsque",
+      "ipa": "/lɔʁskə/",
+      "pos": "conj.",
+      "zh": "当……时",
+      "examples": [
+        {
+          "fr": "Préviens-moi lorsque le train arrive.",
+          "zh": "火车到站时通知我。"
+        }
+      ]
+    },
+    {
+      "fr": "jusqu’à",
+      "ipa": "/ʒyska/",
+      "pos": "prép.",
+      "zh": "直到；到达某个地点或限度",
+      "examples": [
+        {
+          "fr": "Je reste ici jusqu’à vendredi.",
+          "zh": "我在这里待到星期五。"
+        }
+      ]
+    },
+    {
+      "fr": "est-ce que",
+      "ipa": "/ɛs kə/",
+      "pos": "loc.",
+      "zh": "一般疑问句的引导结构",
+      "examples": [
+        {
+          "fr": "Est-ce que tu viens demain ?",
+          "zh": "你明天来吗？"
+        }
+      ]
+    },
+    {
+      "fr": "n’est-ce pas",
+      "ipa": "/nɛs pa/",
+      "pos": "loc.",
+      "zh": "是不是？对吧？（句末征求确认）",
+      "examples": [
+        {
+          "fr": "Le rendez-vous est à midi, n’est-ce pas ?",
+          "zh": "约在中午，对吧？"
+        }
+      ]
+    },
+    {
+      "fr": "y a-t-il",
+      "ipa": "/i a til/",
+      "pos": "loc.",
+      "zh": "有……吗？（il y a 的倒装问法）",
+      "examples": [
+        {
+          "fr": "Y a-t-il une place libre ?",
+          "zh": "有空位吗？"
+        }
+      ]
+    },
+    {
+      "fr": "l’homme",
+      "ipa": "/ɔm/",
+      "pos": "n.m.",
+      "zh": "男人；人类（泛称）",
+      "examples": [
+        {
+          "fr": "L’homme attend le bus.",
+          "zh": "那个男人在等公交车。"
+        }
+      ]
+    },
+    {
+      "fr": "un an",
+      "ipa": "/ɑ̃/",
+      "pos": "n.m.",
+      "zh": "一年；表示年龄或时长的「岁、年」",
+      "examples": [
+        {
+          "fr": "Elle a vécu ici pendant un an.",
+          "zh": "她在这里住了一年。"
+        }
+      ]
+    },
+    {
+      "fr": "prêt(e)",
+      "ipa": "/pʁɛ/；/pʁɛt/",
+      "pos": "adj.",
+      "zh": "准备好的；愿意做某事的",
+      "examples": [
+        {
+          "fr": "Les élèves sont prêts à partir.",
+          "zh": "学生们准备好出发了。"
+        }
+      ]
+    },
+    {
+      "fr": "devant",
+      "ipa": "/dəvɑ̃/",
+      "pos": "prép. / adv.",
+      "zh": "在……前面；在前面",
+      "examples": [
+        {
+          "fr": "On se retrouve devant la gare.",
+          "zh": "我们在火车站前见面。"
+        }
+      ]
+    },
+    {
+      "fr": "ensemble",
+      "ipa": "/ɑ̃sɑ̃bl/",
+      "pos": "adv.",
+      "zh": "一起；共同",
+      "examples": [
+        {
+          "fr": "Nous travaillons ensemble le matin.",
+          "zh": "我们上午一起工作。"
+        }
+      ]
+    },
+    {
+      "fr": "le train",
+      "ipa": "/tʁɛ̃/",
+      "pos": "n.m.",
+      "zh": "火车；列车",
+      "examples": [
+        {
+          "fr": "Le train arrive à huit heures.",
+          "zh": "火车八点到。"
+        }
+      ]
+    },
+    {
+      "fr": "le/la francophile",
+      "ipa": "/fʁɑ̃kɔfil/",
+      "pos": "n.m./f. / adj.",
+      "zh": "喜爱法国或法语文化的人；喜爱法国或法语文化的",
+      "examples": [
+        {
+          "fr": "Les francophiles échangent leurs lectures.",
+          "zh": "法语文化爱好者交流各自的阅读心得。"
+        }
+      ]
+    },
+    {
+      "fr": "l’adjectif (m.)",
+      "ipa": "/adʒɛktif/",
+      "pos": "n.m.",
+      "zh": "形容词",
+      "examples": [
+        {
+          "fr": "Cet adjectif s’accorde avec le nom.",
+          "zh": "这个形容词与名词配合。"
+        }
+      ]
+    },
+    {
+      "fr": "le pronom",
+      "ipa": "/pʁɔnɔ̃/",
+      "pos": "n.m.",
+      "zh": "代词",
+      "examples": [
+        {
+          "fr": "Dans cette phrase, « elle » est un pronom.",
+          "zh": "在这个句子中，「elle」是代词。"
+        }
+      ]
+    },
+    {
+      "fr": "la quantité",
+      "ipa": "/kɑ̃tite/",
+      "pos": "n.f.",
+      "zh": "数量；量",
+      "examples": [
+        {
+          "fr": "Notez la quantité d’eau nécessaire.",
+          "zh": "请记下所需的水量。"
+        }
+      ]
+    },
+    {
+      "fr": "éphémère",
+      "ipa": "/efemɛʁ/",
+      "pos": "adj. / n.f.",
+      "zh": "转瞬即逝的；短暂的；朝生暮死的（昆虫：蜉蝣）",
+      "frDef": [
+        "Qui ne dure qu’un jour ou très peu de temps ; passager, fugace.",
+        "Nom féminin (zoologie) : insecte dont la vie à l’état adulte est très brève."
+      ],
+      "synonyms": [
+        "passager",
+        "fugace",
+        "momentané",
+        "bref"
+      ],
+      "antonyms": [
+        "durable",
+        "éternel",
+        "permanent"
+      ],
+      "examples": [
+        {
+          "fr": "Je suis allé voir les beaux chevaux près des vieux journaux sous une lumière éphémère.",
+          "zh": "我去看了一场骏马与老报纸旁转瞬即逝的光影。"
+        },
+        {
+          "fr": "La gloire sur les réseaux sociaux est souvent éphémère.",
+          "zh": "社交媒体上的名声往往转瞬即逝。"
+        }
+      ]
+    },
+    {
+      "fr": "bouleverser",
+      "ipa": "/bulvɛʁse/",
+      "pos": "v.tr.",
+      "zh": "彻底改变；使震惊，使大受感动；打乱",
+      "frDef": [
+        "Troubler profondément quelqu’un sur le plan émotionnel.",
+        "Transformer complètement l’ordre ou l’organisation de quelque chose."
+      ],
+      "synonyms": [
+        "émouvoir",
+        "chambouler",
+        "transformer",
+        "troubler"
+      ],
+      "antonyms": [
+        "apaiser",
+        "calmer"
+      ],
+      "examples": [
+        {
+          "fr": "Cette nouvelle a bouleversé toute la famille.",
+          "zh": "这个消息让全家人都震惊不已。"
+        },
+        {
+          "fr": "L’intelligence artificielle bouleverse nos habitudes de travail.",
+          "zh": "人工智能正在彻底改变我们的工作习惯。"
+        }
+      ],
+      "regularGroup": "er"
+    },
+    {
+      "fr": "habiter",
+      "ipa": "/abite/",
+      "pos": "v.tr. / v.intr.",
+      "zh": "居住，住在；栖息于",
+      "frDef": [
+        "Avoir sa demeure, vivre dans un lieu, un logement, une ville."
+      ],
+      "synonyms": [
+        "vivre",
+        "résider",
+        "loger",
+        "demeurer"
+      ],
+      "antonyms": [
+        "quitter",
+        "déménager"
+      ],
+      "examples": [
+        {
+          "fr": "À cette époque, il habitait à Lyon et voulait prendre soin de ses grands-parents.",
+          "zh": "当时，他住在里昂，希望能照顾好祖父母。"
+        }
+      ],
+      "regularGroup": "er"
+    },
+    {
+      "fr": "attendre",
+      "ipa": "/atɑ̃dʁ/",
+      "pos": "v.tr.",
+      "zh": "等待，等候；期待（s’attendre à 预料到）",
+      "frDef": [
+        "Rester dans un lieu ou différer une action jusqu’à ce que quelqu’un arrive ou que quelque chose se produise."
+      ],
+      "synonyms": [
+        "patienter",
+        "espérer"
+      ],
+      "antonyms": [
+        "partir",
+        "devancer"
+      ],
+      "examples": [
+        {
+          "fr": "Ils attendaient le train ensemble pendant que leurs amis ont pris un café au marché.",
+          "zh": "他们在等候火车，与此同时朋友们在集市上喝了杯咖啡。"
+        }
+      ],
+      "regularGroup": "re"
+    },
+    {
+      "fr": "entendre",
+      "ipa": "/ɑ̃tɑ̃dʁ/",
+      "pos": "v.tr.",
+      "zh": "听见，听到；理解，领会（s’entendre avec 与……相处融洽）",
+      "frDef": [
+        "Percevoir par le sens de l’ouïe ; comprendre le sens de paroles."
+      ],
+      "synonyms": [
+        "percevoir",
+        "écouter",
+        "comprendre"
+      ],
+      "antonyms": [
+        "ignorer"
+      ],
+      "examples": [
+        {
+          "fr": "J’entends souvent cette chanson à la radio.",
+          "zh": "我经常在广播里听到这首歌。"
+        }
+      ],
+      "regularGroup": "re"
+    },
+    {
+      "fr": "perdre",
+      "ipa": "/pɛʁdʁ/",
+      "pos": "v.tr.",
+      "zh": "丢失，失去；输掉；浪费（时间）",
+      "frDef": [
+        "Être privé de ce qu’on possédait ; subir une défaite."
+      ],
+      "synonyms": [
+        "égarer",
+        "gaspiller"
+      ],
+      "antonyms": [
+        "gagner",
+        "trouver",
+        "retrouver"
+      ],
+      "examples": [
+        {
+          "fr": "Ne perdez pas de temps avant de commencer.",
+          "zh": "别浪费时间，赶快开始吧。"
+        }
+      ],
+      "regularGroup": "re"
+    },
+    {
+      "fr": "rendre",
+      "ipa": "/ʁɑ̃dʁ/",
+      "pos": "v.tr.",
+      "zh": "归还；使变得（rendre + adj.）；拜访（rendre visite à）",
+      "frDef": [
+        "Remettre à quelqu’un ce qui lui appartient ; faire devenir tel."
+      ],
+      "synonyms": [
+        "restituer",
+        "redonner",
+        "devenir"
+      ],
+      "antonyms": [
+        "garder",
+        "prendre"
+      ],
+      "examples": [
+        {
+          "fr": "Cette nouvelle m’a rendu très heureux.",
+          "zh": "这个消息让我非常开心。"
+        }
+      ],
+      "regularGroup": "re"
+    },
+    {
+      "fr": "descendre",
+      "ipa": "/desɑ̃dʁ/",
+      "pos": "v.intr. / v.tr.",
+      "zh": "下来，下楼，下车（复合时态不及物用 être）；搬下",
+      "frDef": [
+        "Aller de haut en bas ; sortir d’un moyen de transport."
+      ],
+      "synonyms": [
+        "baisser",
+        "sortir"
+      ],
+      "antonyms": [
+        "monter"
+      ],
+      "examples": [
+        {
+          "fr": "Nous descendons à la prochaine station de métro.",
+          "zh": "我们在下一站地铁下车。"
+        }
+      ],
+      "regularGroup": "re"
+    },
+    {
+      "fr": "défendre",
+      "ipa": "/defɑ̃dʁ/",
+      "pos": "v.tr.",
+      "zh": "保卫，辩护；禁止（Il est défendu de...）",
+      "frDef": [
+        "Protéger contre une attaque ; interdire quelque chose."
+      ],
+      "synonyms": [
+        "protéger",
+        "soutenir",
+        "interdire"
+      ],
+      "antonyms": [
+        "attaquer",
+        "autoriser"
+      ],
+      "examples": [
+        {
+          "fr": "Elle défend toujours ses idées avec calme.",
+          "zh": "她总是冷静地为自己的想法辩护。"
+        }
+      ],
+      "regularGroup": "re"
+    },
+    {
+      "fr": "incontournable",
+      "ipa": "/ɛ̃kɔ̃tuʁnabl/",
+      "pos": "adj.",
+      "zh": "不可或缺的；绕不开的；必看的，必去的",
+      "frDef": [
+        "Dont on ne peut se passer ; qui s’impose par son importance."
+      ],
+      "synonyms": [
+        "indispensable",
+        "essentiel",
+        "majeur"
+      ],
+      "antonyms": [
+        "facultatif",
+        "accessoire"
+      ],
+      "examples": [
+        {
+          "fr": "Le musée du Louvre est une étape incontournable à Paris.",
+          "zh": "卢浮宫是巴黎不可错过的必访之地。"
+        }
+      ]
+    },
+    {
+      "fr": "nuancer",
+      "ipa": "/nɥɑ̃se/",
+      "pos": "v.tr.",
+      "zh": "使富有层次；使观点更细致辩证；微调色调",
+      "frDef": [
+        "Exprimer une pensée avec finesse en évitant les jugements trop tranchés."
+      ],
+      "synonyms": [
+        "modérer",
+        "préciser",
+        "tempérer"
+      ],
+      "antonyms": [
+        "exagérer",
+        "simplifier"
+      ],
+      "examples": [
+        {
+          "fr": "Il faut nuancer son propos lors d’un débat argumenté.",
+          "zh": "在论证辩论中需要使自己的观点更加辩证细致。"
+        }
+      ],
+      "regularGroup": "er"
+    },
+    {
+      "fr": "liberté",
+      "ipa": "/libɛʁte/",
+      "pos": "n.f.",
+      "zh": "自由；自主权；坦率",
+      "frDef": [
+        "État d’une personne qui n’est pas soumise à une contrainte ; possibilité d’agir selon sa volonté."
+      ],
+      "synonyms": [
+        "indépendance",
+        "autonomie"
+      ],
+      "antonyms": [
+        "contrainte",
+        "servitude"
+      ],
+      "examples": [
+        {
+          "fr": "La liberté d’expression est un principe fondamental.",
+          "zh": "言论自由是一项基本原则。"
+        }
+      ]
+    },
+    {
+      "fr": "lumière",
+      "ipa": "/lymjɛʁ/",
+      "pos": "n.f.",
+      "zh": "光，光线；照明；启迪（Les Lumières 启蒙运动）",
+      "frDef": [
+        "Rayonnement visible qui éclaire les objets ; clarté d’esprit."
+      ],
+      "synonyms": [
+        "clarté",
+        "lueur",
+        "éclat"
+      ],
+      "antonyms": [
+        "obscurité",
+        "ombre"
+      ],
+      "examples": [
+        {
+          "fr": "La lumière du matin illumine doucement l’atelier.",
+          "zh": "清晨的阳光温柔地照亮了工作室。"
+        }
+      ]
+    },
+    {
+      "fr": "subjonctif",
+      "ipa": "/sybʒɔ̃ktif/",
+      "pos": "n.m. / adj.",
+      "zh": "虚拟式（法语核心语式，用于愿望、怀疑、情绪、必要性）",
+      "frDef": [
+        "Mode verbal qui exprime un fait envisagé dans la pensée (souhait, doute, nécessité)."
+      ],
+      "synonyms": [
+        "mode verbal"
+      ],
+      "antonyms": [
+        "indicatif"
+      ],
+      "examples": [
+        {
+          "fr": "Il faut que tu prennes le temps de réviser ce point.",
+          "zh": "你需要花时间复习这个语法点。"
+        }
+      ]
+    },
+    {
+      "fr": "pamplemousse",
+      "ipa": "/pɑ̃pləmus/",
+      "pos": "n.m.",
+      "zh": "西柚，葡萄柚（阳性 un pamplemousse）",
+      "frDef": [
+        "Agrume de grande taille à la pulpe jaune ou rose."
+      ],
+      "synonyms": [
+        "agrume"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Je bois un jus de pamplemousse frais au petit déjeuner.",
+          "zh": "我早餐喝一杯鲜榨西柚汁。"
+        }
+      ]
+    },
+    {
+      "fr": "papillon",
+      "ipa": "/papijɔ̃/",
+      "pos": "n.m.",
+      "zh": "蝴蝶；蝶泳；领结（nœud papillon）",
+      "frDef": [
+        "Insecte lépidoptère aux ailes colorées."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Un papillon bleu s’est posé sur les fleurs du jardin.",
+          "zh": "一只蓝色的蝴蝶停在了花园的花朵上。"
+        }
+      ]
+    },
+    {
+      "fr": "solitude",
+      "ipa": "/sɔlityd/",
+      "pos": "n.f.",
+      "zh": "孤独，寂寞；独处",
+      "frDef": [
+        "État d’une personne qui est seule."
+      ],
+      "synonyms": [
+        "isolement"
+      ],
+      "antonyms": [
+        "compagnie"
+      ],
+      "examples": [
+        {
+          "fr": "Il apprécie parfois la solitude pour écrire au calme.",
+          "zh": "他有时很享受独处的时光，以便安静写作。"
+        }
+      ]
+    },
+    {
+      "fr": "persévérer",
+      "ipa": "/pɛʁseveʁe/",
+      "pos": "v.intr.",
+      "zh": "坚持不懈，锲而不舍",
+      "frDef": [
+        "Continuer avec fermeté et constance."
+      ],
+      "synonyms": [
+        "continuer",
+        "insister"
+      ],
+      "antonyms": [
+        "abandonner"
+      ],
+      "examples": [
+        {
+          "fr": "Il est essentiel de persévérer chaque jour.",
+          "zh": "每天坚持不懈至关重要。"
+        }
+      ],
+      "regularGroup": "er"
+    },
+    {
+      "fr": "mélancolie",
+      "ipa": "/melɑ̃kɔli/",
+      "pos": "n.f.",
+      "zh": "忧郁，惆怅；淡淡的伤感",
+      "frDef": [
+        "Tristesse vague, douce et rêveuse."
+      ],
+      "synonyms": [
+        "nostalgie",
+        "tristesse"
+      ],
+      "antonyms": [
+        "joie"
+      ],
+      "examples": [
+        {
+          "fr": "Cette chanson d’automne dégage une douce mélancolie.",
+          "zh": "这首秋日歌曲透着一种淡淡的惆怅。"
+        }
+      ]
+    },
+    {
+      "fr": "sérénité",
+      "ipa": "/seʁenite/",
+      "pos": "n.f.",
+      "zh": "宁静，安详，泰然自若",
+      "frDef": [
+        "Calme profond de l’esprit."
+      ],
+      "synonyms": [
+        "calme",
+        "paix"
+      ],
+      "antonyms": [
+        "agitation"
+      ],
+      "examples": [
+        {
+          "fr": "Le lac offre un paysage d’une grande sérénité.",
+          "zh": "湖面呈现出无比宁静的风景。"
+        }
+      ]
+    },
+    {
+      "fr": "nostalgie",
+      "ipa": "/nɔstalʒi/",
+      "pos": "n.f.",
+      "zh": "怀旧，思乡之情",
+      "frDef": [
+        "Regret mélancolique d’une époque passée."
+      ],
+      "synonyms": [
+        "mélancolie",
+        "regret"
+      ],
+      "antonyms": [
+        "indifférence"
+      ],
+      "examples": [
+        {
+          "fr": "Il évoque ses années étudiantes avec nostalgie.",
+          "zh": "他带着怀旧之情回忆起大学时光。"
+        }
+      ]
+    },
+    {
+      "fr": "enthousiaste",
+      "ipa": "/ɑ̃tuzjast/",
+      "pos": "adj. / n.",
+      "zh": "热情洋溢的，满怀热忱的；热心人",
+      "frDef": [
+        "Qui éprouve ou manifeste un vif intérêt."
+      ],
+      "synonyms": [
+        "passionné",
+        "motivé"
+      ],
+      "antonyms": [
+        "indifférent"
+      ],
+      "examples": [
+        {
+          "fr": "Les étudiants sont très enthousiastes pour ce voyage.",
+          "zh": "学生们对这次旅行满怀热情。"
+        }
+      ]
+    },
+    {
+      "fr": "inoubliable",
+      "ipa": "/inublijabl/",
+      "pos": "adj.",
+      "zh": "难忘的，令人铭记的",
+      "frDef": [
+        "Qui reste gravé dans la mémoire."
+      ],
+      "synonyms": [
+        "mémorable"
+      ],
+      "antonyms": [
+        "oubliable"
+      ],
+      "examples": [
+        {
+          "fr": "Nous avons passé un séjour inoubliable en Bretagne.",
+          "zh": "我们在布列塔尼度过了一段难忘的时光。"
+        }
+      ]
+    },
+    {
+      "fr": "spontané",
+      "ipa": "/spɔ̃tane/",
+      "pos": "adj.",
+      "zh": "自发的；自然流露的；率真的（阴性 spontanée）",
+      "frDef": [
+        "Qui se produit de soi-même, sans calcul."
+      ],
+      "synonyms": [
+        "naturel",
+        "franc"
+      ],
+      "antonyms": [
+        "calculé"
+      ],
+      "examples": [
+        {
+          "fr": "J’aime son rire spontané et sa simplicité.",
+          "zh": "我喜欢她率真的笑声。"
+        }
+      ]
+    },
+    {
+      "fr": "authenticité",
+      "ipa": "/otɑ̃tisite/",
+      "pos": "n.f.",
+      "zh": "真实性；地道性；真诚",
+      "frDef": [
+        "Caractère de ce qui est vrai, sincère."
+      ],
+      "synonyms": [
+        "vérité",
+        "sincérité"
+      ],
+      "antonyms": [
+        "fausseté"
+      ],
+      "examples": [
+        {
+          "fr": "Ce petit bistrot a gardé toute son authenticité.",
+          "zh": "这家小酒馆保留了原汁原味的地道风貌。"
+        }
+      ]
+    },
+    {
+      "fr": "étincelle",
+      "ipa": "/etɛ̃sɛl/",
+      "pos": "n.f.",
+      "zh": "火花，火星；灵光一闪，闪光点",
+      "frDef": [
+        "Petite parcelle incandescente ; lueur vive d’esprit."
+      ],
+      "synonyms": [
+        "lueur",
+        "éclair"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Une simple conversation peut faire naître une étincelle créative.",
+          "zh": "一次简单的交谈就能激发创作的火花。"
+        }
+      ]
+    },
+    {
+      "fr": "aube",
+      "ipa": "/ob/",
+      "pos": "n.f.",
+      "zh": "黎明，拂晓；开端（à l’aube de）",
+      "frDef": [
+        "Première lueur du soleil levant."
+      ],
+      "synonyms": [
+        "aurore",
+        "début"
+      ],
+      "antonyms": [
+        "crépuscule"
+      ],
+      "examples": [
+        {
+          "fr": "Nous sommes partis à l’aube.",
+          "zh": "我们黎明时分出发。"
+        }
+      ]
+    },
+    {
+      "fr": "horizon",
+      "ipa": "/ɔʁizɔ̃/",
+      "pos": "n.m.",
+      "zh": "地平线，海平线；视野，前景（h 不发音：l’horizon）",
+      "frDef": [
+        "Ligne où le ciel et la terre semblent se rejoindre."
+      ],
+      "synonyms": [
+        "perspective",
+        "panorama"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Apprendre le français ouvre de nouveaux horizons.",
+          "zh": "学习法语能开启新的视野。"
+        }
+      ]
+    },
+    {
+      "fr": "francophone",
+      "ipa": "/fʁɑ̃kɔfɔn/",
+      "pos": "adj. / n.",
+      "zh": "讲法语的；法语区的；讲法语的人",
+      "frDef": [
+        "Qui parle habituellement le français."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Le festival réunit des écrivains francophones.",
+          "zh": "文化节汇聚了世界各地的法语作家。"
+        }
+      ]
+    },
+    {
+      "fr": "chuchoter",
+      "ipa": "/ʃyʃɔte/",
+      "pos": "v.tr. / v.intr.",
+      "zh": "耳语，小声说，窃窃私语",
+      "frDef": [
+        "Parler très bas sans faire vibrer la voix."
+      ],
+      "synonyms": [
+        "murmurer"
+      ],
+      "antonyms": [
+        "crier"
+      ],
+      "examples": [
+        {
+          "fr": "Les spectateurs chuchotaient avant le lever du rideau.",
+          "zh": "大幕拉开前，观众们在小声交谈。"
+        }
+      ],
+      "regularGroup": "er"
+    },
+    {
+      "fr": "beau",
+      "ipa": "/bo/",
+      "pos": "adj.",
+      "zh": "美丽的，好看的；优秀的（元音前 bel，阴性 belle，复数 beaux/belles）",
+      "frDef": [
+        "Qui plaît à l’œil ou à l’esprit par son harmonie."
+      ],
+      "synonyms": [
+        "joli",
+        "magnifique",
+        "splendide"
+      ],
+      "antonyms": [
+        "laid",
+        "moche"
+      ],
+      "examples": [
+        {
+          "fr": "Il fait très beau aujourd’hui.",
+          "zh": "今天天气真好。"
+        }
+      ]
+    },
+    {
+      "fr": "nouveau",
+      "ipa": "/nuvo/",
+      "pos": "adj.",
+      "zh": "新的，新近的（元音前 nouvel，阴性 nouvelle，复数 nouveaux/nouvelles）",
+      "frDef": [
+        "Qui existe depuis peu ou remplace quelque chose."
+      ],
+      "synonyms": [
+        "récent",
+        "moderne"
+      ],
+      "antonyms": [
+        "ancien",
+        "vieux"
+      ],
+      "examples": [
+        {
+          "fr": "Elle a commencé un nouveau projet.",
+          "zh": "她开始了一个新项目。"
+        }
+      ]
+    },
+    {
+      "fr": "vieux",
+      "ipa": "/vjø/",
+      "pos": "adj.",
+      "zh": "老的，年老的；旧的，古老的（元音前 vieil，阴性 vieille）",
+      "frDef": [
+        "Qui a vécu longtemps ; qui existe depuis longtemps."
+      ],
+      "synonyms": [
+        "âgé",
+        "ancien"
+      ],
+      "antonyms": [
+        "jeune",
+        "neuf"
+      ],
+      "examples": [
+        {
+          "fr": "C’est un vieux quartier plein de charme.",
+          "zh": "这是一个充满魅力的老街区。"
+        }
+      ]
+    },
+    {
+      "fr": "quotidien",
+      "ipa": "/kɔtidjɛ̃/",
+      "pos": "adj. / n.m.",
+      "zh": "每日的，日常的（阴性 quotidienne）；日常生活；日报",
+      "frDef": [
+        "Qui a lieu tous les jours ; la vie de tous les jours."
+      ],
+      "synonyms": [
+        "journalier",
+        "habituel"
+      ],
+      "antonyms": [
+        "exceptionnel",
+        "rare"
+      ],
+      "examples": [
+        {
+          "fr": "La lecture fait partie de mon quotidien.",
+          "zh": "阅读是我日常生活的一部分。"
+        }
+      ]
+    },
+    {
+      "fr": "magnifique",
+      "ipa": "/maɲifik/",
+      "pos": "adj.",
+      "zh": "壮丽的，极美的，棒极了的",
+      "frDef": [
+        "D’une beauté ou d’une qualité remarquable."
+      ],
+      "synonyms": [
+        "splendide",
+        "superbe",
+        "merveilleux"
+      ],
+      "antonyms": [
+        "horrible",
+        "banal"
+      ],
+      "examples": [
+        {
+          "fr": "La vue depuis la colline est magnifique.",
+          "zh": "从山丘上看到的景色壮丽极了。"
+        }
+      ]
+    },
+    {
+      "fr": "facile",
+      "ipa": "/fasil/",
+      "pos": "adj.",
+      "zh": "容易的，简单的；随和的",
+      "frDef": [
+        "Qui ne demande pas un grand effort."
+      ],
+      "synonyms": [
+        "simple",
+        "aisé"
+      ],
+      "antonyms": [
+        "difficile",
+        "compliqué"
+      ],
+      "examples": [
+        {
+          "fr": "Cet exercice est assez facile à comprendre.",
+          "zh": "这道练习相当容易理解。"
+        }
+      ]
+    },
+    {
+      "fr": "bonheur",
+      "ipa": "/bɔnœʁ/",
+      "pos": "n.m.",
+      "zh": "幸福，快乐；幸运（porter bonheur 带来好运）",
+      "frDef": [
+        "État de satisfaction complète et durable."
+      ],
+      "synonyms": [
+        "joie",
+        "félicité"
+      ],
+      "antonyms": [
+        "malheur",
+        "tristesse"
+      ],
+      "examples": [
+        {
+          "fr": "Je vous souhaite beaucoup de bonheur.",
+          "zh": "祝您幸福快乐。"
+        }
+      ]
+    },
+    {
+      "fr": "rêve",
+      "ipa": "/ʁɛv/",
+      "pos": "n.m.",
+      "zh": "梦，梦想，愿望（faire un rêve 做梦）",
+      "frDef": [
+        "Suite d’images pendant le sommeil ; souhait ardent."
+      ],
+      "synonyms": [
+        "songe",
+        "idéal"
+      ],
+      "antonyms": [
+        "réalité"
+      ],
+      "examples": [
+        {
+          "fr": "Mon rêve est de parler couramment français.",
+          "zh": "我的梦想是流利地说法语。"
+        }
+      ]
+    },
+    {
+      "fr": "étoile",
+      "ipa": "/etwal/",
+      "pos": "n.f.",
+      "zh": "星星，恒星；明星，星级",
+      "frDef": [
+        "Astre brillant dans le ciel nocturne."
+      ],
+      "synonyms": [
+        "astre"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Les étoiles brillent ce soir.",
+          "zh": "今晚星光闪烁。"
+        }
+      ]
+    },
+    {
+      "fr": "sourire",
+      "ipa": "/suʁiʁ/",
+      "pos": "n.m. / v.intr.",
+      "zh": "微笑；报以微笑（注意作名词是阳性 le sourire）",
+      "frDef": [
+        "Expression du visage marquée par un léger rire silencieux."
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "pleurer"
+      ],
+      "examples": [
+        {
+          "fr": "Elle accueille tout le monde avec un grand sourire.",
+          "zh": "她总是面带灿烂的微笑迎接每个人。"
+        }
+      ]
+    },
+    {
+      "fr": "soleil",
+      "ipa": "/sɔlɛj/",
+      "pos": "n.m.",
+      "zh": "太阳，阳光（il y a du soleil 出太阳）",
+      "frDef": [
+        "L’astre qui éclaire et réchauffe la Terre."
+      ],
+      "synonyms": [
+        "astre"
+      ],
+      "antonyms": [
+        "lune"
+      ],
+      "examples": [
+        {
+          "fr": "Le soleil brille sur la place.",
+          "zh": "阳光照耀着广场。"
+        }
+      ]
+    },
+    {
+      "fr": "chat",
+      "ipa": "/ʃa/",
+      "pos": "n.m.",
+      "zh": "猫（阴性 chatte）",
+      "frDef": [
+        "Petit mammifère carnivore domestique."
+      ],
+      "synonyms": [
+        "félin"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Le chat dort tranquillement sur le canapé.",
+          "zh": "小猫安静地睡在沙发上。"
+        }
+      ]
+    },
+    {
+      "fr": "chien",
+      "ipa": "/ʃjɛ̃/",
+      "pos": "n.m.",
+      "zh": "狗，犬（阴性 chienne）",
+      "frDef": [
+        "Mammifère domestique fidèle à l’homme."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Il promène son chien chaque matin.",
+          "zh": "他每天早上遛狗。"
+        }
+      ]
+    },
+    {
+      "fr": "fromage",
+      "ipa": "/fʁɔmaʒ/",
+      "pos": "n.m.",
+      "zh": "奶酪，起司",
+      "frDef": [
+        "Aliment obtenu par coagulation du lait."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "En France, on sert souvent le fromage avant le dessert.",
+          "zh": "在法国，人们通常在甜点前上奶酪。"
+        }
+      ]
+    },
+    {
+      "fr": "eau",
+      "ipa": "/o/",
+      "pos": "n.f.",
+      "zh": "水（阴性 l’eau，复数 les eaux；eau plate / gazeuse）",
+      "frDef": [
+        "Liquide transparent, sans odeur ni saveur, indispensable à la vie."
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "feu"
+      ],
+      "examples": [
+        {
+          "fr": "Un verre d’eau fraîche, s’il vous plaît.",
+          "zh": "请给我一杯凉水。"
+        }
+      ]
+    },
+    {
+      "fr": "vin",
+      "ipa": "/vɛ̃/",
+      "pos": "n.m.",
+      "zh": "葡萄酒（vin rouge 红酒 / vin blanc 白葡萄酒）",
+      "frDef": [
+        "Boisson alcoolisée obtenue par fermentation du raisin."
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Ce vin rouge vient de Bourgogne.",
+          "zh": "这瓶红葡萄酒产自勃艮第。"
+        }
+      ]
+    },
+    {
+      "fr": "temps",
+      "ipa": "/tɑ̃/",
+      "pos": "n.m.",
+      "zh": "时间，时代；天气（de temps en temps 时不时）",
+      "frDef": [
+        "Durée des choses ; état de l’atmosphère."
+      ],
+      "synonyms": [
+        "durée",
+        "météo"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Quel temps fait-il aujourd’hui ?",
+          "zh": "今天天气怎么样？"
+        }
+      ]
+    },
+    {
+      "fr": "monde",
+      "ipa": "/mɔ̃d/",
+      "pos": "n.m.",
+      "zh": "世界；人们，人群（tout le monde 所有人）",
+      "frDef": [
+        "L’ensemble de la Terre et de ses habitants ; foule."
+      ],
+      "synonyms": [
+        "univers",
+        "terre"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Tout le monde est prêt pour partir.",
+          "zh": "大家都准备好出发了。"
+        }
+      ]
+    },
+    {
+      "fr": "vie",
+      "ipa": "/vi/",
+      "pos": "n.f.",
+      "zh": "生命，生活，人生（la vie quotidienne）",
+      "frDef": [
+        "Fait de vivre ; ensemble des événements d’une existence."
+      ],
+      "synonyms": [
+        "existence"
+      ],
+      "antonyms": [
+        "mort"
+      ],
+      "examples": [
+        {
+          "fr": "La vie à la campagne est paisible.",
+          "zh": "乡村生活很宁静。"
+        }
+      ]
+    },
+    {
+      "fr": "jour",
+      "ipa": "/ʒuʁ/",
+      "pos": "n.m.",
+      "zh": "白天；一天，日子（un jour 有一天）",
+      "frDef": [
+        "Durée de 24 heures ; clarté solaire."
+      ],
+      "synonyms": [
+        "journée"
+      ],
+      "antonyms": [
+        "nuit"
+      ],
+      "examples": [
+        {
+          "fr": "Bon courage pour votre premier jour !",
+          "zh": "祝你第一天顺利！"
+        }
+      ]
+    },
+    {
+      "fr": "nuit",
+      "ipa": "/nɥi/",
+      "pos": "n.f.",
+      "zh": "夜晚，黑夜（bonne nuit 晚安）",
+      "frDef": [
+        "Période d’obscurité entre le coucher et le lever du soleil."
+      ],
+      "synonyms": [
+        "soirée"
+      ],
+      "antonyms": [
+        "jour"
+      ],
+      "examples": [
+        {
+          "fr": "La nuit tombe vite en hiver.",
+          "zh": "冬天的夜幕降临得很快。"
+        }
+      ]
+    },
+    {
+      "fr": "cœur",
+      "ipa": "/kœʁ/",
+      "pos": "n.m.",
+      "zh": "心脏；内心，心意（par cœur 熟记，背诵；de tout cœur 全心全意）",
+      "frDef": [
+        "Organe musculaire central de la circulation sanguine ; siège des sentiments."
+      ],
+      "synonyms": [
+        "âme",
+        "centre"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "J’ai appris ce poème par cœur.",
+          "zh": "我把这首诗背下来了。"
+        }
+      ]
+    },
+    {
+      "fr": "maison",
+      "ipa": "/mɛzɔ̃/",
+      "pos": "n.f.",
+      "zh": "房子，住宅；家（à la maison 在家）",
+      "frDef": [
+        "Bâtiment destiné à l’habitation ; foyer familial."
+      ],
+      "synonyms": [
+        "logement",
+        "demeure"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Ils rentrent à la maison vers dix-huit heures.",
+          "zh": "他们大约十八点回家。"
+        }
+      ]
+    },
+    {
+      "fr": "ville",
+      "ipa": "/vil/",
+      "pos": "n.f.",
+      "zh": "城市，城镇（en ville 在城里；centre-ville 市中心）",
+      "frDef": [
+        "Agglomération importante de population."
+      ],
+      "synonyms": [
+        "cité",
+        "métropole"
+      ],
+      "antonyms": [
+        "campagne",
+        "village"
+      ],
+      "examples": [
+        {
+          "fr": "Lyon est une ville magnifique.",
+          "zh": "里昂是一座美丽的城市。"
+        }
+      ]
+    },
+    {
+      "fr": "pays",
+      "ipa": "/pei/",
+      "pos": "n.m.",
+      "zh": "国家；地区，家乡",
+      "frDef": [
+        "Territoire d’une nation ; région géographique."
+      ],
+      "synonyms": [
+        "nation",
+        "contrée"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Quel pays aimeriez-vous visiter ?",
+          "zh": "您想去哪个国家旅游？"
+        }
+      ]
+    },
+    {
+      "fr": "mot",
+      "ipa": "/mo/",
+      "pos": "n.m.",
+      "zh": "词，单词；话语（mot de passe 密码）",
+      "frDef": [
+        "Unité linguistique porteuse de sens."
+      ],
+      "synonyms": [
+        "terme",
+        "vocable"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Comment dit-on ce mot en français ?",
+          "zh": "这个词用法语怎么说？"
+        }
+      ]
+    },
+    {
+      "fr": "livre",
+      "ipa": "/livʁ/",
+      "pos": "n.m.",
+      "zh": "书，书籍（注意作阴性 la livre 指“磅 / 英镑”）",
+      "frDef": [
+        "Assemblage de feuilles imprimées formant un volume."
+      ],
+      "synonyms": [
+        "ouvrage",
+        "bouquin"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Je lis un livre passionnant.",
+          "zh": "我正在读一本引人入胜的书。"
+        }
+      ]
+    },
+    {
+      "fr": "histoire",
+      "ipa": "/istwaʁ/",
+      "pos": "n.f.",
+      "zh": "历史；故事（raconter une histoire 讲故事）",
+      "frDef": [
+        "Récit des événements passés ou imaginaires."
+      ],
+      "synonyms": [
+        "récit",
+        "conte"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Elle aime beaucoup l’histoire de l’art.",
+          "zh": "她非常喜欢艺术史。"
+        }
+      ]
+    },
+    {
+      "fr": "ami",
+      "ipa": "/ami/",
+      "pos": "n.m.",
+      "zh": "朋友（阴性 amie；petit ami 男朋友）",
+      "frDef": [
+        "Personne avec laquelle on est lié par une affection réciproque."
+      ],
+      "synonyms": [
+        "camarade",
+        "compagnon"
+      ],
+      "antonyms": [
+        "ennemi"
+      ],
+      "examples": [
+        {
+          "fr": "C’est un ami d’enfance.",
+          "zh": "这是一位发小。"
+        }
+      ]
+    },
+    {
+      "fr": "famille",
+      "ipa": "/famij/",
+      "pos": "n.f.",
+      "zh": "家庭；家人；家族",
+      "frDef": [
+        "Ensemble des personnes unies par le sang ou l’alliance."
+      ],
+      "synonyms": [
+        "foyer",
+        "proches"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Nous dînons en famille le dimanche.",
+          "zh": "我们周日和家人一起吃晚饭。"
+        }
+      ]
+    },
+    {
+      "fr": "enfant",
+      "ipa": "/ɑ̃fɑ̃/",
+      "pos": "n.m. / n.f.",
+      "zh": "孩子，儿童（un/une enfant）",
+      "frDef": [
+        "Jeune être humain ; fils ou fille par rapport aux parents."
+      ],
+      "synonyms": [
+        "gamin",
+        "jeune"
+      ],
+      "antonyms": [
+        "adulte"
+      ],
+      "examples": [
+        {
+          "fr": "Les enfants jouent dans le parc.",
+          "zh": "孩子们在公园里玩耍。"
+        }
+      ]
+    },
+    {
+      "fr": "argent",
+      "ipa": "/aʁʒɑ̃/",
+      "pos": "n.m.",
+      "zh": "钱，金钱；银（不可数阳性名词 l’argent）",
+      "frDef": [
+        "Monnaie ayant cours légal ; métal précieux."
+      ],
+      "synonyms": [
+        "monnaie",
+        "sou"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Il économise de l’argent pour voyager.",
+          "zh": "他攒钱去旅行。"
+        }
+      ]
+    },
+    {
+      "fr": "projet",
+      "ipa": "/pʁɔʒɛ/",
+      "pos": "n.m.",
+      "zh": "计划，方案；项目",
+      "frDef": [
+        "Ce qu’on envisage de faire ; plan d’action."
+      ],
+      "synonyms": [
+        "plan",
+        "programme"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Nous travaillons sur un nouveau projet.",
+          "zh": "我们在推进一个新项目。"
+        }
+      ]
+    },
+    {
+      "fr": "idée",
+      "ipa": "/ide/",
+      "pos": "n.f.",
+      "zh": "主意，想法，念头；观念",
+      "frDef": [
+        "Représentation mentale ; suggestion."
+      ],
+      "synonyms": [
+        "pensée",
+        "notion"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "C’est une excellente idée !",
+          "zh": "这是个绝妙的主意！"
+        }
+      ]
+    },
+    {
+      "fr": "question",
+      "ipa": "/kɛstjɔ̃/",
+      "pos": "n.f.",
+      "zh": "问题，提问；议题（poser une question 提问）",
+      "frDef": [
+        "Demande adressée pour obtenir une information."
+      ],
+      "synonyms": [
+        "interrogation",
+        "sujet"
+      ],
+      "antonyms": [
+        "réponse"
+      ],
+      "examples": [
+        {
+          "fr": "Avez-vous une question ?",
+          "zh": "您有问题吗？"
+        }
+      ]
+    },
+    {
+      "fr": "réponse",
+      "ipa": "/ʁepɔ̃s/",
+      "pos": "n.f.",
+      "zh": "回答，答复；答案",
+      "frDef": [
+        "Ce qu’on dit ou écrit pour satisfaire à une question."
+      ],
+      "synonyms": [
+        "réplique",
+        "solution"
+      ],
+      "antonyms": [
+        "question"
+      ],
+      "examples": [
+        {
+          "fr": "Merci pour votre réponse rapide.",
+          "zh": "感谢您的迅速答复。"
+        }
+      ]
+    },
+    {
+      "fr": "solution",
+      "ipa": "/sɔlysjɔ̃/",
+      "pos": "n.f.",
+      "zh": "解决办法，方案；溶液",
+      "frDef": [
+        "Moyen de résoudre une difficulté ou un problème."
+      ],
+      "synonyms": [
+        "remède",
+        "issue"
+      ],
+      "antonyms": [
+        "problème"
+      ],
+      "examples": [
+        {
+          "fr": "Nous allons trouver une solution ensemble.",
+          "zh": "我们会一起找到解决办法的。"
+        }
+      ]
+    },
+    {
+      "fr": "problème",
+      "ipa": "/pʁɔblɛm/",
+      "pos": "n.m.",
+      "zh": "难题，故障，麻烦（pas de problème 没问题）",
+      "frDef": [
+        "Difficulté qu’il faut résoudre."
+      ],
+      "synonyms": [
+        "difficulté",
+        "souci"
+      ],
+      "antonyms": [
+        "solution"
+      ],
+      "examples": [
+        {
+          "fr": "Pas de problème, je m’en occupe.",
+          "zh": "没问题，我来负责。"
+        }
+      ]
+    },
+    {
+      "fr": "exemple",
+      "ipa": "/ɛɡzɑ̃pl/",
+      "pos": "n.m.",
+      "zh": "例子，例句；榜样（par exemple 例如）",
+      "frDef": [
+        "Cas particulier illustrant une règle générale."
+      ],
+      "synonyms": [
+        "modèle",
+        "illustration"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Pouvez-vous me donner un exemple ?",
+          "zh": "能给我举个例子吗？"
+        }
+      ]
+    },
+    {
+      "fr": "avenir",
+      "ipa": "/avniʁ/",
+      "pos": "n.m.",
+      "zh": "未来，将来；前途（à l’avenir 今后）",
+      "frDef": [
+        "Le temps qui vient après le présent."
+      ],
+      "synonyms": [
+        "futur"
+      ],
+      "antonyms": [
+        "passé"
+      ],
+      "examples": [
+        {
+          "fr": "Elle envisage l’avenir avec optimisme.",
+          "zh": "她乐观地展望未来。"
+        }
+      ]
+    },
+    {
+      "fr": "souvenir",
+      "ipa": "/suvniʁ/",
+      "pos": "n.m.",
+      "zh": "回忆，记忆；纪念品（区别于动词 se souvenir）",
+      "frDef": [
+        "Image ou impression conservée du passé ; objet commémoratif."
+      ],
+      "synonyms": [
+        "mémoire"
+      ],
+      "antonyms": [
+        "oubli"
+      ],
+      "examples": [
+        {
+          "fr": "Ce voyage reste un très beau souvenir.",
+          "zh": "这次旅行仍是一段美好的回忆。"
+        }
+      ]
+    },
+    {
+      "fr": "espoir",
+      "ipa": "/ɛspwaʁ/",
+      "pos": "n.m.",
+      "zh": "希望，期望（garder espoir 抱有希望）",
+      "frDef": [
+        "Attente confiante de quelque chose de favorable."
+      ],
+      "synonyms": [
+        "espérance"
+      ],
+      "antonyms": [
+        "désespoir"
+      ],
+      "examples": [
+        {
+          "fr": "Il garde toujours bon espoir.",
+          "zh": "他始终心怀希望。"
+        }
+      ]
+    },
+    {
+      "fr": "souvent",
+      "ipa": "/suvɑ̃/",
+      "pos": "adv.",
+      "zh": "经常，常常",
+      "frDef": [
+        "Fréquemment, à plusieurs reprises."
+      ],
+      "synonyms": [
+        "fréquemment"
+      ],
+      "antonyms": [
+        "rarement",
+        "jamais"
+      ],
+      "examples": [
+        {
+          "fr": "Nous allons souvent au cinéma.",
+          "zh": "我们常去看电影。"
+        }
+      ]
+    },
+    {
+      "fr": "toujours",
+      "ipa": "/tuʒuʁ/",
+      "pos": "adv.",
+      "zh": "总是，一直；仍然",
+      "frDef": [
+        "Tout le temps, sans exception ; encore."
+      ],
+      "synonyms": [
+        "constamment"
+      ],
+      "antonyms": [
+        "jamais"
+      ],
+      "examples": [
+        {
+          "fr": "Elle est toujours à l’heure.",
+          "zh": "她总是很准时。"
+        }
+      ]
+    },
+    {
+      "fr": "jamais",
+      "ipa": "/ʒamɛ/",
+      "pos": "adv.",
+      "zh": "从不，决不（与 ne 连用）；曾经（疑问句）",
+      "frDef": [
+        "À aucun moment ; à un moment quelconque."
+      ],
+      "synonyms": [
+        "nullement"
+      ],
+      "antonyms": [
+        "toujours"
+      ],
+      "examples": [
+        {
+          "fr": "Je n’ai jamais visité Marseille.",
+          "zh": "我从没去过马赛。"
+        }
+      ]
+    },
+    {
+      "fr": "parfois",
+      "ipa": "/paʁfwa/",
+      "pos": "adv.",
+      "zh": "有时，偶尔",
+      "frDef": [
+        "De temps à autre, quelquefois."
+      ],
+      "synonyms": [
+        "quelquefois",
+        "de temps en temps"
+      ],
+      "antonyms": [
+        "toujours"
+      ],
+      "examples": [
+        {
+          "fr": "Parfois, j’aime travailler dans un café.",
+          "zh": "有时我喜欢在咖啡馆工作。"
+        }
+      ]
+    },
+    {
+      "fr": "beaucoup",
+      "ipa": "/boku/",
+      "pos": "adv.",
+      "zh": "非常，很；许多（beaucoup de + 名词）",
+      "frDef": [
+        "En grande quantité ou à un haut degré."
+      ],
+      "synonyms": [
+        "énormément",
+        "très"
+      ],
+      "antonyms": [
+        "peu"
+      ],
+      "examples": [
+        {
+          "fr": "Merci beaucoup pour votre aide.",
+          "zh": "非常感谢您的帮助。"
+        }
+      ]
+    },
+    {
+      "fr": "cependant",
+      "ipa": "/səpɑ̃dɑ̃/",
+      "pos": "adv. / conj.",
+      "zh": "然而，不过，可是（书面转折连接词）",
+      "frDef": [
+        "Malgré cela, toutefois."
+      ],
+      "synonyms": [
+        "pourtant",
+        "toutefois",
+        "néanmoins"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Il pleut, cependant nous partons marcher.",
+          "zh": "虽然下雨，然而我们还是去散步。"
+        }
+      ]
+    },
+    {
+      "fr": "pourtant",
+      "ipa": "/puʁtɑ̃/",
+      "pos": "adv. / conj.",
+      "zh": "然而，可是，尽管如此（强调出乎意料）",
+      "frDef": [
+        "Malgré ce qui vient d’être dit."
+      ],
+      "synonyms": [
+        "cependant",
+        "malgré tout"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Il avait révisé, pourtant l’examen était difficile.",
+          "zh": "他复习过了，然而考试还是很难。"
+        }
+      ]
+    },
+    {
+      "fr": "malgré",
+      "ipa": "/malɡʁe/",
+      "pos": "prép.",
+      "zh": "尽管，不顾（后接名词，不接 que 从句）",
+      "frDef": [
+        "Sans tenir compte de ; en dépit de."
+      ],
+      "synonyms": [
+        "en dépit de"
+      ],
+      "antonyms": [
+        "grâce à"
+      ],
+      "examples": [
+        {
+          "fr": "Ils sont sortis malgré la pluie.",
+          "zh": "尽管下着雨，他们还是出门了。"
+        }
+      ]
+    },
+    {
+      "fr": "grâce à",
+      "ipa": "/ɡʁas a/",
+      "pos": "loc.prép.",
+      "zh": "多亏，由于（通常用于积极结果）",
+      "frDef": [
+        "Par l’aide ou l’effet favorable de."
+      ],
+      "synonyms": [
+        "à l’aide de"
+      ],
+      "antonyms": [
+        "à cause de"
+      ],
+      "examples": [
+        {
+          "fr": "Grâce à vos conseils, j’ai progressé vite.",
+          "zh": "多亏了您的建议，我进步很快。"
+        }
+      ]
+    },
+    {
+      "fr": "au lieu de",
+      "ipa": "/o ljø də/",
+      "pos": "loc.prép.",
+      "zh": "代替，而不是（后接名词或动词不定式）",
+      "frDef": [
+        "À la place de."
+      ],
+      "synonyms": [
+        "plutôt que"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Au lieu de rester chez soi, sortons prendre l’air.",
+          "zh": "与其待在家里，不如出去透透气。"
+        }
+      ]
+    },
+    {
+      "fr": "tout à fait",
+      "ipa": "/tut a fɛ/",
+      "pos": "loc.adv.",
+      "zh": "完全，正是如此，非常赞同",
+      "frDef": [
+        "Entièrement, complètement."
+      ],
+      "synonyms": [
+        "entièrement",
+        "absolument"
+      ],
+      "antonyms": [
+        "pas du tout"
+      ],
+      "examples": [
+        {
+          "fr": "Je suis tout à fait d’accord avec vous.",
+          "zh": "我完全同意您的看法。"
+        }
+      ]
+    },
+    {
+      "fr": "bien sûr",
+      "ipa": "/bjɛ̃ syʁ/",
+      "pos": "loc.adv.",
+      "zh": "当然，毫无疑问",
+      "frDef": [
+        "Assurément, certainement."
+      ],
+      "synonyms": [
+        "évidemment",
+        "certainement"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "Bien sûr, je peux vous aider.",
+          "zh": "当然，我可以帮您。"
+        }
+      ]
+    },
+    {
+      "fr": "quand même",
+      "ipa": "/kɑ̃ mɛm/",
+      "pos": "loc.adv.",
+      "zh": "尽管如此，还是；居然（口语高频）",
+      "frDef": [
+        "Toutefois, malgré tout."
+      ],
+      "synonyms": [
+        "malgré tout",
+        "tout de même"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "C’est cher, mais je vais l’acheter quand même.",
+          "zh": "虽然贵，但我还是打算买下来。"
+        }
+      ]
+    },
+    {
+      "fr": "d’ailleurs",
+      "ipa": "/dajœʁ/",
+      "pos": "loc.adv.",
+      "zh": "况且，再说；顺便一提",
+      "frDef": [
+        "En outre, du reste."
+      ],
+      "synonyms": [
+        "de plus",
+        "en outre"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "D’ailleurs, as-tu vu le dernier film ?",
+          "zh": "顺便问下，你看过那部新电影了吗？"
+        }
+      ]
+    },
+    {
+      "fr": "par conséquent",
+      "ipa": "/paʁ kɔ̃sekɑ̃/",
+      "pos": "loc.adv.",
+      "zh": "因此，所以，结果",
+      "frDef": [
+        "Par suite logique, donc."
+      ],
+      "synonyms": [
+        "donc",
+        "ainsi",
+        "c’est pourquoi"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "fr": "La route est fermée ; par conséquent, nous prenons le train.",
+          "zh": "道路封闭了；因此我们坐火车。"
+        }
+      ]
+    },
+    {
+      "fr": "côté",
+      "pos": "n.m.",
+      "zh": "侧面；一边；方面",
+      "ipa": "/kote/"
+    },
+    {
+      "fr": "la cote",
+      "pos": "n.f.",
+      "zh": "评分；估价",
+      "ipa": "/la kɔt/"
+    },
+    {
+      "fr": "la tâche",
+      "pos": "n.f.",
+      "zh": "任务；工作",
+      "ipa": "/la tɑʃ/"
+    },
+    {
+      "fr": "la tache",
+      "pos": "n.f.",
+      "zh": "污渍；斑点",
+      "ipa": "/la taʃ/"
+    },
+    {
+      "fr": "où",
+      "pos": "adv.",
+      "zh": "哪里；在何处",
+      "ipa": "/u/",
+      "examples": [{"fr": "Où habites-tu ?", "zh": "你住在哪里？"}]
+    },
+    {
+      "fr": "ou",
+      "pos": "conj.",
+      "zh": "或者；或",
+      "ipa": "/u/",
+      "examples": [{"fr": "Tu veux du thé ou du café ?", "zh": "你要茶还是咖啡？"}]
+    },
+    {"fr":"un animal","ipa":"/œ̃n‿animal/","pos":"n.m.","zh":"动物","examples":[{"fr":"Quel est ton animal préféré ?","zh":"你最喜欢什么动物？"}]},
+    {"fr":"hurler","ipa":"/yʁle/","pos":"v.","zh":"吼叫；喊叫","regularGroup":"er","examples":[{"fr":"Le vent hurle dehors.","zh":"外面的风在呼啸。"}]},
+    {"fr":"hausser","ipa":"/ose/","pos":"v.","zh":"抬高；提高","regularGroup":"er","examples":[{"fr":"Elle hausse les épaules.","zh":"她耸了耸肩。"}]},
+    {"fr":"le","ipa":"/lə/","pos":"art. / pron.","zh":"阳性单数定冠词；直接宾语代词（他、它）","examples":[{"fr":"Le train arrive.","zh":"火车到站了。"}]},
+    {"fr":"la","ipa":"/la/","pos":"art. / pron.","zh":"阴性单数定冠词；直接宾语代词（她、它）","examples":[{"fr":"La porte est ouverte.","zh":"门开着。"}]},
+    {"fr":"les","ipa":"/le/","pos":"art. / pron.","zh":"复数定冠词；直接宾语代词（他们、她们、它们）","examples":[{"fr":"Les enfants jouent dehors.","zh":"孩子们在外面玩。"}]},
+    {"fr":"un","ipa":"/œ̃/","pos":"art. / num.","zh":"阳性单数不定冠词；一","examples":[{"fr":"Je cherche un livre.","zh":"我在找一本书。"}]},
+    {"fr":"une","ipa":"/yn/","pos":"art. / num.","zh":"阴性单数不定冠词；一","examples":[{"fr":"Elle a une idée.","zh":"她有个想法。"}]},
+    {"fr":"des","ipa":"/de/","pos":"art.","zh":"复数不定冠词；de 和 les 的缩合","examples":[{"fr":"Il achète des pommes.","zh":"他买了一些苹果。"}]},
+    {"fr":"du","ipa":"/dy/","pos":"art.","zh":"de 和 le 的缩合；阳性部分冠词","examples":[{"fr":"Tu veux du pain ?","zh":"你想要一些面包吗？"}]},
+    {"fr":"au","ipa":"/o/","pos":"art.","zh":"à 和 le 的缩合","examples":[{"fr":"On va au marché.","zh":"我们去市场。"}]},
+    {"fr":"aux","ipa":"/o/","pos":"art.","zh":"à 和 les 的缩合","examples":[{"fr":"Elle parle aux enfants.","zh":"她跟孩子们说话。"}]},
+    {"fr":"de","ipa":"/də/","pos":"prép.","zh":"的；从；关于；由","examples":[{"fr":"Il revient de Lyon.","zh":"他从里昂回来。"}]},
+    {"fr":"à","ipa":"/a/","pos":"prép.","zh":"在；到；向；用于时间、地点或对象","examples":[{"fr":"Il est à Paris.","zh":"他在巴黎。"}]},
+    {"fr":"en","ipa":"/ɑ̃/","pos":"prép. / pron.","zh":"在；用；乘坐；代替 de 引出的成分或数量","examples":[{"fr":"Nous voyageons en train.","zh":"我们乘火车旅行。"}]},
+    {"fr":"dans","ipa":"/dɑ̃/","pos":"prép.","zh":"在……里面；……之后","examples":[{"fr":"Le billet est dans mon sac.","zh":"票在我包里。"}]},
+    {"fr":"sur","ipa":"/syʁ/","pos":"prép.","zh":"在……上；关于","examples":[{"fr":"Le livre est sur la table.","zh":"书在桌子上。"}]},
+    {"fr":"sous","ipa":"/su/","pos":"prép.","zh":"在……下面；处在……之下","examples":[{"fr":"Le chat dort sous la chaise.","zh":"猫睡在椅子下面。"}]},
+    {"fr":"avec","ipa":"/avɛk/","pos":"prép.","zh":"和；跟；用","examples":[{"fr":"Je viens avec ma sœur.","zh":"我和姐姐一起来。"}]},
+    {"fr":"sans","ipa":"/sɑ̃/","pos":"prép.","zh":"没有；不带；不做","examples":[{"fr":"Un café sans sucre, s’il vous plaît.","zh":"请给我一杯不加糖的咖啡。"}]},
+    {"fr":"pour","ipa":"/puʁ/","pos":"prép.","zh":"为了；给；对于","examples":[{"fr":"C’est pour toi.","zh":"这是给你的。"}]},
+    {"fr":"par","ipa":"/paʁ/","pos":"prép.","zh":"通过；经由；由；每","examples":[{"fr":"Envoyez le document par courriel.","zh":"请用电子邮件发送文件。"}]},
+    {"fr":"chez","ipa":"/ʃe/","pos":"prép.","zh":"在某人家；到某人处；在某群体中","examples":[{"fr":"Je dîne chez Marie.","zh":"我在玛丽家吃晚饭。"}]},
+    {"fr":"vers","ipa":"/vɛʁ/","pos":"prép.","zh":"朝向；大约","examples":[{"fr":"Il arrive vers midi.","zh":"他大约中午到。"}]},
+    {"fr":"entre","ipa":"/ɑ̃tʁ/","pos":"prép.","zh":"在……之间；从……到……之间","examples":[{"fr":"Le café est entre la gare et la poste.","zh":"咖啡馆在车站和邮局之间。"}]},
+    {"fr":"contre","ipa":"/kɔ̃tʁ/","pos":"prép.","zh":"反对；靠着；与……对抗","examples":[{"fr":"Elle pose le vélo contre le mur.","zh":"她把自行车靠在墙上。"}]},
+    {"fr":"depuis","ipa":"/dəpɥi/","pos":"prép.","zh":"自从；从……起；持续至今","examples":[{"fr":"J’habite ici depuis deux ans.","zh":"我住在这里已经两年了。"}]},
+    {"fr":"pendant","ipa":"/pɑ̃dɑ̃/","pos":"prép.","zh":"在……期间；持续……","examples":[{"fr":"Il a neigé pendant la nuit.","zh":"夜里下雪了。"}]},
+    {"fr":"avant","ipa":"/avɑ̃/","pos":"prép. / adv.","zh":"在……之前；以前","examples":[{"fr":"Viens avant huit heures.","zh":"八点前来。"}]},
+    {"fr":"après","ipa":"/apʁɛ/","pos":"prép. / adv.","zh":"在……之后；以后","examples":[{"fr":"On en parle après le repas.","zh":"我们饭后再谈。"}]},
+    {"fr":"près","ipa":"/pʁɛ/","pos":"adv.","zh":"近；靠近（près de）","examples":[{"fr":"Elle habite près de la gare.","zh":"她住在车站附近。"}]},
+    {"fr":"selon","ipa":"/səlɔ̃/","pos":"prép.","zh":"按照；根据；在……看来","examples":[{"fr":"Selon Léa, le magasin est fermé.","zh":"莉娅说商店关门了。"}]},
+    {"fr":"je","ipa":"/ʒə/","pos":"pron.","zh":"我（第一人称单数主语）","examples":[{"fr":"Je comprends.","zh":"我明白了。"}]},
+    {"fr":"tu","ipa":"/ty/","pos":"pron.","zh":"你（熟人用语）","examples":[{"fr":"Tu viens ce soir ?","zh":"你今晚来吗？"}]},
+    {"fr":"il","ipa":"/il/","pos":"pron.","zh":"他；它；非人称结构中的形式主语","examples":[{"fr":"Il parle français.","zh":"他说法语。"}]},
+    {"fr":"elle","ipa":"/ɛl/","pos":"pron.","zh":"她；它（阴性）","examples":[{"fr":"Elle lit un roman.","zh":"她在读一本小说。"}]},
+    {"fr":"on","ipa":"/ɔ̃/","pos":"pron.","zh":"人们；有人；口语中的我们","examples":[{"fr":"On mange ensemble ?","zh":"咱们一起吃吗？"}]},
+    {"fr":"nous","ipa":"/nu/","pos":"pron.","zh":"我们","examples":[{"fr":"Nous partons demain.","zh":"我们明天出发。"}]},
+    {"fr":"vous","ipa":"/vu/","pos":"pron.","zh":"您；你们","examples":[{"fr":"Vous désirez autre chose ?","zh":"您还想要别的吗？"}]},
+    {"fr":"ils","ipa":"/il/","pos":"pron.","zh":"他们；它们（阳性或混合）","examples":[{"fr":"Ils sont déjà là.","zh":"他们已经到了。"}]},
+    {"fr":"elles","ipa":"/ɛl/","pos":"pron.","zh":"她们；它们（阴性复数）","examples":[{"fr":"Elles arrivent demain.","zh":"她们明天到。"}]},
+    {"fr":"moi","ipa":"/mwa/","pos":"pron.","zh":"我（重读人称代词）","examples":[{"fr":"Et moi, je reste ici.","zh":"至于我，我留在这里。"}]},
+    {"fr":"toi","ipa":"/twa/","pos":"pron.","zh":"你（重读人称代词）","examples":[{"fr":"Je compte sur toi.","zh":"我指望你。"}]},
+    {"fr":"lui","ipa":"/lɥi/","pos":"pron.","zh":"他（重读）；给他或她（间接宾语）","examples":[{"fr":"Je lui téléphone ce soir.","zh":"我今晚给他打电话。"}]},
+    {"fr":"eux","ipa":"/ø/","pos":"pron.","zh":"他们（重读人称代词）","examples":[{"fr":"Tu peux venir avec eux.","zh":"你可以和他们一起来。"}]},
+    {"fr":"ce","ipa":"/sə/","pos":"dét. / pron.","zh":"这；那；这个","examples":[{"fr":"Ce livre est intéressant.","zh":"这本书很有意思。"}]},
+    {"fr":"cela","ipa":"/səla/","pos":"pron.","zh":"这个；那个；这件事","examples":[{"fr":"Cela me plaît.","zh":"我喜欢这个。"}]},
+    {"fr":"ça","ipa":"/sa/","pos":"pron.","zh":"这；那（cela 的口语形式）","examples":[{"fr":"Ça va mieux aujourd’hui.","zh":"今天好一些了。"}]},
+    {"fr":"c’est","ipa":"/sɛ/","pos":"loc.","zh":"这是；那是；是……","examples":[{"fr":"C’est une bonne idée.","zh":"这是个好主意。"}]},
+    {"fr":"qui","ipa":"/ki/","pos":"pron.","zh":"谁；引导关系从句作主语","examples":[{"fr":"Qui a appelé ?","zh":"谁打电话了？"}]},
+    {"fr":"que","ipa":"/kə/","pos":"pron. / conj.","zh":"什么；引导从句或作关系从句宾语","examples":[{"fr":"Que veux-tu faire ?","zh":"你想做什么？"}]},
+    {"fr":"dont","ipa":"/dɔ̃/","pos":"pron.","zh":"代替关系从句中 de 引出的成分；其中","examples":[{"fr":"C’est le livre dont je t’ai parlé.","zh":"这就是我跟你提过的那本书。"}]},
+    {"fr":"y","ipa":"/i/","pos":"pron.","zh":"在那里；代替地点或 à 引出的事物","examples":[{"fr":"Tu vas au marché ? J’y vais aussi.","zh":"你去市场吗？我也去。"}]},
+    {"fr":"très","ipa":"/tʁɛ/","pos":"adv.","zh":"很；非常","examples":[{"fr":"Elle est très contente.","zh":"她非常高兴。"}]},
+    {"fr":"plus","ipa":"/ply/","pos":"adv.","zh":"更；更多；不再（ne… plus）；部分语境读 /plys/ 或 /plyz/","examples":[{"fr":"Ce sac est plus léger.","zh":"这个包更轻。"}]},
+    {"fr":"moins","ipa":"/mwɛ̃/","pos":"adv.","zh":"更少；不如；减去","examples":[{"fr":"Ce trajet coûte moins cher.","zh":"这条路线的费用更低。"}]},
+    {"fr":"aussi","ipa":"/osi/","pos":"adv.","zh":"也；同样；一样（aussi… que）","examples":[{"fr":"Moi aussi, j’aime ce film.","zh":"我也喜欢这部电影。"}]},
+    {"fr":"encore","ipa":"/ɑ̃kɔʁ/","pos":"adv.","zh":"还；仍然；再一次","examples":[{"fr":"Peux-tu répéter encore une fois ?","zh":"你能再说一遍吗？"}]},
+    {"fr":"déjà","ipa":"/deʒa/","pos":"adv.","zh":"已经；以前曾经","examples":[{"fr":"Tu as déjà fini ?","zh":"你已经完成了吗？"}]},
+    {"fr":"bien","ipa":"/bjɛ̃/","pos":"adv.","zh":"好；很好；确实","examples":[{"fr":"Elle chante bien.","zh":"她唱得很好。"}]},
+    {"fr":"mal","ipa":"/mal/","pos":"adv.","zh":"不好；差；不舒服","examples":[{"fr":"J’ai mal dormi.","zh":"我没睡好。"}]},
+    {"fr":"trop","ipa":"/tʁo/","pos":"adv.","zh":"太；过于；过多","examples":[{"fr":"Il est trop tard.","zh":"太晚了。"}]},
+    {"fr":"assez","ipa":"/ase/","pos":"adv.","zh":"足够；相当；颇","examples":[{"fr":"Nous avons assez de temps.","zh":"我们有足够的时间。"}]},
+    {"fr":"peu","ipa":"/pø/","pos":"adv.","zh":"少；不多；有点（un peu）","examples":[{"fr":"Il parle peu.","zh":"他很少说话。"}]},
+    {"fr":"ne","ipa":"/nə/","pos":"adv.","zh":"否定结构的前半部分（ne… pas 等）","examples":[{"fr":"Je ne sais pas.","zh":"我不知道。"}]},
+    {"fr":"pas","ipa":"/pa/","pos":"adv.","zh":"不；没有（ne… pas）","examples":[{"fr":"Je n’ai pas faim.","zh":"我不饿。"}]},
+    {"fr":"rien","ipa":"/ʁjɛ̃/","pos":"pron.","zh":"什么也没有；任何东西（用于否定或疑问）","examples":[{"fr":"Je n’ai rien trouvé.","zh":"我什么也没找到。"}]},
+    {"fr":"personne","ipa":"/pɛʁsɔn/","pos":"pron.","zh":"没有人（ne… personne）","examples":[{"fr":"Je ne connais personne ici.","zh":"我在这里谁也不认识。"}]},
+    {"fr":"une personne","ipa":"/yn pɛʁsɔn/","pos":"n.f.","zh":"人；个人","examples":[{"fr":"Une personne t’attend dehors.","zh":"外面有一个人在等你。"}]},
+    {"fr":"mais","ipa":"/mɛ/","pos":"conj.","zh":"但是；可是","examples":[{"fr":"Je voudrais venir, mais je travaille.","zh":"我想来，可是我得工作。"}]},
+    {"fr":"et","ipa":"/e/","pos":"conj.","zh":"和；并且","examples":[{"fr":"Elle prend un thé et un gâteau.","zh":"她要了一杯茶和一块蛋糕。"}]},
+    {"fr":"donc","ipa":"/dɔ̃k/","pos":"conj.","zh":"因此；所以；那么","examples":[{"fr":"Il pleut, donc je prends un parapluie.","zh":"下雨了，所以我带把伞。"}]},
+    {"fr":"car","ipa":"/kaʁ/","pos":"conj.","zh":"因为；由于","examples":[{"fr":"Je reste, car je suis fatigué.","zh":"我留下，因为我累了。"}]},
+    {"fr":"ni","ipa":"/ni/","pos":"conj.","zh":"也不；既不……也不……","examples":[{"fr":"Il ne boit ni thé ni café.","zh":"他既不喝茶，也不喝咖啡。"}]},
+    {"fr":"si","ipa":"/si/","pos":"conj. / adv.","zh":"如果；是否；对否定问句作肯定回答","examples":[{"fr":"Si tu veux, on part tôt.","zh":"如果你愿意，我们早点出发。"}]},
+    {"fr":"comme","ipa":"/kɔm/","pos":"conj. / adv.","zh":"像；如同；因为；多么","examples":[{"fr":"Il nage comme un poisson.","zh":"他游得像鱼一样。"}]},
+    {"fr":"quand","ipa":"/kɑ̃/","pos":"conj. / adv.","zh":"什么时候；当……时","examples":[{"fr":"Quand est-ce que tu pars ?","zh":"你什么时候出发？"}]},
+    {"fr":"comment","ipa":"/kɔmɑ̃/","pos":"adv.","zh":"怎么；怎样","examples":[{"fr":"Comment on fait ?","zh":"我们该怎么做？"}]},
+    {"fr":"pourquoi","ipa":"/puʁkwa/","pos":"adv.","zh":"为什么","examples":[{"fr":"Pourquoi tu ris ?","zh":"你为什么笑？"}]},
+    {"fr":"combien","ipa":"/kɔ̃bjɛ̃/","pos":"adv.","zh":"多少；多少钱","examples":[{"fr":"Combien ça coûte ?","zh":"这个多少钱？"}]},
+    {"fr":"qu’est-ce que","ipa":"/kɛs kə/","pos":"loc.","zh":"什么；用于询问宾语","examples":[{"fr":"Qu’est-ce que tu lis ?","zh":"你在读什么？"}]},
+    {"fr":"heureusement","ipa":"/øʁøzmɑ̃/","pos":"adv.","zh":"幸好；幸运的是","examples":[{"fr":"Heureusement, le dernier métro n’est pas encore parti.","zh":"幸好末班地铁还没走。"}]},
+    {"fr":"malheureusement","ipa":"/maløʁøzmɑ̃/","pos":"adv.","zh":"不幸的是；可惜","examples":[{"fr":"Malheureusement, la bibliothèque est fermée aujourd’hui.","zh":"可惜图书馆今天不开放。"}]},
+    {"fr":"désormais","ipa":"/dezɔʁmɛ/","pos":"adv.","zh":"从现在起；今后","examples":[{"fr":"Désormais, la réunion aura lieu le mardi.","zh":"今后会议在周二举行。"}]},
+    {"fr":"vraisemblablement","ipa":"/vʁɛsɑ̃blabləmɑ̃/","pos":"adv.","zh":"很可能；想必","examples":[{"fr":"Elle arrivera vraisemblablement avant midi.","zh":"她很可能在中午之前到。"}]},
+    {"fr":"évidemment","ipa":"/evidamɑ̃/","pos":"adv.","zh":"显然；当然","examples":[{"fr":"Évidemment, tu peux demander de l’aide.","zh":"当然，你可以请人帮忙。"}]},
+    {"fr":"en revanche","ipa":"/ɑ̃ ʁəvɑ̃ʃ/","pos":"loc. adv.","zh":"但另一方面；相比之下","examples":[{"fr":"La chambre est petite. En revanche, elle est très calme.","zh":"房间很小，不过很安静。"}]},
+    {"fr":"toutefois","ipa":"/tutfwa/","pos":"adv.","zh":"然而；不过（较正式）","examples":[{"fr":"L’entrée est gratuite. Il faut toutefois réserver.","zh":"入场免费，但需要预约。"}]},
+    {"fr":"auparavant","ipa":"/opaʁavɑ̃/","pos":"adv.","zh":"以前；在此之前","examples":[{"fr":"Elle vit à Lille. Auparavant, elle habitait à Lyon.","zh":"她现在住在里尔，以前住在里昂。"}]},
+    {"fr":"notamment","ipa":"/nɔtamɑ̃/","pos":"adv.","zh":"尤其；特别是；其中包括","examples":[{"fr":"Nous avons visité plusieurs villes, notamment Dijon.","zh":"我们去了好几座城市，其中包括第戎。"}]},
+    {"fr":"plutôt","ipa":"/plyto/","pos":"adv.","zh":"宁愿；更倾向于；颇为","examples":[{"fr":"Je préférerais partir plutôt demain matin.","zh":"我更想明天早上出发。"}]},
+    {"fr":"enfin","ipa":"/ɑ̃fɛ̃/","pos":"adv.","zh":"终于；最后；总之","examples":[{"fr":"Après une heure d’attente, le bus arrive enfin.","zh":"等了一个小时，公交车终于来了。"}]},
+    {"fr":"exprès","ipa":"/ɛkspʁɛ/","pos":"adv.","zh":"故意地；特意地","examples":[{"fr":"Je ne l’ai pas fait exprès.","zh":"我不是故意的。"}]},
+    {"fr":"tant pis","ipa":"/tɑ̃ pi/","pos":"loc. interj.","zh":"那也没办法；算了","examples":[{"fr":"Il n’y a plus de billets ? Tant pis, on ira demain.","zh":"没票了吗？那也没办法，我们明天去。"}]},
+    {"fr":"tant mieux","ipa":"/tɑ̃ mjø/","pos":"loc. interj.","zh":"那就好；那太好了","examples":[{"fr":"Tu te sens mieux ? Tant mieux !","zh":"你好点了？那就好！"}]},
+    {"fr":"tout de suite","ipa":"/tu də sɥit/","pos":"loc. adv.","zh":"马上；立刻","examples":[{"fr":"Attends ici, je reviens tout de suite.","zh":"在这里等一下，我马上回来。"}]},
+    {"fr":"du coup","ipa":"/dy ku/","pos":"loc. adv.","zh":"于是；结果就（口语）","examples":[{"fr":"Il a raté le bus. Du coup, il est venu à pied.","zh":"他没赶上公交车，于是走过来了。"}]},
+    {"fr":"en fait","ipa":"/ɑ̃ fɛt/","pos":"loc. adv.","zh":"其实；事实上","examples":[{"fr":"Je croyais qu’il était absent. En fait, il travaille chez lui.","zh":"我以为他不在，其实他在家办公。"}]},
+    {"fr":"au fait","ipa":"/o fɛt/","pos":"loc. adv.","zh":"对了；顺便问一下","examples":[{"fr":"Au fait, tu as reçu mon message ?","zh":"对了，你收到我的消息了吗？"}]},
+    {"fr":"de toute façon","ipa":"/də tut fasɔ̃/","pos":"loc. adv.","zh":"反正；无论如何","examples":[{"fr":"Prends ton temps. De toute façon, le train a du retard.","zh":"慢慢来，反正火车晚点了。"}]},
+    {"fr":"sans doute","ipa":"/sɑ̃ dut/","pos":"loc. adv.","zh":"大概；很可能","examples":[{"fr":"Elle est sans doute déjà en route.","zh":"她大概已经在路上了。"}]},
+    {"fr":"dès que","ipa":"/dɛ kə/","pos":"loc. conj.","zh":"一……就……","examples":[{"fr":"Appelle-moi dès que tu arrives.","zh":"你一到就给我打电话。"}]},
+    {"fr":"alors que","ipa":"/alɔʁ kə/","pos":"loc. conj.","zh":"而；然而；正当……时","examples":[{"fr":"Elle préfère le thé, alors que son frère boit du café.","zh":"她更喜欢喝茶，而她弟弟喝咖啡。"}]},
+    {"fr":"au cas où","ipa":"/o ka u/","pos":"loc. conj.","zh":"以防；万一","usage":"接从句时用条件式。","examples":[{"fr":"Garde mon numéro au cas où tu aurais besoin d’aide.","zh":"留一下我的号码，万一你需要帮忙。"}]},
+    {"fr":"de temps en temps","ipa":"/də tɑ̃ zɑ̃ tɑ̃/","pos":"loc. adv.","zh":"偶尔；有时","examples":[{"fr":"Je vais au cinéma de temps en temps.","zh":"我偶尔去看电影。"}]},
+    {"fr":"au fur et à mesure","ipa":"/o fyʁ e a məzyʁ/","pos":"loc. adv.","zh":"逐渐地；随着进展","aliases":["au fur et à mesure que"],"zhAliases":["循序渐进","随着"],"usage":"可单独使用，或用 au fur et à mesure que + 从句表示两件事同步变化。","examples":[{"fr":"Elle prend des notes au fur et à mesure qu’elle lit.","zh":"她一边读一边记笔记。"}]},
+    {"fr":"en avoir marre","ipa":"/ɑ̃n‿avwaʁ maʁ/","pos":"loc. verb. (fam.)","zh":"受够了；厌烦（口语）","aliases":["en avoir marre de"],"zhAliases":["烦透了","受够了"],"usage":"J’en ai marre 可单独使用，也可接 de + 名词或不定式说明厌烦什么。","examples":[{"fr":"J’en ai marre de toujours attendre.","zh":"我受够了老是等人。"}]},
+    {"fr":"faire attention à","ipa":"/fɛʁ atɑ̃sjɔ̃ a/","pos":"loc. verb.","zh":"注意；当心；留意","aliases":["faire attention"],"zhAliases":["小心点"],"examples":[{"fr":"Fais attention à la marche en sortant.","zh":"出去时当心台阶。"}]},
+    {"fr":"avoir du mal à","ipa":"/avwaʁ dy mal a/","pos":"loc. verb.","zh":"做……有困难；难以","aliases":["avoir du mal"],"zhAliases":["吃力","很难做到"],"usage":"à 后接动词不定式。","examples":[{"fr":"J’ai du mal à suivre quand ils parlent vite.","zh":"他们语速一快，我就很难跟上。"}]},
+    {"fr":"avoir envie de","ipa":"/avwaʁ ɑ̃vi də/","pos":"loc. verb.","zh":"想要；想做……","aliases":["avoir envie"],"usage":"de 后可接名词或动词不定式。","examples":[{"fr":"Tu as envie de sortir ce soir ?","zh":"你今晚想出去吗？"}]},
+    {"fr":"avoir besoin de","ipa":"/avwaʁ bəzwɛ̃ də/","pos":"loc. verb.","zh":"需要；有……的需要","aliases":["avoir besoin"],"examples":[{"fr":"Nous avons besoin de plus de temps.","zh":"我们需要更多时间。"}]},
+    {"fr":"se rendre compte de","ipa":"/sə ʁɑ̃dʁ kɔ̃t də/","pos":"loc. verb.","zh":"意识到；察觉到","lookup":"se rendre compte","aliases":["se rendre compte","se rendre compte que","s’en rendre compte"],"zhAliases":["发现自己","意识到"],"usage":"用 se rendre compte de + 名词，或 se rendre compte que + 从句。复合时态的 rendu 在这个词组中不变。","examples":[{"fr":"Je m’en suis rendu compte trop tard.","zh":"我太晚才意识到这件事。"}]},
+    {"fr":"prendre soin","ipa":"/pʁɑ̃dʁ swɛ̃/","pos":"loc. verb.","zh":"照顾；照料","aliases":["prendre soin de"],"zhAliases":["照顾好","好好照顾"],"usage":"prendre soin de quelqu’un 指照料某人，接 de + 不定式时可表示留心做好某事。","examples":[{"fr":"Il prend soin de sa grand-mère.","zh":"他照顾奶奶。"}]},
+    {"fr":"faire face à","ipa":"/fɛʁ fas a/","pos":"loc. verb.","zh":"面对；应对","aliases":["faire face"],"examples":[{"fr":"La ville doit faire face à une pénurie d’eau.","zh":"这座城市必须应对缺水。"}]},
+    {"fr":"tenir compte de","ipa":"/təniʁ kɔ̃t də/","pos":"loc. verb.","zh":"考虑到；把……纳入考量","aliases":["tenir compte"],"zhAliases":["把……考虑进去"],"examples":[{"fr":"Nous avons tenu compte de vos remarques.","zh":"我们考虑了您的意见。"}]},
+    {"fr":"s’en sortir","ipa":"/sɑ̃ sɔʁtiʁ/","pos":"loc. verb.","zh":"摆脱困境；撑过去；设法应付","zhAliases":["应付过去","撑过去"],"examples":[{"fr":"Il a eu des difficultés, mais il s’en est sorti.","zh":"他遇到了困难，但最终挺过来了。"}]},
+    {"fr":"se débrouiller","ipa":"/sə debʁuje/","pos":"v.pron.","regularGroup":"er","zh":"自己想办法；能够应付；还算会一点","zhAliases":["勉强应付","自己想办法","还算凑合"],"usage":"se débrouiller en français 常用来谦虚地说法语够用。","examples":[{"fr":"Je me débrouille en français, mais je fais encore des erreurs.","zh":"我的法语还算够用，不过还是会犯错。"}]},
+    {"fr":"parvenir à","ipa":"/paʁvəniʁ a/","pos":"loc. verb.","zh":"设法做到；终于成功做成","examples":[{"fr":"Nous sommes parvenus à un accord.","zh":"我们终于达成了协议。"}]},
+    {"fr":"se mettre à","ipa":"/sə mɛtʁ a/","pos":"loc. verb.","zh":"开始做……；着手做……","examples":[{"fr":"Après le dîner, elle s’est mise à travailler.","zh":"晚饭后，她开始工作了。"}]},
+    {"fr":"se souvenir de","ipa":"/sə suvəniʁ də/","pos":"loc. verb.","zh":"记得；记起","examples":[{"fr":"Tu te souviens de notre premier cours ?","zh":"你还记得我们的第一节课吗？"}]},
+    {"fr":"penser à","ipa":"/pɑ̃se a/","pos":"loc. verb.","zh":"想到；惦记；记得做……","zhAliases":["惦记","想到某人"],"examples":[{"fr":"Je pense souvent à toi.","zh":"我经常想到你。"}]},
+    {"fr":"manquer à","ipa":"/mɑ̃ke a/","pos":"loc. verb.","zh":"让某人想念；未尽（某项义务）","lookup":"manquer","aliases":["tu me manques","vous me manquez"],"zhAliases":["想念","想你","我想你","我很想你","思念","想念某人"],"usage":"表达想念时，被想念的人作主语，想念对方的人作间接宾语。Tu me manques = 我想你。","examples":[{"fr":"Tu me manques depuis ton départ.","zh":"你走后，我一直很想你。"}]},
+    {"fr":"faire confiance à","ipa":"/fɛʁ kɔ̃fjɑ̃s a/","pos":"loc. verb.","zh":"信任；相信某人","aliases":["faire confiance"],"examples":[{"fr":"Elle fait confiance à son équipe.","zh":"她信任自己的团队。"}]},
+    {"fr":"avoir l’habitude de","ipa":"/avwaʁ labityd də/","pos":"loc. verb.","zh":"习惯于；经常做……","aliases":["avoir l’habitude"],"zhAliases":["习惯做某事"],"examples":[{"fr":"J’ai l’habitude de me lever tôt.","zh":"我习惯早起。"}]},
+    {"fr":"prendre rendez-vous","ipa":"/pʁɑ̃dʁ ʁɑ̃devu/","pos":"loc. verb.","zh":"预约；约定见面时间","zhAliases":["约时间","挂号预约"],"examples":[{"fr":"J’ai pris rendez-vous chez le dentiste.","zh":"我约好了去看牙医。"}]},
+    {"fr":"rendre service","ipa":"/ʁɑ̃dʁ sɛʁvis/","pos":"loc. verb.","zh":"帮忙；帮一个忙","examples":[{"fr":"Tu peux me rendre service ?","zh":"你能帮我个忙吗？"}]},
+    {"fr":"à force de","ipa":"/a fɔʁs də/","pos":"loc. prép.","zh":"由于反复或持续做……；靠不断……","examples":[{"fr":"À force de pratiquer, elle a pris confiance.","zh":"练习多了，她就有了信心。"}]},
+    {"fr":"faire de son mieux","ipa":"/fɛʁ də sɔ̃ mjø/","pos":"loc. verb.","zh":"尽力；尽自己最大的努力","aliases":["faire de mon mieux","faire de ton mieux","faire de notre mieux","faire de votre mieux","faire de leur mieux"],"examples":[{"fr":"J’ai fait de mon mieux pour finir à temps.","zh":"我尽力按时完成了。"}]},
+    {"fr":"n’importe quoi","ipa":"/nɛ̃pɔʁt kwa/","pos":"loc. pron.","zh":"随便什么；乱七八糟的东西；胡说","examples":[{"fr":"Ne dis pas n’importe quoi.","zh":"别胡说。"}]},
+    {"fr":"renoncer à","ipa":"/ʁənɔ̃se a/","pos":"loc. verb.","zh":"放弃；不再做……","examples":[{"fr":"Ils ont renoncé à partir à cause de la neige.","zh":"因为下雪，他们放弃了出发。"}]},
+    {"fr":"s’habituer à","ipa":"/sabitye a/","pos":"loc. verb.","zh":"逐渐习惯；适应","examples":[{"fr":"Je me suis habitué à travailler tôt le matin.","zh":"我已经习惯一大早工作了。"}]},
+    {"fr":"se méfier de","ipa":"/sə mefje də/","pos":"loc. verb.","zh":"提防；对……保持警惕","examples":[{"fr":"Méfie-toi des offres trop belles pour être vraies.","zh":"提防那些好得不像真的优惠。"}]}
+  ],
+  "senseGroups": {
+    "noun:temps:m": [
+      {"pos":"阳性名词","senses":[
+        {"zh":"时间；时长","pattern":"un temps de trajet","example":{"fr":"Le temps de trajet dépend de la circulation.","zh":"路上花多久取决于交通情况。"}},
+        {"zh":"空闲时间；可用的时间","pattern":"avoir le temps","example":{"fr":"Tu as le temps de relire mon message ?","zh":"你有空帮我看看那条消息吗？"}},
+        {"zh":"天气；气候状况","pattern":"le temps qu’il fait","example":{"fr":"Le temps change vite en montagne.","zh":"山里的天气变化很快。"}},
+        {"zh":"年代；时期","pattern":"au temps de","example":{"fr":"Au temps de mes grands-parents, il y avait encore un tram ici.","zh":"我祖父母那个年代，这里还有有轨电车。"}},
+        {"zh":"时态","pattern":"un temps du verbe","example":{"fr":"Dans cette phrase, il faut choisir le bon temps du verbe.","zh":"这句话里，要选对动词的时态。"}},
+        {"zh":"节拍中的一拍","pattern":"une mesure à trois temps","example":{"fr":"On a répété le passage à trois temps plus lentement.","zh":"我们放慢速度练了一遍那段三拍子的乐段。"}}
+      ]}
+    ],
+    "noun:cours:m": [
+      {"pos":"阳性名词","senses":[
+        {"zh":"课；课程","pattern":"un cours de français","example":{"fr":"Mon cours de français commence à dix heures.","zh":"我的法语课十点开始。"}},
+        {"zh":"一套讲义；课程资料","pattern":"relire son cours","example":{"fr":"Avant le contrôle, elle relit son cours de biologie.","zh":"测验前，她重读了一遍生物课讲义。"}},
+        {"zh":"流向；河流经过的路线","pattern":"le cours d’une rivière","example":{"fr":"La digue a modifié le cours de la rivière.","zh":"堤坝改变了河道。"}},
+        {"zh":"进程；发展","pattern":"le cours des événements","example":{"fr":"Cette découverte a changé le cours des événements.","zh":"这一发现改变了事态的发展。"}},
+        {"zh":"市场价格；汇价","pattern":"le cours de l’or","example":{"fr":"Le cours de l’or est monté cette semaine.","zh":"这周黄金价格上涨了。"}}
+      ]}
+    ],
+    "noun:pièce:f": [
+      {"pos":"阴性名词","senses":[
+        {"zh":"房间；室内空间","pattern":"une pièce lumineuse","example":{"fr":"Le bureau se trouve dans la pièce la plus lumineuse.","zh":"书房在采光最好的那个房间。"}},
+        {"zh":"硬币","pattern":"une pièce de deux euros","example":{"fr":"Il me reste une pièce de deux euros pour le parking.","zh":"我还剩一枚两欧元硬币用来付停车费。"}},
+        {"zh":"零件；部件","pattern":"une pièce de rechange","example":{"fr":"Le réparateur a commandé une pièce de rechange.","zh":"维修师订购了一个替换零件。"}},
+        {"zh":"戏剧作品","pattern":"une pièce de théâtre","example":{"fr":"La troupe jouera une nouvelle pièce cet hiver.","zh":"剧团今年冬天会演一部新戏。"}},
+        {"zh":"文件；证件；证明材料","pattern":"une pièce justificative","example":{"fr":"Il manque une pièce justificative dans votre dossier.","zh":"您的材料里少了一份证明文件。"}},
+        {"zh":"一件；一块","pattern":"un prix à la pièce","example":{"fr":"À la brocante, les tasses sont vendues à la pièce.","zh":"在旧货市场，杯子按个卖。"}}
+      ]}
+    ],
+    "noun:note:f": [
+      {"pos":"阴性名词","senses":[
+        {"zh":"笔记；简短记录","pattern":"prendre des notes","example":{"fr":"Je prends des notes quand les instructions sont longues.","zh":"说明比较长时，我会记笔记。"}},
+        {"zh":"分数；成绩","pattern":"une note sur vingt","example":{"fr":"Elle a obtenu une note de seize sur vingt.","zh":"她得了十六分，满分二十分。"}},
+        {"zh":"音符；乐音","pattern":"chanter une note","example":{"fr":"Ce passage commence sur une note très grave.","zh":"这段旋律从一个很低的音开始。"}},
+        {"zh":"账单；费用清单","pattern":"la note d’hôtel","example":{"fr":"Ils ont vérifié la note d’hôtel avant de payer.","zh":"他们付款前核对了酒店账单。"}},
+        {"zh":"微微的一丝味道、气味或色彩","pattern":"une note de citron","example":{"fr":"Cette sauce a une légère note de citron.","zh":"这份酱汁带一点柠檬味。"}}
+      ]}
+    ],
+    "noun:place:f": [
+      {"pos":"阴性名词","senses":[
+        {"zh":"位置；地方","pattern":"remettre à sa place","example":{"fr":"Remets les livres à leur place après l’atelier.","zh":"活动结束后把书放回原处。"}},
+        {"zh":"座位；席位","pattern":"une place près de la fenêtre","example":{"fr":"J’ai réservé une place près de la fenêtre.","zh":"我订了一个靠窗的座位。"}},
+        {"zh":"进入活动的名额或票","pattern":"une place pour un concert","example":{"fr":"Il me reste une place pour le concert de vendredi.","zh":"我还剩一张周五音乐会的门票。"}},
+        {"zh":"广场","pattern":"la place du village","example":{"fr":"Le marché a lieu sur la place du village.","zh":"集市在村里的广场上办。"}},
+        {"zh":"可利用的空间","pattern":"faire de la place","example":{"fr":"Déplaçons cette table pour faire de la place.","zh":"把这张桌子搬开，腾出点地方。"}},
+        {"zh":"地位；分量","pattern":"prendre une place importante","example":{"fr":"La musique prend une place importante dans sa vie.","zh":"音乐在他的生活中占很重要的位置。"}}
+      ]}
+    ],
+    "noun:droit:m": [
+      {"pos":"阳性名词","senses":[
+        {"zh":"权利；资格","pattern":"avoir le droit de","example":{"fr":"Les élèves ont le droit de consulter leurs notes pendant l’exercice.","zh":"学生做这项练习时有权查阅笔记。"}},
+        {"zh":"法律；法学","pattern":"étudier le droit","example":{"fr":"Elle étudie le droit du travail.","zh":"她学习劳动法。"}},
+        {"zh":"税费；手续费","pattern":"des droits de douane","example":{"fr":"Le colis est soumis à des droits de douane.","zh":"这个包裹需要缴纳关税。"}},
+        {"zh":"作品的权利","pattern":"les droits d’auteur","example":{"fr":"L’éditeur a acheté les droits de traduction du roman.","zh":"出版社买下了这部小说的翻译权。"}}
+      ]}
+    ],
+    "noun:point:m": [
+      {"pos":"阳性名词","senses":[
+        {"zh":"点；小斑点","pattern":"un point rouge","example":{"fr":"J’ai marqué la sortie par un point rouge sur le plan.","zh":"我在地图上用一个红点标出了出口。"}},
+        {"zh":"句号","pattern":"mettre un point final","example":{"fr":"Cette phrase se termine par un point.","zh":"这句话以句号结束。"}},
+        {"zh":"得分；分值","pattern":"gagner un point","example":{"fr":"L’équipe a gagné un point dans la dernière minute.","zh":"球队在最后一分钟得了一分。"}},
+        {"zh":"方面；事项","pattern":"aborder un point","example":{"fr":"Il reste deux points à aborder avant la pause.","zh":"休息前还有两项事情要谈。"}},
+        {"zh":"地点；位置","pattern":"un point de rendez-vous","example":{"fr":"La fontaine sert de point de rendez-vous.","zh":"喷泉是大家碰面的地点。"}},
+        {"zh":"程度","pattern":"à ce point","example":{"fr":"Je ne pensais pas qu’il serait inquiet à ce point.","zh":"我没想到他会这么担心。"}}
+      ]}
+    ],
+    "noun:tête:f": [
+      {"pos":"阴性名词","senses":[
+        {"zh":"头；头部","pattern":"baisser la tête","example":{"fr":"Elle a baissé la tête pour passer sous la poutre.","zh":"她低头从横梁下面走过去。"}},
+        {"zh":"物体顶端或头部","pattern":"la tête d’un clou","example":{"fr":"La tête du clou dépasse encore du mur.","zh":"钉帽还露在墙外。"}},
+        {"zh":"最前面；首位","pattern":"en tête de","example":{"fr":"Lina est restée en tête du classement.","zh":"莉娜一直排在榜首。"}},
+        {"zh":"人头；每人","pattern":"par tête","example":{"fr":"Pour le pique-nique, comptez une bouteille d’eau par tête.","zh":"去野餐按每人一瓶水准备。"}},
+        {"zh":"头脑；思绪","pattern":"avoir en tête","example":{"fr":"J’ai déjà un itinéraire en tête.","zh":"我心里已经有一条路线了。"}}
+      ]}
+    ],
+    "noun:ligne:f": [
+      {"pos":"阴性名词","senses":[
+        {"zh":"线；线条","pattern":"tracer une ligne","example":{"fr":"Trace une ligne droite au milieu de la page.","zh":"在纸的中央画一条直线。"}},
+        {"zh":"文字的一行","pattern":"lire la dernière ligne","example":{"fr":"Relis la dernière ligne du message.","zh":"再读一下消息的最后一行。"}},
+        {"zh":"交通线路","pattern":"une ligne de bus","example":{"fr":"Cette ligne de bus dessert aussi le centre-ville.","zh":"这条公交线路也经过市中心。"}},
+        {"zh":"电话线路","pattern":"rester en ligne","example":{"fr":"Restez en ligne pendant que je vérifie votre réservation.","zh":"我查您的预订时请不要挂断。"}},
+        {"zh":"方针；路线","pattern":"une ligne directrice","example":{"fr":"L’équipe a fixé une ligne directrice pour le projet.","zh":"团队为这个项目确定了一项主要方针。"}}
+      ]}
+    ],
+    "noun:main:f": [
+      {"pos":"阴性名词","senses":[
+        {"zh":"手","pattern":"lever la main","example":{"fr":"Levez la main si vous avez terminé.","zh":"如果做完了请举手。"}},
+        {"zh":"手工；用手","pattern":"à la main","example":{"fr":"Ce sac a été cousu à la main.","zh":"这个包是手工缝制的。"}},
+        {"zh":"笔迹；亲手所写","pattern":"de sa main","example":{"fr":"Elle a ajouté une phrase de sa main au bas de la lettre.","zh":"她亲笔在信的末尾加了一句话。"}},
+        {"zh":"帮忙","pattern":"donner un coup de main","example":{"fr":"Je peux te donner un coup de main pour le déménagement.","zh":"我可以帮你搬家。"}},
+        {"zh":"亲自获得；直接来源","pattern":"de première main","example":{"fr":"Nous avons recueilli des informations de première main auprès des habitants.","zh":"我们从居民那里收集了第一手资料。"}}
+      ]}
+    ],
+    "noun:maison:f": [
+      {"pos":"阴性名词","senses":[
+        {"zh":"房屋；住宅","pattern":"une maison avec jardin","example":{"fr":"Ils ont loué une petite maison avec jardin.","zh":"他们租了一栋带花园的小房子。"}},
+        {"zh":"家；住处","pattern":"rentrer à la maison","example":{"fr":"Je rentre à la maison après la réunion.","zh":"会议结束后我回家。"}},
+        {"zh":"商号；机构","pattern":"une maison d’édition","example":{"fr":"Cette maison d’édition publie surtout des albums pour enfants.","zh":"这家出版社主要出版儿童绘本。"}},
+        {"zh":"家族；王室","pattern":"une maison royale","example":{"fr":"Le musée expose des portraits d’une ancienne maison royale.","zh":"博物馆展出一个古老王室的肖像。"}}
+      ]},
+      {"pos":"常用搭配","senses":[
+        {"zh":"自制；店内制作","pattern":"fait maison","example":{"fr":"Tous les desserts sont faits maison.","zh":"所有甜点都是店里自制的。"}}
+      ]}
+    ],
+    "noun:poste:f": [
+      {"pos":"阴性名词","senses":[
+        {"zh":"邮政；邮递业务","pattern":"envoyer par la poste","example":{"fr":"Tu peux envoyer le formulaire par la poste.","zh":"你可以把表格邮寄过去。"}},
+        {"zh":"邮局；邮政营业点","pattern":"aller à la poste","example":{"fr":"Je dois passer à la poste pour retirer un colis.","zh":"我得去邮局取一个包裹。"}}
+      ]}
+    ],
+    "noun:poste:m": [
+      {"pos":"阳性名词","senses":[
+        {"zh":"岗位；职位","pattern":"un poste à pourvoir","example":{"fr":"La mairie a publié une annonce pour un poste de bibliothécaire.","zh":"市政府发布了招聘图书管理员的公告。"}},
+        {"zh":"站点；值守或检查处","pattern":"un poste de secours","example":{"fr":"Un poste de secours a été installé près de l’entrée.","zh":"入口附近设了一个急救站。"}},
+        {"zh":"设备；操作终端","pattern":"un poste informatique","example":{"fr":"Chaque étudiant dispose d’un poste informatique dans cette salle.","zh":"这个教室里的每位学生都有一个电脑工位。"}},
+        {"zh":"收音机；接收设备","pattern":"un poste de radio","example":{"fr":"Mon grand-père écoute le journal sur son vieux poste de radio.","zh":"我祖父用他的旧收音机听新闻。"}}
+      ]}
+    ],
+    "verb:prendre": [
+      {"pos":"及物动词","senses":[
+        {"zh":"拿起；抓住","pattern":"prendre les clés","example":{"fr":"En sortant, Nora a pris les clés sur la console.","zh":"出门时，诺拉拿起了玄关桌上的钥匙。"}},
+        {"zh":"乘坐交通工具","pattern":"prendre le tram","example":{"fr":"Pour aller au marché, on prend le tram jusqu’à la place centrale.","zh":"去市场的话，我们坐有轨电车到中心广场。"}},
+        {"zh":"吃；喝；点餐","pattern":"prendre une soupe","example":{"fr":"Je vais prendre la soupe du jour, merci.","zh":"谢谢，我要一份今日例汤。"}},
+        {"zh":"服用药物","pattern":"prendre un comprimé","example":{"fr":"Elle prend son comprimé au petit déjeuner.","zh":"她在吃早餐时服药。"}},
+        {"zh":"选择；挑选","pattern":"prendre une taille","example":{"fr":"Ce manteau me serre aux épaules. Je vais prendre la taille au-dessus.","zh":"这件大衣肩膀紧，我要拿大一码。"}},
+        {"zh":"承接；接纳","pattern":"prendre un stagiaire","example":{"fr":"L’atelier prend deux stagiaires cet été.","zh":"这家工作室今年夏天接收两名实习生。"}},
+        {"zh":"把……误当成……","pattern":"prendre quelqu’un pour quelqu’un","example":{"fr":"J’ai pris ton voisin pour le nouveau gardien.","zh":"我误把你的邻居当成了新来的门卫。"}}
+      ]},
+      {"pos":"常用搭配","senses":[
+        {"zh":"作决定","pattern":"prendre une décision","example":{"fr":"Après avoir comparé les devis, nous avons pris une décision.","zh":"比过报价后，我们作出了决定。"}},
+        {"zh":"发言","pattern":"prendre la parole","example":{"fr":"Lina a pris la parole à la fin de la réunion.","zh":"莉娜在会议快结束时发言了。"}},
+        {"zh":"预约","pattern":"prendre rendez-vous","example":{"fr":"J’ai pris rendez-vous pour faire réparer mon vélo.","zh":"我预约了自行车维修。"}},
+        {"zh":"照顾；照料","pattern":"prendre soin de","example":{"fr":"Les voisins prennent soin de notre chat pendant les vacances.","zh":"假期里，邻居帮我们照顾猫。"}},
+        {"zh":"接手处理；负责","pattern":"prendre en charge","example":{"fr":"Le service après-vente a pris en charge ma demande.","zh":"售后部门接手处理了我的请求。"}}
+      ]}
+    ],
+    "verb:faire": [
+      {"pos":"及物动词","senses":[
+        {"zh":"做；执行","pattern":"faire un exercice","example":{"fr":"Il a fait les deux exercices avant le cours.","zh":"上课前他做了这两道练习。"}},
+        {"zh":"制作；准备","pattern":"faire une tarte","example":{"fr":"Samira fait une tarte avec les prunes du jardin.","zh":"萨米拉用花园里的李子做馅饼。"}},
+        {"zh":"从事活动","pattern":"faire du vélo","example":{"fr":"On fait du vélo le long du canal le dimanche.","zh":"星期天我们沿运河骑车。"}},
+        {"zh":"打理家务","pattern":"faire la vaisselle","example":{"fr":"Tu ranges la table et je fais la vaisselle.","zh":"你收拾餐桌，我来洗碗。"}},
+        {"zh":"走过一段距离","pattern":"faire dix kilomètres","example":{"fr":"Nous avons fait dix kilomètres à pied avant la pause.","zh":"休息前，我们步行走了十公里。"}}
+      ]},
+      {"pos":"常用句型","senses":[
+        {"zh":"使；让","pattern":"faire + infinitif","example":{"fr":"Le bruit de la porte a fait sursauter le chat.","zh":"门的响声把猫吓了一跳。"}},
+        {"zh":"请人做某事","pattern":"faire réparer","example":{"fr":"Nous avons fait réparer la serrure hier.","zh":"我们昨天请人修了门锁。"}},
+        {"zh":"表示天气","pattern":"il fait frais","example":{"fr":"Il fait frais le matin près de la rivière.","zh":"河边早晨挺凉快。"}},
+        {"zh":"合计；总共是","pattern":"ça fait vingt euros","example":{"fr":"Avec la livraison, ça fait vingt euros.","zh":"加上配送费一共二十欧元。"}},
+        {"zh":"表示持续的时间","pattern":"ça fait + durée + que","example":{"fr":"Ça fait deux mois qu’elle travaille ici.","zh":"她在这里工作两个月了。"}},
+        {"zh":"引起某种感受","pattern":"faire plaisir à","example":{"fr":"Ton message a fait plaisir à toute l’équipe.","zh":"你的消息让整个团队都很高兴。"}},
+        {"zh":"充当；起……作用","pattern":"faire office de","example":{"fr":"Une petite caisse fait office de table de nuit.","zh":"一个小箱子充当床头柜。"}}
+      ]}
+    ],
+    "verb:mettre": [
+      {"pos":"及物动词","senses":[
+        {"zh":"放置；放入","pattern":"mettre dans","example":{"fr":"J’ai mis la lettre dans le tiroir du haut.","zh":"我把信放在了最上面的抽屉里。"}},
+        {"zh":"穿上；戴上","pattern":"mettre un manteau","example":{"fr":"Mets ton manteau avant de sortir.","zh":"出门前把大衣穿上。"}},
+        {"zh":"涂抹；敷上","pattern":"mettre de la crème","example":{"fr":"Il met de la crème solaire sur ses bras.","zh":"他在胳膊上涂防晒霜。"}},
+        {"zh":"播放；打开","pattern":"mettre de la musique","example":{"fr":"Mets un peu de musique pendant qu’on prépare le dîner.","zh":"我们准备晚饭时放点音乐吧。"}},
+        {"zh":"花费时间","pattern":"mettre du temps à","example":{"fr":"Elle met une demi-heure à rejoindre la gare.","zh":"她到车站要花半个小时。"}},
+        {"zh":"使处于某种状态","pattern":"mettre en colère","example":{"fr":"Ce retard l’a mise en colère.","zh":"这次迟到让她很生气。"}}
+      ]},
+      {"pos":"代词式及固定搭配","senses":[
+        {"zh":"开始做某事","pattern":"se mettre à","example":{"fr":"Les enfants se sont mis à chanter dans le bus.","zh":"孩子们在公交车上唱起歌来。"}},
+        {"zh":"突出；重点展示","pattern":"mettre en valeur","example":{"fr":"La lumière du matin met en valeur les couleurs de la fresque.","zh":"晨光把壁画的色彩衬托了出来。"}},
+        {"zh":"着手实施","pattern":"mettre en œuvre","example":{"fr":"L’équipe met en œuvre le plan par étapes.","zh":"团队分阶段实施这项计划。"}}
+      ]}
+    ],
+    "verb:passer": [
+      {"pos":"及物动词","senses":[
+        {"zh":"度过时间","pattern":"passer la journée","example":{"fr":"Nous avons passé la journée à ranger l’atelier.","zh":"我们花了一整天整理工作室。"}},
+        {"zh":"递给；转交","pattern":"passer quelque chose à quelqu’un","example":{"fr":"Tu peux me passer le tournevis ?","zh":"你能把螺丝刀递给我吗？"}},
+        {"zh":"参加考试或面试","pattern":"passer un entretien","example":{"fr":"Maya passe un entretien jeudi après-midi.","zh":"玛雅周四下午参加面试。"}},
+        {"zh":"播放节目或影片","pattern":"passer un documentaire","example":{"fr":"La chaîne passe un documentaire sur les volcans ce soir.","zh":"这家电视台今晚播一部关于火山的纪录片。"}}
+      ]},
+      {"pos":"不及物动词","senses":[
+        {"zh":"经过；路过","pattern":"passer par","example":{"fr":"Pour éviter les travaux, passons par le parc.","zh":"为了绕开施工路段，我们从公园走吧。"}},
+        {"zh":"顺路拜访","pattern":"passer chez","example":{"fr":"Je passerai chez Karim après le travail.","zh":"我下班后会顺路去卡里姆家。"}},
+        {"zh":"转到下一项","pattern":"passer à","example":{"fr":"On passe à la question suivante ?","zh":"我们接着看下一题吗？"}},
+        {"zh":"症状或感觉消退","pattern":"ça passe","example":{"fr":"La douleur est passée au bout de quelques minutes.","zh":"几分钟后疼痛就消退了。"}}
+      ]},
+      {"pos":"代词式用法","senses":[
+        {"zh":"发生；进行得如何","pattern":"se passer","example":{"fr":"Comment s’est passée ta première journée ?","zh":"你第一天过得怎么样？"}}
+      ]}
+    ],
+    "verb:tenir": [
+      {"pos":"及物动词","senses":[
+        {"zh":"握住；扶住；拿着","pattern":"tenir la poignée","example":{"fr":"Tiens la poignée pendant que j’ouvre le portail.","zh":"我开大门的时候，你扶住把手。"}},
+        {"zh":"遵守承诺","pattern":"tenir une promesse","example":{"fr":"Il a tenu sa promesse et est revenu aider l’équipe.","zh":"他遵守了约定，回来帮团队的忙。"}},
+        {"zh":"经营；管理","pattern":"tenir une boutique","example":{"fr":"Sa sœur tient une petite librairie près de la gare.","zh":"他的姐姐在车站附近经营一家小书店。"}}
+      ]},
+      {"pos":"介词结构和搭配","senses":[
+        {"zh":"放得进；装得下","pattern":"tenir dans","example":{"fr":"Toutes les assiettes tiennent dans ce carton.","zh":"这个纸箱装得下所有盘子。"}},
+        {"zh":"珍视；在意","pattern":"tenir à quelque chose","example":{"fr":"Elle tient beaucoup à cette vieille photo.","zh":"她很珍视这张老照片。"}},
+        {"zh":"坚持要做某事","pattern":"tenir à + infinitif","example":{"fr":"Je tiens à remercier ceux qui nous ont aidés.","zh":"我一定要感谢帮助过我们的人。"}},
+        {"zh":"归因于；取决于","pattern":"tenir à","example":{"fr":"Ce changement tient surtout au manque de place.","zh":"这次调整主要是因为空间不足。"}},
+        {"zh":"把……考虑进去","pattern":"tenir compte de","example":{"fr":"Le devis tient compte des frais de livraison.","zh":"这份报价考虑了配送费用。"}},
+        {"zh":"坚持住；撑住","pattern":"tenir bon","example":{"fr":"Tiens bon, on arrive bientôt au refuge.","zh":"坚持住，我们快到山间避难所了。"}}
+      ]}
+    ],
+    "verb:rendre": [
+      {"pos":"及物动词","senses":[
+        {"zh":"归还；交还","pattern":"rendre un livre","example":{"fr":"Je passerai à la bibliothèque pour rendre mes livres.","zh":"我会去一趟图书馆把书还了。"}},
+        {"zh":"使……变得","pattern":"rendre + adjectif","example":{"fr":"La pluie a rendu le sentier glissant.","zh":"雨水让小路变得湿滑。"}},
+        {"zh":"给出；作出","pattern":"rendre un verdict","example":{"fr":"Le jury a rendu son verdict après une longue discussion.","zh":"陪审团经过长时间讨论后作出了裁决。"}}
+      ]},
+      {"pos":"常用搭配","senses":[
+        {"zh":"拜访；探望","pattern":"rendre visite à","example":{"fr":"Nous rendrons visite à notre ancienne professeure samedi.","zh":"我们周六会去看望以前的老师。"}},
+        {"zh":"帮……一个忙","pattern":"rendre service à","example":{"fr":"En gardant son enfant, tu lui rends vraiment service.","zh":"你帮她照看孩子，真的帮了个大忙。"}}
+      ]},
+      {"pos":"代词式用法","senses":[
+        {"zh":"前往；去往","pattern":"se rendre à","example":{"fr":"Les participants se rendent à l’accueil avant la visite.","zh":"参观前，参加者先到接待处报到。"}},
+        {"zh":"投降；认输","pattern":"se rendre","example":{"fr":"Après plusieurs heures de négociation, le groupe s’est rendu.","zh":"经过几个小时的谈判，这个团体投降了。"}}
+      ]}
+    ],
+    "verb:sortir": [
+      {"pos":"不及物动词","senses":[
+        {"zh":"出去；离开","pattern":"sortir de","example":{"fr":"Nous sommes sortis du cinéma juste avant la pluie.","zh":"下雨前我们刚走出电影院。"}},
+        {"zh":"外出消遣","pattern":"sortir le soir","example":{"fr":"Elles sortent ensemble le vendredi soir.","zh":"她们周五晚上一起出去玩。"}},
+        {"zh":"上市；发行；上映","pattern":"un film sort","example":{"fr":"Ce film sort en salle le mois prochain.","zh":"这部电影下个月在影院上映。"}}
+      ]},
+      {"pos":"及物动词","senses":[
+        {"zh":"拿出；取出","pattern":"sortir quelque chose de","example":{"fr":"Il a sorti son carnet de la poche intérieure.","zh":"他从内兜里掏出了记事本。"}},
+        {"zh":"把……带出去","pattern":"sortir le chien","example":{"fr":"Je sors le chien avant de prendre mon café.","zh":"喝咖啡前我先遛狗。"}}
+      ]},
+      {"pos":"代词式搭配","senses":[
+        {"zh":"脱困；应付过去","pattern":"s’en sortir","example":{"fr":"Avec l’aide des voisins, la famille s’en est sortie.","zh":"在邻居的帮助下，这家人渡过了难关。"}}
+      ]}
+    ],
+    "verb:arriver": [
+      {"pos":"不及物动词","senses":[
+        {"zh":"抵达；到达","pattern":"arriver à","example":{"fr":"Notre train est arrivé à Dijon à neuf heures.","zh":"我们的火车九点到了第戎。"}},
+        {"zh":"发生；出现","pattern":"qu’est-ce qui arrive ?","example":{"fr":"Personne ne comprenait ce qui venait d’arriver.","zh":"没人明白刚刚发生了什么。"}}
+      ]},
+      {"pos":"常用句型","senses":[
+        {"zh":"设法做到；成功做到","pattern":"arriver à + infinitif","example":{"fr":"Elle n’arrive pas à ouvrir la fenêtre.","zh":"她怎么也打不开窗户。"}},
+        {"zh":"偶尔做某事","pattern":"il arrive à quelqu’un de","example":{"fr":"Il m’arrive de déjeuner très tard.","zh":"我偶尔很晚才吃午饭。"}},
+        {"zh":"赶得上；及时到场","pattern":"arriver à temps","example":{"fr":"Nous sommes arrivés à temps pour le dernier départ.","zh":"我们及时赶到了，赶上了最后一班。"}}
+      ]}
+    ],
+    "verb:aller": [
+      {"pos":"不及物动词","senses":[
+        {"zh":"去；前往","pattern":"aller à","example":{"fr":"Je vais à la pharmacie après le déjeuner.","zh":"午饭后我去药店。"}},
+        {"zh":"运转；进展","pattern":"ça va bien","example":{"fr":"Au travail, tout va bien depuis la rentrée.","zh":"开学季以来，工作上一切顺利。"}},
+        {"zh":"适合；合身","pattern":"aller à quelqu’un","example":{"fr":"Cette coupe te va très bien.","zh":"这个发型很适合你。"}},
+        {"zh":"延伸至；通到","pattern":"aller jusqu’à","example":{"fr":"Le sentier va jusqu’au pont de pierre.","zh":"这条小径一直通到石桥。"}}
+      ]},
+      {"pos":"常用句型","senses":[
+        {"zh":"即将；打算","pattern":"aller + infinitif","example":{"fr":"Nous allons ouvrir les inscriptions demain.","zh":"我们明天就要开放报名。"}},
+        {"zh":"离开；走掉","pattern":"s’en aller","example":{"fr":"Il s’en est allé avant la fin du concert.","zh":"他在音乐会结束前就离开了。"}}
+      ]}
+    ],
+    "verb:venir": [
+      {"pos":"不及物动词","senses":[
+        {"zh":"来；过来","pattern":"venir chez","example":{"fr":"Tu viens chez nous dimanche ?","zh":"你星期天来我们家吗？"}},
+        {"zh":"来自；产自","pattern":"venir de","example":{"fr":"Ces pommes viennent d’un verger voisin.","zh":"这些苹果来自附近的一座果园。"}},
+        {"zh":"源于；由……导致","pattern":"venir de","example":{"fr":"Ce bruit vient de la pompe à eau.","zh":"这声音来自水泵。"}}
+      ]},
+      {"pos":"常用句型","senses":[
+        {"zh":"刚刚做完","pattern":"venir de + infinitif","example":{"fr":"Je viens d’envoyer le dossier.","zh":"我刚刚把材料发出去了。"}},
+        {"zh":"想到；忽然想起","pattern":"venir à l’esprit","example":{"fr":"Une solution lui est venue à l’esprit en rentrant.","zh":"回家路上，他突然想到一个办法。"}},
+        {"zh":"来做某事","pattern":"venir + infinitif","example":{"fr":"Je viendrai t’aider à monter l’étagère après les cours.","zh":"下课后我来帮你装架子。"}}
+      ]}
+    ],
+    "verb:avoir": [
+      {"pos":"及物动词","senses":[
+        {"zh":"拥有；有","pattern":"avoir quelque chose","example":{"fr":"Nous avons deux vélos pour les sorties du week-end.","zh":"我们有两辆自行车，周末出游用。"}},
+        {"zh":"有某种特征或状况","pattern":"avoir des difficultés","example":{"fr":"Il a des difficultés à entendre quand il y a du bruit.","zh":"周围吵的时候，他听起来有些吃力。"}}
+      ]},
+      {"pos":"常用句型","senses":[
+        {"zh":"表示年龄","pattern":"avoir vingt ans","example":{"fr":"Nina a vingt ans depuis lundi.","zh":"妮娜周一刚满二十岁。"}},
+        {"zh":"表示身体感受","pattern":"avoir froid","example":{"fr":"Prends mon écharpe si tu as froid.","zh":"你要是冷，就拿我的围巾。"}},
+        {"zh":"需要","pattern":"avoir besoin de","example":{"fr":"Nous avons besoin d’un deuxième sac.","zh":"我们还需要一个袋子。"}},
+        {"zh":"需要做；有待处理","pattern":"avoir à + infinitif","example":{"fr":"Nous avons à vérifier trois dossiers avant midi.","zh":"中午前我们要核对三份材料。"}},
+        {"zh":"表示存在","pattern":"il y a","example":{"fr":"Il y a une boulangerie à côté du cinéma.","zh":"电影院旁边有一家面包店。"}}
+      ]},
+      {"pos":"助动词","senses":[
+        {"zh":"构成复合时态","pattern":"avoir + participe passé","example":{"fr":"Ils ont terminé les travaux hier.","zh":"他们昨天完工了。"}}
+      ]}
+    ],
+    "verb:être": [
+      {"pos":"系动词","senses":[
+        {"zh":"表示身份或类别","pattern":"être + nom","example":{"fr":"Cette pièce est une ancienne salle d’attente.","zh":"这个房间以前是候车室。"}},
+        {"zh":"表示性质或状态","pattern":"être + adjectif","example":{"fr":"La salle est silencieuse à cette heure-ci.","zh":"这个时段大厅很安静。"}}
+      ]},
+      {"pos":"常用句型","senses":[
+        {"zh":"处在某处","pattern":"être à","example":{"fr":"Le dossier est à l’accueil.","zh":"材料在接待处。"}},
+        {"zh":"属于某人","pattern":"être à quelqu’un","example":{"fr":"Ce parapluie est à Clara.","zh":"这把伞是克拉拉的。"}},
+        {"zh":"由……制成","pattern":"être en","example":{"fr":"Cette boîte est en carton recyclé.","zh":"这个盒子由再生纸板制成。"}},
+        {"zh":"正在做某事","pattern":"être en train de","example":{"fr":"Je suis en train de vérifier les horaires.","zh":"我正在核对时刻表。"}}
+      ]},
+      {"pos":"助动词","senses":[
+        {"zh":"和过去分词构成复合时态","pattern":"être + participe passé","example":{"fr":"Elles sont parties avant l’aube.","zh":"她们天没亮就出发了。"}},
+        {"zh":"构成被动语态","pattern":"être + participe passé","example":{"fr":"La salle sera fermée par le gardien à dix-huit heures.","zh":"大厅十八点由门卫关门。"}}
+      ]}
+    ],
+    "verb:dire": [
+      {"pos":"及物动词","senses":[
+        {"zh":"说；告诉","pattern":"dire quelque chose à quelqu’un","example":{"fr":"Dis-moi à quelle heure tu veux partir.","zh":"告诉我你想几点出发。"}},
+        {"zh":"叫某人做事","pattern":"dire à quelqu’un de + infinitif","example":{"fr":"Elle m’a dit d’attendre à l’accueil.","zh":"她让我在接待处等。"}},
+        {"zh":"表示；意思是","pattern":"vouloir dire","example":{"fr":"Que veut dire ce panneau ?","zh":"这块牌子是什么意思？"}}
+      ]},
+      {"pos":"常用句型","senses":[
+        {"zh":"表面看起来像；仿佛","pattern":"on dirait","example":{"fr":"On dirait qu’il va neiger.","zh":"看起来快下雪了。"}},
+        {"zh":"某事合某人心意","pattern":"ça te dit ?","example":{"fr":"Ça te dit de déjeuner dehors ?","zh":"你想出去吃午饭吗？"}},
+        {"zh":"换言之；具体来说","pattern":"c’est-à-dire","example":{"fr":"On se voit à midi, c’est-à-dire après mon cours.","zh":"我们中午见，也就是我下课以后。"}}
+      ]}
+    ],
+    "verb:jouer": [
+      {"pos":"不及物动词及介词结构","senses":[
+        {"zh":"玩游戏；参加球类活动","pattern":"jouer à","example":{"fr":"Les enfants jouent au badminton dans la cour.","zh":"孩子们在院子里打羽毛球。"}},
+        {"zh":"演奏乐器","pattern":"jouer de","example":{"fr":"Ma voisine joue du violoncelle.","zh":"我的邻居拉大提琴。"}},
+        {"zh":"有影响；起作用","pattern":"jouer dans","example":{"fr":"Le prix a beaucoup joué dans notre choix.","zh":"价格在我们的选择中起了很大作用。"}}
+      ]},
+      {"pos":"及物动词","senses":[
+        {"zh":"扮演角色","pattern":"jouer un personnage","example":{"fr":"Nadir joue le médecin dans la pièce.","zh":"纳迪尔在剧里扮演医生。"}},
+        {"zh":"演出；演奏作品","pattern":"jouer une sonate","example":{"fr":"Le duo a joué une sonate dans une petite salle comble.","zh":"二重奏组合在座无虚席的小厅演奏了一首奏鸣曲。"}},
+        {"zh":"打出一张牌","pattern":"jouer une carte","example":{"fr":"Elle a joué sa dernière carte au bon moment.","zh":"她在合适的时机打出了最后一张牌。"}}
+      ]}
+    ],
+    "verb:servir": [
+      {"pos":"及物动词","senses":[
+        {"zh":"端上食物或饮料","pattern":"servir le repas","example":{"fr":"On vous servira le déjeuner sur la terrasse.","zh":"午餐会送到露台上来。"}},
+        {"zh":"接待顾客","pattern":"servir un client","example":{"fr":"Le vendeur sert déjà un autre client.","zh":"售货员正在接待另一位顾客。"}},
+        {"zh":"为……服务","pattern":"servir une communauté","example":{"fr":"L’association sert la communauté depuis vingt ans.","zh":"这个协会服务当地社区二十年了。"}}
+      ]},
+      {"pos":"介词结构和代词式用法","senses":[
+        {"zh":"用来做某事","pattern":"servir à","example":{"fr":"Cette pince sert à retirer les agrafes.","zh":"这把钳子用来拆订书钉。"}},
+        {"zh":"用作；充当","pattern":"servir de","example":{"fr":"Une plaque de bois nous sert de table.","zh":"一块木板给我们当桌子用。"}},
+        {"zh":"使用；借助","pattern":"se servir de","example":{"fr":"Je me sers de mon téléphone comme lampe.","zh":"我拿手机当手电筒用。"}}
+      ]}
+    ],
+    "verb:manquer": [
+      {"pos":"及物动词","senses":[
+        {"zh":"错过；没赶上","pattern":"manquer un train","example":{"fr":"À cause des travaux, nous avons manqué le dernier train.","zh":"因为施工，我们没赶上末班火车。"}},
+        {"zh":"漏掉；未能击中","pattern":"manquer la cible","example":{"fr":"La première flèche a manqué la cible.","zh":"第一支箭没有射中靶子。"}}
+      ]},
+      {"pos":"不及物动词及介词结构","senses":[
+        {"zh":"缺少；不够","pattern":"manquer de","example":{"fr":"Elle manque de temps pour terminer ce dossier.","zh":"她没有足够的时间完成这份材料。"}},
+        {"zh":"缺失；不在场","pattern":"il manque quelque chose","example":{"fr":"Il manque un bouton à cette veste.","zh":"这件夹克少了一颗纽扣。"}},
+        {"zh":"让某人想念","pattern":"manquer à quelqu’un","example":{"fr":"Depuis son déménagement, ses amis lui manquent.","zh":"搬家之后，她很想念朋友们。"}},
+        {"zh":"差一点做某事","pattern":"manquer de + infinitif","example":{"fr":"J’ai manqué de glisser sur la pierre mouillée.","zh":"我差点在湿石头上滑倒。"}}
+      ]}
+    ],
+    "verb:marcher": [
+      {"pos":"不及物动词","senses":[
+        {"zh":"步行；走路","pattern":"marcher jusqu’à","example":{"fr":"On peut marcher jusqu’au lac en vingt minutes.","zh":"走到湖边只要二十分钟。"}},
+        {"zh":"运转正常；能用","pattern":"un appareil marche","example":{"fr":"La vieille radio marche encore.","zh":"那台旧收音机还能用。"}},
+        {"zh":"奏效；行得通","pattern":"une méthode marche","example":{"fr":"Cette méthode marche bien pour retenir les dates.","zh":"用这个方法记日期很有效。"}}
+      ]},
+      {"pos":"常用句型","senses":[
+        {"zh":"踩到；踏上","pattern":"marcher sur","example":{"fr":"Elle a marché sur une branche en traversant le bois.","zh":"她穿过树林时踩到了一根树枝。"}},
+        {"zh":"表示同意；就这么办","pattern":"ça marche","example":{"fr":"– On se retrouve à cinq heures ? – Ça marche !","zh":"——我们五点碰面？——好！"}}
+      ]}
+    ],
+    "verb:donner": [
+      {"pos":"及物动词","senses":[
+        {"zh":"给予；赠送","pattern":"donner quelque chose à quelqu’un","example":{"fr":"J’ai donné mon ancien bureau à une voisine.","zh":"我把旧书桌送给了一位邻居。"}},
+        {"zh":"提供消息或建议","pattern":"donner un conseil","example":{"fr":"Le professeur nous a donné un conseil pour l’oral.","zh":"老师给了我们一个关于口试的建议。"}},
+        {"zh":"教授课程；举办活动","pattern":"donner un cours","example":{"fr":"Elle donne un cours de dessin le samedi.","zh":"她周六教一节绘画课。"}},
+        {"zh":"产生；得出结果","pattern":"donner un résultat","example":{"fr":"Les deux essais donnent des résultats différents.","zh":"两次试验得出了不同的结果。"}},
+        {"zh":"使产生某种感受","pattern":"donner envie de","example":{"fr":"Cette photo me donne envie de retourner à Marseille.","zh":"这张照片让我想再去一趟马赛。"}}
+      ]},
+      {"pos":"介词结构","senses":[
+        {"zh":"朝向；面向","pattern":"donner sur","example":{"fr":"La chambre donne sur un jardin calme.","zh":"卧室朝向一座安静的花园。"}}
+      ]}
+    ],
+    "verb:voir": [
+      {"pos":"及物动词","senses":[
+        {"zh":"看见；看到","pattern":"voir quelque chose","example":{"fr":"Du balcon, on voit les toits du village.","zh":"从阳台能看见村子的屋顶。"}},
+        {"zh":"见面；拜访","pattern":"voir quelqu’un","example":{"fr":"Je vois ma cousine demain pour le déjeuner.","zh":"我明天和表妹一起吃午饭。"}},
+        {"zh":"观看节目或电影","pattern":"voir un film","example":{"fr":"On a vu un film au cinéma du quartier.","zh":"我们在附近的影院看了一场电影。"}},
+        {"zh":"理解；明白","pattern":"voir ce que","example":{"fr":"Je vois ce que tu veux dire maintenant.","zh":"我现在明白你的意思了。"}},
+        {"zh":"弄清；看看结果","pattern":"voir si","example":{"fr":"Ouvre la fenêtre pour voir si le bruit vient de dehors.","zh":"开窗看看声响是不是从外面来的。"}}
+      ]},
+      {"pos":"代词式用法","senses":[
+        {"zh":"碰面；再见","pattern":"se voir","example":{"fr":"On se voit devant la gare à neuf heures.","zh":"我们九点在火车站门口见。"}}
+      ]}
+    ],
+    "verb:rester": [
+      {"pos":"不及物动词","senses":[
+        {"zh":"留下；停留","pattern":"rester à","example":{"fr":"Je reste à la maison cet après-midi.","zh":"我今天下午待在家里。"}},
+        {"zh":"保持某种状态","pattern":"rester + adjectif","example":{"fr":"La salle est restée vide toute la matinée.","zh":"大厅整个上午都空着。"}},
+        {"zh":"剩下；还有","pattern":"il reste","example":{"fr":"Il reste deux places dans la voiture.","zh":"车上还剩两个座位。"}},
+        {"zh":"尚待完成","pattern":"il reste à + infinitif","example":{"fr":"Il reste à vérifier la dernière page.","zh":"还要核对最后一页。"}},
+        {"zh":"暂不下结论","pattern":"ça reste à voir","example":{"fr":"Le nouveau trajet serait plus rapide, mais ça reste à voir.","zh":"新路线可能更快，但还有待验证。"}}
+      ]}
+    ]
+  },
+  "enrichment": {
+    "etre": {
+      "ipa": "/ɛtʁ/",
+      "frDef": [
+        "Exister, se trouver, posséder telle qualité ou état.",
+        "Verbe auxiliaire servant à former les temps composés de certains verbes et la voix passive."
+      ],
+      "synonyms": [
+        "exister",
+        "se trouver",
+        "demeurer"
+      ],
+      "examples": [
+        {
+          "fr": "Nous sommes ravis de travailler ensemble sur ce projet.",
+          "zh": "我们很高兴能一起合作这个项目。"
+        },
+        {
+          "fr": "Ils ont été très accueillants dès notre arrivée.",
+          "zh": "从我们到达那一刻起，他们就非常热情好客。"
+        }
+      ]
+    },
+    "prendre": {
+      "ipa": "/pʁɑ̃dʁ/",
+      "frDef": [
+        "Saisir avec la main ; consommer un repas ou une boisson ; emprunter un moyen de transport ; nécessiter du temps."
+      ],
+      "synonyms": [
+        "saisir",
+        "attraper",
+        "emprunter",
+        "choisir"
+      ],
+      "examples": [
+        {
+          "fr": "Ils attendaient le train ensemble pendant que leurs amis ont pris un café au marché.",
+          "zh": "他们在等候火车，与此同时朋友们在集市上喝了杯咖啡。"
+        },
+        {
+          "fr": "Il faut que tu prennes le train de huit heures.",
+          "zh": "你得乘八点钟的那班火车。"
+        }
+      ]
+    },
+    "suivre": {
+      "ipa": "/sɥivʁ/",
+      "frDef": [
+        "Aller derrière quelqu’un ou quelque chose ; accompagner par l’attention ; assister régulièrement à un cours."
+      ],
+      "synonyms": [
+        "accompagner",
+        "poursuivre",
+        "observer"
+      ],
+      "examples": [
+        {
+          "fr": "Je suis un cours de civilisation française cette année.",
+          "zh": "今年我正在修一门法国文化课。"
+        },
+        {
+          "fr": "Suivez cette avenue tout droit jusqu’à la place.",
+          "zh": "沿着这条大道一直往前走就到广场了。"
+        }
+      ]
+    },
+    "aller": {
+      "ipa": "/ale/",
+      "frDef": [
+        "Se déplacer d’un lieu vers un autre ; fonctionner ou se porter (santé) ; servir d’auxiliaire du futur proche."
+      ],
+      "synonyms": [
+        "se rendre",
+        "partir",
+        "marcher"
+      ],
+      "examples": [
+        {
+          "fr": "Je suis allé voir les beaux chevaux près des vieux journaux sous une lumière éphémère.",
+          "zh": "我去看了一场骏马与老报纸旁转瞬即逝的光影。"
+        },
+        {
+          "fr": "Comment allez-vous aujourd’hui ?",
+          "zh": "您今天好吗？"
+        }
+      ]
+    },
+    "avoir": {
+      "ipa": "/avwaʁ/",
+      "frDef": [
+        "Posséder, détenir, éprouver ; verbe auxiliaire le plus fréquent des temps composés."
+      ],
+      "synonyms": [
+        "posséder",
+        "détenir",
+        "éprouver"
+      ],
+      "examples": [
+        {
+          "fr": "Elle a eu un véritable coup de foudre pour cette ville.",
+          "zh": "她对这座城市真的一见钟情。"
+        }
+      ]
+    },
+    "adolescence": {
+      "frDef": [
+        "Période de la vie humaine située entre l’enfance et l’âge adulte."
+      ],
+      "synonyms": [
+        "jeunesse"
+      ],
+      "examples": [
+        {
+          "fr": "L’adolescence est une étape riche en découvertes et en amitiés.",
+          "zh": "青春期是一个充满探索与友谊的阶段。"
+        }
+      ]
+    }
+  },
+  "regular": {
+    "oser": {
+      "zh": "敢于；有勇气做某事",
+      "ipa": "/oze/",
+      "grp": "er"
+    },
+    "prononcer": {
+      "zh": "发音；读出；宣判",
+      "ipa": "/pʁɔnɔ̃se/",
+      "grp": "er"
+    },
+    "annuler": {
+      "zh": "取消；撤销；作废",
+      "ipa": "/anyle/",
+      "grp": "er"
+    },
+    "manquer": {"zh":"错过；缺少；让某人想念","grp":"er","ipa":"/mɑ̃ke/"},
+    "se débrouiller": {"zh":"自己想办法；能够应付","grp":"er","ipa":"/sə debʁuje/"},
+    "habituer": {"zh":"使习惯；使适应","grp":"er","ipa":"/abitye/"},
+    "se méfier": {"zh":"提防；保持警惕","grp":"er","ipa":"/sə mefje/"},
+    "renoncer": {"zh":"放弃；舍弃","grp":"er","ipa":"/ʁənɔ̃se/"},
+    "hurler": {"zh":"吼叫；喊叫","grp":"er","ipa":"/yʁle/"},
+    "hausser": {"zh":"抬高；提高","grp":"er","ipa":"/ose/"},
+    "habiter": {
+      "zh": "居住，住在",
+      "grp": "er",
+      "ipa": "/abite/"
+    },
+    "parler": {
+      "zh": "说话，讲，谈论",
+      "grp": "er",
+      "ipa": "/paʁle/"
+    },
+    "manger": {
+      "zh": "吃，进食",
+      "grp": "er",
+      "ipa": "/mɑ̃ʒe/"
+    },
+    "travailler": {
+      "zh": "工作，学习，努力",
+      "grp": "er",
+      "ipa": "/tʁavaje/"
+    },
+    "etudier": {
+      "fr": "étudier",
+      "zh": "学习，研究",
+      "grp": "er",
+      "ipa": "/etydje/"
+    },
+    "aimer": {
+      "zh": "爱，喜欢",
+      "grp": "er",
+      "ipa": "/ɛme/"
+    },
+    "regarder": {
+      "zh": "看，注视，观看",
+      "grp": "er",
+      "ipa": "/ʁəɡaʁde/"
+    },
+    "ecouter": {
+      "fr": "écouter",
+      "zh": "听，倾听",
+      "grp": "er",
+      "ipa": "/ekute/"
+    },
+    "chercher": {
+      "zh": "寻找，查找",
+      "grp": "er",
+      "ipa": "/ʃɛʁʃe/"
+    },
+    "trouver": {
+      "zh": "找到，发现；认为",
+      "grp": "er",
+      "ipa": "/tʁuve/"
+    },
+    "donner": {
+      "zh": "给，给予，赠送",
+      "grp": "er",
+      "ipa": "/dɔne/"
+    },
+    "penser": {
+      "zh": "想，思考，认为",
+      "grp": "er",
+      "ipa": "/pɑ̃se/"
+    },
+    "passer": {
+      "zh": "经过；度过；递给",
+      "grp": "er",
+      "ipa": "/pase/"
+    },
+    "rester": {
+      "zh": "留下，停留，保持",
+      "grp": "er",
+      "ipa": "/ʁɛste/"
+    },
+    "arriver": {
+      "zh": "到达；发生",
+      "grp": "er",
+      "ipa": "/aʁive/"
+    },
+    "entrer": {
+      "zh": "进入",
+      "grp": "er",
+      "ipa": "/ɑ̃tʁe/"
+    },
+    "montrer": {
+      "zh": "展示，表明，指给……看",
+      "grp": "er",
+      "ipa": "/mɔ̃tʁe/"
+    },
+    "commencer": {
+      "zh": "开始",
+      "grp": "er",
+      "ipa": "/kɔmɑ̃se/"
+    },
+    "jouer": {
+      "zh": "玩，演奏，扮演",
+      "grp": "er",
+      "ipa": "/ʒwe/"
+    },
+    "marcher": {
+      "zh": "走，步行；运转",
+      "grp": "er",
+      "ipa": "/maʁʃe/"
+    },
+    "voyager": {
+      "zh": "旅行",
+      "grp": "er",
+      "ipa": "/vwajaʒe/"
+    },
+    "chanter": {
+      "zh": "唱，唱歌",
+      "grp": "er",
+      "ipa": "/ʃɑ̃te/"
+    },
+    "danser": {
+      "zh": "跳舞",
+      "grp": "er",
+      "ipa": "/dɑ̃se/"
+    },
+    "cuisiner": {
+      "zh": "烹饪，做菜",
+      "grp": "er",
+      "ipa": "/kɥizine/"
+    },
+    "visiter": {
+      "zh": "参观，游览",
+      "grp": "er",
+      "ipa": "/vizite/"
+    },
+    "preparer": {
+      "fr": "préparer",
+      "zh": "准备，筹备",
+      "grp": "er",
+      "ipa": "/pʁepaʁe/"
+    },
+    "utiliser": {
+      "zh": "使用，利用",
+      "grp": "er",
+      "ipa": "/ytilize/"
+    },
+    "expliquer": {
+      "zh": "解释，说明",
+      "grp": "er",
+      "ipa": "/ɛksplike/"
+    },
+    "exprimer": {
+      "zh": "表达，流露",
+      "grp": "er",
+      "ipa": "/ɛkspʁime/"
+    },
+    "raconter": {
+      "zh": "讲述，叙述",
+      "grp": "er",
+      "ipa": "/ʁakɔ̃te/"
+    },
+    "partager": {
+      "zh": "分享，分担",
+      "grp": "er",
+      "ipa": "/paʁtaʒe/"
+    },
+    "aider": {
+      "zh": "帮助，协助",
+      "grp": "er",
+      "ipa": "/ɛde/"
+    },
+    "proteger": {
+      "fr": "protéger",
+      "zh": "保护，庇护",
+      "grp": "er",
+      "ipa": "/pʁɔteʒe/"
+    },
+    "respecter": {
+      "zh": "尊重，遵守",
+      "grp": "er",
+      "ipa": "/ʁɛspɛkte/"
+    },
+    "bouleverser": {
+      "zh": "彻底改变；使震惊",
+      "grp": "er",
+      "ipa": "/bulvɛʁse/"
+    },
+    "nuancer": {
+      "zh": "使细致辩证；微调",
+      "grp": "er",
+      "ipa": "/nɥɑ̃se/"
+    },
+    "chuchoter": {
+      "zh": "耳语，小声说",
+      "grp": "er",
+      "ipa": "/ʃyʃɔte/"
+    },
+    "lever": {
+      "zh": "举起，抬起（se lever 起床）",
+      "grp": "er",
+      "ipa": "/ləve/"
+    },
+    "acheter": {
+      "zh": "买，购买",
+      "grp": "er",
+      "ipa": "/aʃte/"
+    },
+    "payer": {
+      "zh": "支付，付款",
+      "grp": "er",
+      "ipa": "/pɛje/"
+    },
+    "essayer": {
+      "zh": "尝试，试穿",
+      "grp": "er",
+      "ipa": "/esɛje/"
+    },
+    "esperer": {
+      "fr": "espérer",
+      "zh": "希望，期盼",
+      "grp": "er",
+      "ipa": "/ɛspeʁe/"
+    },
+    "preferer": {
+      "fr": "préférer",
+      "zh": "更喜欢，宁愿",
+      "grp": "er",
+      "ipa": "/pʁefeʁe/"
+    },
+    "finir": {
+      "zh": "完成，结束",
+      "grp": "ir",
+      "ipa": "/finiʁ/"
+    },
+    "choisir": {
+      "zh": "选择，挑选",
+      "grp": "ir",
+      "ipa": "/ʃwaziʁ/"
+    },
+    "reussir": {
+      "fr": "réussir",
+      "zh": "成功；通过考试",
+      "grp": "ir",
+      "ipa": "/ʁeysiʁ/"
+    },
+    "grandir": {
+      "zh": "长大，成长",
+      "grp": "ir",
+      "ipa": "/ɡʁɑ̃diʁ/"
+    },
+    "reflechir": {
+      "fr": "réfléchir",
+      "zh": "思考，反思",
+      "grp": "ir",
+      "ipa": "/ʁefleʃiʁ/"
+    },
+    "remplir": {
+      "zh": "填满，填写",
+      "grp": "ir",
+      "ipa": "/ʁɑ̃pliʁ/"
+    },
+    "agir": {
+      "zh": "行动，起作用",
+      "grp": "ir",
+      "ipa": "/aʒiʁ/"
+    },
+    "obeir": {
+      "fr": "obéir",
+      "zh": "服从，遵守",
+      "grp": "ir",
+      "ipa": "/ɔbeiʁ/"
+    },
+    "applaudir": {
+      "zh": "鼓掌，喝彩",
+      "grp": "ir",
+      "ipa": "/aplodiʁ/"
+    },
+    "attendre": {
+      "zh": "等待，等候",
+      "grp": "re",
+      "ipa": "/atɑ̃dʁ/"
+    },
+    "vendre": {
+      "zh": "卖，出售",
+      "grp": "re",
+      "ipa": "/vɑ̃dʁ/"
+    },
+    "repondre": {
+      "fr": "répondre",
+      "zh": "回答，答复",
+      "grp": "re",
+      "ipa": "/ʁepɔ̃dʁ/"
+    },
+    "entendre": {
+      "zh": "听见，听到",
+      "grp": "re",
+      "ipa": "/ɑ̃tɑ̃dʁ/"
+    },
+    "perdre": {
+      "zh": "丢失，失去，输掉",
+      "grp": "re",
+      "ipa": "/pɛʁdʁ/"
+    },
+    "descendre": {
+      "zh": "下来，下车",
+      "grp": "re",
+      "ipa": "/desɑ̃dʁ/"
+    },
+    "rendre": {
+      "zh": "归还；使变得",
+      "grp": "re",
+      "ipa": "/ʁɑ̃dʁ/"
+    },
+    "defendre": {
+      "fr": "défendre",
+      "zh": "保卫，辩护；禁止",
+      "grp": "re",
+      "ipa": "/defɑ̃dʁ/"
+    },
+    "dependre": {
+      "fr": "dépendre",
+      "zh": "取决于，依赖",
+      "grp": "re",
+      "ipa": "/depɑ̃dʁ/"
+    },
+    "tendre": {
+      "zh": "伸出，递出；拉紧",
+      "grp": "re",
+      "ipa": "/tɑ̃dʁ/"
+    },
+    "laver": {
+      "zh": "清洗",
+      "grp": "er",
+      "ipa": "/lave/"
+    }
+  },
+  "inflections": {
+    "ans": {
+      "lemma": "an",
+      "note": "名词复数 (an → ans)"
+    },
+    "yeux": {
+      "lemma": "œil",
+      "note": "不规则复数（l’œil → les yeux）"
+    },
+    "chevaux": {
+      "lemma": "cheval",
+      "note": "名词复数 (-al → -aux)"
+    },
+    "journaux": {
+      "lemma": "journal",
+      "note": "名词复数 (-al → -aux)"
+    },
+    "travaux": {
+      "lemma": "travail",
+      "note": "不规则复数 (-ail → -aux)"
+    },
+    "animaux": {
+      "lemma": "animal",
+      "note": "名词复数 (-al → -aux)"
+    },
+    "hopitaux": {
+      "lemma": "hôpital",
+      "note": "名词复数 (-al → -aux)"
+    },
+    "beaux": {
+      "lemma": "beau",
+      "note": "阳性复数（beau → beaux）"
+    },
+    "belle": {
+      "lemma": "beau",
+      "note": "阴性单数（beau → belle）"
+    },
+    "belles": {
+      "lemma": "beau",
+      "note": "阴性复数（beau → belles）"
+    },
+    "bel": {
+      "lemma": "beau",
+      "note": "元音前阳性单数（beau → bel）"
+    },
+    "nouveaux": {
+      "lemma": "nouveau",
+      "note": "阳性复数（nouveau → nouveaux）"
+    },
+    "nouvelle": {
+      "lemma": "nouveau",
+      "note": "阴性单数（nouveau → nouvelle）"
+    },
+    "nouvelles": {
+      "lemma": "nouveau",
+      "note": "阴性复数（nouveau → nouvelles）"
+    },
+    "nouvel": {
+      "lemma": "nouveau",
+      "note": "元音前阳性单数（nouveau → nouvel）"
+    },
+    "vieille": {
+      "lemma": "vieux",
+      "note": "阴性单数（vieux → vieille）"
+    },
+    "vieilles": {
+      "lemma": "vieux",
+      "note": "阴性复数（vieux → vieilles）"
+    },
+    "vieil": {
+      "lemma": "vieux",
+      "note": "元音前阳性单数（vieux → vieil）"
+    },
+    "douce": {
+      "lemma": "doux",
+      "note": "阴性单数（doux → douce）"
+    },
+    "douces": {
+      "lemma": "doux",
+      "note": "阴性复数（doux → douces）"
+    },
+    "blanche": {
+      "lemma": "blanc",
+      "note": "阴性单数（blanc → blanche）"
+    },
+    "blanches": {
+      "lemma": "blanc",
+      "note": "阴性复数（blanc → blanches）"
+    },
+    "longue": {
+      "lemma": "long",
+      "note": "阴性单数（long → longue）"
+    },
+    "longues": {
+      "lemma": "long",
+      "note": "阴性复数（long → longues）"
+    },
+    "publique": {
+      "lemma": "public",
+      "note": "阴性单数（public → publique）"
+    },
+    "publiques": {
+      "lemma": "public",
+      "note": "阴性复数（public → publiques）"
+    },
+    "meilleure": {
+      "lemma": "meilleur",
+      "note": "阴性单数（meilleur → meilleure）"
+    },
+    "meilleures": {
+      "lemma": "meilleur",
+      "note": "阴性复数（meilleur → meilleures）"
+    },
+    "gentille": {
+      "lemma": "gentil",
+      "note": "阴性单数（gentil → gentille）"
+    },
+    "gentilles": {
+      "lemma": "gentil",
+      "note": "阴性复数（gentil → gentilles）"
+    },
+    "ancienne": {
+      "lemma": "ancien",
+      "note": "阴性单数（ancien → ancienne）"
+    },
+    "anciennes": {
+      "lemma": "ancien",
+      "note": "阴性复数（ancien → anciennes）"
+    },
+    "quotidienne": {
+      "lemma": "quotidien",
+      "note": "阴性单数（quotidien → quotidienne）"
+    },
+    "quotidiennes": {
+      "lemma": "quotidien",
+      "note": "阴性复数（quotidien → quotidiennes）"
+    },
+    "bonne": {
+      "lemma": "bon",
+      "note": "阴性单数（bon → bonne）"
+    },
+    "bonnes": {
+      "lemma": "bon",
+      "note": "阴性复数（bon → bonnes）"
+    },
+    "chere": {
+      "lemma": "cher",
+      "note": "阴性单数（cher → chère）"
+    },
+    "cheres": {
+      "lemma": "cher",
+      "note": "阴性复数（cher → chères）"
+    },
+    "premiere": {
+      "lemma": "premier",
+      "note": "阴性单数（premier → première）"
+    },
+    "premieres": {
+      "lemma": "premier",
+      "note": "阴性复数（premier → premières）"
+    },
+    "derniere": {
+      "lemma": "dernier",
+      "note": "阴性单数（dernier → dernière）"
+    },
+    "dernieres": {
+      "lemma": "dernier",
+      "note": "阴性复数（dernier → dernières）"
+    },
+    "heureuse": {
+      "lemma": "heureux",
+      "note": "阴性单数（heureux → heureuse）"
+    },
+    "heureuses": {
+      "lemma": "heureux",
+      "note": "阴性复数（heureux → heureuses）"
+    },
+    "amoureuse": {
+      "lemma": "amoureux",
+      "note": "阴性单数（amoureux → amoureuse）"
+    },
+    "amoureuses": {
+      "lemma": "amoureux",
+      "note": "阴性复数（amoureux → amoureuses）"
+    },
+    "jalouse": {
+      "lemma": "jaloux",
+      "note": "阴性单数（jaloux → jalouse）"
+    },
+    "jalouses": {
+      "lemma": "jaloux",
+      "note": "阴性复数（jaloux → jalouses）"
+    },
+    "active": {
+      "lemma": "actif",
+      "note": "阴性单数（actif → active）"
+    },
+    "actives": {
+      "lemma": "actif",
+      "note": "阴性复数（actif → actives）"
+    },
+    "sportive": {
+      "lemma": "sportif",
+      "note": "阴性单数（sportif → sportive）"
+    },
+    "sportives": {
+      "lemma": "sportif",
+      "note": "阴性复数（sportif → sportives）"
+    },
+    "actrice": {
+      "lemma": "acteur",
+      "note": "阴性名词（acteur → actrice）"
+    },
+    "directrice": {
+      "lemma": "directeur",
+      "note": "阴性名词（directeur → directrice）"
+    }
+  },
+  "textbookRegular": {
+    "er": [
+      "épauler", "réconforter", "pouffer", "appliquer", "bafouer", "diverger", "éduquer", "enseigner",
+      "sensibiliser", "explorer", "bavarder", "blablater", "papoter", "sympathiser", "soulager", "monter",
+      "symboliser", "divulgâcher", "placoter", "déménager", "commander", "congeler", "décongeler", "déguster",
+      "emporter", "alerter", "endommager", "verbaliser", "privilégier", "pédaler", "naviguer", "arpenter",
+      "contempler", "flâner", "candidater", "mémoriser", "dépenser", "pratiquer", "affronter", "cumuler",
+      "financer", "améliorer", "augmenter", "développer", "exploser", "tricher", "diffuser", "évoluer",
+      "innover", "lancer", "stagner", "transformer", "fasciner", "camoufler", "dénaturer", "lisser",
+      "expérimenter", "magnifier", "encourager", "recommander", "surmonter", "accompagner", "coacher", "motiver",
+      "décorer", "fonctionner", "réparer", "mesurer", "tousser", "bronzer", "pique-niquer", "communiquer",
+      "bricoler", "jardiner", "oublier", "goûter", "défiler", "fabriquer", "inventer", "imprimer",
+      "ajouter", "mélanger", "verser", "grignoter", "masser", "commenter", "économiser", "emprunter",
+      "négocier", "poncer", "recycler", "continuer", "tourner", "ranger", "éplucher", "couper",
+      "chauffer", "quitter", "analyser", "publier", "vérifier"
+    ],
+    "ir": ["saisir", "embellir"],
+    "re": ["revendre"],
+    "pronominalEr": [
+      "se fiancer", "se marier", "s’amouracher", "se retrouver", "se dérouler", "s’ambiancer", "s’expatrier", "s’envoler",
+      "s’émerveiller", "s’immerger", "se professionnaliser", "se concentrer", "se méfier", "se renseigner", "se déconnecter",
+      "se récompenser", "se régénérer", "se ressourcer", "s’entraîner", "s’accélérer", "s’achever", "se comparer",
+      "s’assumer", "se rassurer", "s’exposer", "s’exprimer", "s’inspirer", "se transformer", "s’adapter", "s’imposer",
+      "s’intégrer", "se coiffer", "se coucher", "se doucher", "se maquiller", "se préparer", "se raser",
+      "se baigner", "s’organiser", "s’installer", "se connecter", "se désabonner", "se régaler", "s’étirer",
+      "se mobiliser", "se reposer"
+    ],
+    "pronominalIr": ["s’épanouir"]
+  },
+  "modelMeanings": {
+    "secourir": "救助；援救"
+  },
+  "modelIpa": {
+    "s’appeler": "/saple/",
+    "se parler": "/sə paʁle/",
+    "être": "/ɛtʁ/",
+    "avoir": "/avwaʁ/",
+    "aller": "/ale/",
+    "faire": "/fɛʁ/",
+    "dire": "/diʁ/",
+    "redire": "/ʁədiʁ/",
+    "contredire": "/kɔ̃tʁədiʁ/",
+    "interdire": "/ɛ̃tɛʁdiʁ/",
+    "prédire": "/pʁediʁ/",
+    "maudire": "/modiʁ/",
+    "prendre": "/pʁɑ̃dʁ/",
+    "venir": "/vəniʁ/",
+    "tenir": "/təniʁ/",
+    "pouvoir": "/puvwaʁ/",
+    "vouloir": "/vulwaʁ/",
+    "devoir": "/dəvwaʁ/",
+    "savoir": "/savwaʁ/",
+    "voir": "/vwaʁ/",
+    "prévoir": "/pʁevwaʁ/",
+    "pourvoir": "/puʁvwaʁ/",
+    "recevoir": "/ʁəsəvwaʁ/",
+    "boire": "/bwaʁ/",
+    "croire": "/kʁwaʁ/",
+    "mettre": "/mɛtʁ/",
+    "battre": "/batʁ/",
+    "vivre": "/vivʁ/",
+    "suivre": "/sɥivʁ/",
+    "lire": "/liʁ/",
+    "écrire": "/ekʁiʁ/",
+    "conduire": "/kɔ̃dɥiʁ/",
+    "connaître": "/kɔnɛtʁ/",
+    "paraître": "/paʁɛtʁ/",
+    "naître": "/nɛtʁ/",
+    "croître": "/kʁwatʁ/",
+    "craindre": "/kʁɛ̃dʁ/",
+    "peindre": "/pɛ̃dʁ/",
+    "joindre": "/ʒwɛ̃dʁ/",
+    "résoudre": "/ʁezudʁ/",
+    "absoudre": "/apsudʁ/",
+    "dissoudre": "/disudʁ/",
+    "coudre": "/kudʁ/",
+    "moudre": "/mudʁ/",
+    "vaincre": "/vɛ̃kʁ/",
+    "rompre": "/ʁɔ̃pʁ/",
+    "conclure": "/kɔ̃klyʁ/",
+    "inclure": "/ɛ̃klyʁ/",
+    "exclure": "/ɛksklyʁ/",
+    "plaire": "/plɛʁ/",
+    "taire": "/tɛʁ/",
+    "rire": "/ʁiʁ/",
+    "suffire": "/syfiʁ/",
+    "nuire": "/nɥiʁ/",
+    "partir": "/paʁtiʁ/",
+    "sortir": "/sɔʁtiʁ/",
+    "dormir": "/dɔʁmiʁ/",
+    "servir": "/sɛʁviʁ/",
+    "sentir": "/sɑ̃tiʁ/",
+    "mentir": "/mɑ̃tiʁ/",
+    "ouvrir": "/uvʁiʁ/",
+    "couvrir": "/kuvʁiʁ/",
+    "offrir": "/ɔfʁiʁ/",
+    "souffrir": "/sufʁiʁ/",
+    "cueillir": "/kœjiʁ/",
+    "courir": "/kuʁiʁ/",
+    "mourir": "/muʁiʁ/",
+    "acquérir": "/akeʁiʁ/",
+    "fuir": "/fɥiʁ/",
+    "haïr": "/aiʁ/",
+    "valoir": "/valwaʁ/",
+    "asseoir": "/aswaʁ/",
+    "asseoir (variante)": "/aswaʁ/",
+    "émouvoir": "/emuvwaʁ/",
+    "mouvoir": "/muvwaʁ/",
+    "vêtir": "/vetiʁ/",
+    "bouillir": "/bujiʁ/",
+    "falloir": "/falwaʁ/",
+    "pleuvoir": "/pløvwaʁ/",
+    "parler": "/paʁle/",
+    "finir": "/finiʁ/",
+    "vendre": "/vɑ̃dʁ/",
+    "manger": "/mɑ̃ʒe/",
+    "commencer": "/kɔmɑ̃se/",
+    "acheter": "/aʃte/",
+    "appeler": "/aple/",
+    "jeter": "/ʒəte/",
+    "préférer": "/pʁefeʁe/",
+    "payer": "/pɛje/",
+    "envoyer": "/ɑ̃vwaje/",
+    "refaire": "/ʁəfɛʁ/",
+    "défaire": "/defɛʁ/",
+    "satisfaire": "/satisfɛʁ/",
+    "médire": "/mediʁ/",
+    "dédire": "/dediʁ/",
+    "apprendre": "/apʁɑ̃dʁ/",
+    "comprendre": "/kɔ̃pʁɑ̃dʁ/",
+    "reprendre": "/ʁəpʁɑ̃dʁ/",
+    "surprendre": "/syʁpʁɑ̃dʁ/",
+    "entreprendre": "/ɑ̃tʁəpʁɑ̃dʁ/",
+    "revenir": "/ʁəvəniʁ/",
+    "devenir": "/dəvəniʁ/",
+    "parvenir": "/paʁvəniʁ/",
+    "intervenir": "/ɛ̃tɛʁvəniʁ/",
+    "survenir": "/syʁvəniʁ/",
+    "prévenir": "/pʁevniʁ/",
+    "convenir": "/kɔ̃vniʁ/",
+    "provenir": "/pʁɔvniʁ/",
+    "subvenir": "/sybvəniʁ/",
+    "retenir": "/ʁətəniʁ/",
+    "maintenir": "/mɛ̃təniʁ/",
+    "obtenir": "/ɔptəniʁ/",
+    "soutenir": "/sutniʁ/",
+    "contenir": "/kɔ̃təniʁ/",
+    "appartenir": "/apaʁtəniʁ/",
+    "entretenir": "/ɑ̃tʁətəniʁ/",
+    "détenir": "/detəniʁ/",
+    "apercevoir": "/apɛʁsəvwaʁ/",
+    "concevoir": "/kɔ̃səvwaʁ/",
+    "décevoir": "/desəvwaʁ/",
+    "percevoir": "/pɛʁsəvwaʁ/",
+    "revoir": "/ʁəvwaʁ/",
+    "entrevoir": "/ɑ̃tʁəvwaʁ/",
+    "dépourvoir": "/depuʁvwaʁ/",
+    "admettre": "/admɛtʁ/",
+    "permettre": "/pɛʁmɛtʁ/",
+    "promettre": "/pʁɔmɛtʁ/",
+    "remettre": "/ʁəmɛtʁ/",
+    "soumettre": "/sumɛtʁ/",
+    "transmettre": "/tʁɑ̃smɛtʁ/",
+    "commettre": "/kɔmɛtʁ/",
+    "abattre": "/abatʁ/",
+    "combattre": "/kɔ̃batʁ/",
+    "débattre": "/debatʁ/",
+    "survivre": "/syʁvivʁ/",
+    "revivre": "/ʁəvivʁ/",
+    "poursuivre": "/puʁsɥivʁ/",
+    "relire": "/ʁəliʁ/",
+    "élire": "/eliʁ/",
+    "décrire": "/dekʁiʁ/",
+    "inscrire": "/ɛ̃skʁiʁ/",
+    "prescrire": "/pʁɛskʁiʁ/",
+    "transcrire": "/tʁɑ̃skʁiʁ/",
+    "produire": "/pʁɔdɥiʁ/",
+    "traduire": "/tʁadɥiʁ/",
+    "réduire": "/ʁedɥiʁ/",
+    "construire": "/kɔ̃stʁɥiʁ/",
+    "détruire": "/detʁɥiʁ/",
+    "instruire": "/ɛ̃stʁɥiʁ/",
+    "introduire": "/ɛ̃tʁɔdɥiʁ/",
+    "déduire": "/dedɥiʁ/",
+    "séduire": "/sedɥiʁ/",
+    "reconnaître": "/ʁəkɔnɛtʁ/",
+    "méconnaître": "/mekɔnɛtʁ/",
+    "apparaître": "/apaʁɛtʁ/",
+    "disparaître": "/dispaʁɛtʁ/",
+    "reparaître": "/ʁəpaʁɛtʁ/",
+    "renaître": "/ʁənɛtʁ/",
+    "accroître": "/akʁwatʁ/",
+    "décroître": "/dekʁwatʁ/",
+    "plaindre": "/plɛ̃dʁ/",
+    "éteindre": "/etɛ̃dʁ/",
+    "atteindre": "/atɛ̃dʁ/",
+    "feindre": "/fɛ̃dʁ/",
+    "rejoindre": "/ʁəʒwɛ̃dʁ/",
+    "oindre": "/wɛ̃dʁ/",
+    "recoudre": "/ʁəkudʁ/",
+    "découdre": "/dekudʁ/",
+    "remoudre": "/ʁəmudʁ/",
+    "convaincre": "/kɔ̃vɛ̃kʁ/",
+    "interrompre": "/ɛ̃teʁɔ̃pʁ/",
+    "corrompre": "/kɔʁɔ̃pʁ/",
+    "déplaire": "/deplɛʁ/",
+    "sourire": "/suʁiʁ/",
+    "confire": "/kɔ̃fiʁ/",
+    "repartir": "/ʁəpaʁtiʁ/",
+    "ressortir": "/ʁəsɔʁtiʁ/",
+    "endormir": "/ɑ̃dɔʁmiʁ/",
+    "desservir": "/desɛʁviʁ/",
+    "ressentir": "/ʁəsɑ̃tiʁ/",
+    "démentir": "/demɑ̃tiʁ/",
+    "rouvrir": "/ʁuvʁiʁ/",
+    "découvrir": "/dekuvʁiʁ/",
+    "recouvrir": "/ʁəkuvʁiʁ/",
+    "accueillir": "/akœjiʁ/",
+    "recueillir": "/ʁəkœjiʁ/",
+    "parcourir": "/paʁkuʁiʁ/",
+    "concourir": "/kɔ̃kuʁiʁ/",
+    "recourir": "/ʁəkuʁiʁ/",
+    "secourir": "/səkuʁiʁ/",
+    "conquérir": "/kɔ̃keʁiʁ/",
+    "reconquérir": "/ʁəkɔ̃keʁiʁ/",
+    "requérir": "/ʁəkeʁiʁ/",
+    "équivaloir": "/ekivalwaʁ/",
+    "prévaloir": "/pʁevalwaʁ/",
+    "rasseoir": "/ʁaswaʁ/",
+    "promouvoir": "/pʁɔmuvwaʁ/",
+    "revêtir": "/ʁəvetiʁ/",
+    "dévêtir": "/devetiʁ/",
+    "renvoyer": "/ʁɑ̃vwaje/",
+    "s’asseoir": "/saswaʁ/",
+    "s’abstenir": "/sapstəniʁ/",
+    "se souvenir": "/sə suvniʁ/",
+    "se taire": "/sə tɛʁ/",
+    "se repentir": "/sə ʁəpɑ̃tiʁ/",
+    "s’enfuir": "/sɑ̃fɥiʁ/",
+    "s’enquérir": "/sɑ̃keʁiʁ/",
+    "se complaire": "/sə kɔ̃plɛʁ/"
+  }
+}

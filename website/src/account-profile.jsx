@@ -1,8 +1,8 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {updateUser} from './supabase-identity.js';
 import {Camera,LoaderCircle,Check} from 'lucide-react';
 import {avatarUrl,prepareAvatar,profileName,uploadAvatar,saveProfile} from './account-profile.js';
 import {AccountAvatar} from './account-menu.jsx';
+const loadIdentity=()=>import('./supabase-identity.js');
 
 export function AccountProfile({user,onSaved,onBusy}){
   const [name,setName]=useState(user.name||''),[draft,setDraft]=useState(null),[removed,setRemoved]=useState(false),[busy,setBusy]=useState(false),[processing,setProcessing]=useState(false),[error,setError]=useState(''),[success,setSuccess]=useState('');
@@ -24,6 +24,7 @@ export function AccountProfile({user,onSaved,onBusy}){
     try{
       const clean=profileName(name);setBusy(true);onBusy?.(true);
       if(draft&&!uploaded.current)uploaded.current=await uploadAvatar(draft.blob);
+      const {updateUser}=await loadIdentity();
       const saved=await saveProfile({name:clean,file:draft?.blob,uploaded:uploaded.current,picture:removed?'':undefined},{updateUser});
       setName(saved.name||clean);setDraft(null);setRemoved(false);uploaded.current=null;
       setSuccess('昵称和头像已保存。');onSaved?.(saved);
