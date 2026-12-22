@@ -1,6 +1,6 @@
-# 安装 FranLumi 2.2.0 · 法语单词与语法学习
+# 安装 FranLumi 2.2.1 · 法语单词与语法学习
 
-安装入口：[https://franlumi.pages.dev/](https://franlumi.pages.dev/)
+安装入口：[https://franlumi.loc.cc/](https://franlumi.loc.cc/)
 
 这是可安装到桌面的 PWA 应用。无需下载 ZIP：先联网打开网站，从首页或设置选择“安装到桌面”。
 
@@ -34,7 +34,7 @@
 
 - `FranLumi-Install.url`：Windows 网站快捷入口，打开后在浏览器中安装。
 - `FranLumi-Installation.md`：手机与电脑的安装说明。
-- `FranLumi-PWA-2.2.0.zip` 包含已构建的应用、词库、图标、离线文件和 Cloudflare Pages API Worker。自行部署需配置 Supabase 及允许来源。
+- `FranLumi-PWA-2.2.1.zip` 包含已构建的应用、词库、图标、离线文件和 Cloudflare Pages API Worker。自行部署需配置 Supabase 及允许来源。
 - GitHub 自动提供的 Source code：对应版本源码。
 
 自行托管时，把 ZIP 中的网站文件发布到 HTTPS 网站根目录（本机验收可使用 localhost），再从浏览器安装。不要直接双击本地 `index.html`。完整账号服务需配置 Cloudflare Worker 与 Supabase，详见源码 `website/CLOUDFLARE.md`；未配置后台时只支持游客模式。

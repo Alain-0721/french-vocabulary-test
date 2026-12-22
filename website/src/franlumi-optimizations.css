@@ -206,19 +206,6 @@
 }
 
 /* 4. Expanded Touch Targets & Readable Typography Floor */
-.study-word-row .study-word-actions {
-  gap: 4px;
-  min-width: 28px;
-}
-
-.study-word-row .study-word-actions .study-mnemonic-toggle,
-.study-word-row .study-word-actions .study-manual-toggle {
-  width: 28px;
-  height: 28px;
-  min-height: 28px;
-  border-radius: 6px;
-}
-
 .dp-votes {
   gap: 7px;
 }
@@ -277,39 +264,6 @@
   .study-word-bottom .dp-answer {
     font-size: calc(13.5px * var(--fl-font-scale, 1));
     line-height: 1.65;
-  }
-
-  /* Touch-safe auxiliary buttons on mobile */
-  .study-word-actions {
-    position: static !important;
-    flex-direction: row !important;
-    gap: 6px !important;
-  }
-
-  .study-quiz .study-word-bottom.has-mnemonic {
-    grid-template-columns: auto auto minmax(0, 1fr);
-    grid-template-areas: "mnemonic votes answer";
-    margin-left: 0;
-    gap: 10px;
-    align-items: center;
-  }
-
-  .study-quiz.layout-right .study-word-bottom.has-mnemonic {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: "mnemonic answer votes";
-  }
-
-  .study-word-row .study-word-actions .study-mnemonic-toggle,
-  .study-word-row .study-word-actions .study-manual-toggle {
-    width: 34px;
-    height: 34px;
-    min-height: 34px;
-    border-color: var(--line, #e5e9f2);
-  }
-
-  :root[data-preview-theme="dark"] .study-word-row .study-word-actions .study-mnemonic-toggle,
-  :root[data-preview-theme="dark"] .study-word-row .study-word-actions .study-manual-toggle {
-    border-color: #35475c;
   }
 
   .dp-votes button {

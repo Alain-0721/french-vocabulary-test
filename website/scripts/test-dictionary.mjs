@@ -277,7 +277,7 @@ test('the client cache persists validated words, expires them, and ignores inval
   assert.deepEqual(readOnlineCache(disk, now), []);
 });
 
-const site = 'https://franlumi.pages.dev';
+const site = 'https://franlumi.loc.cc';
 const androidOrigin = 'https://franmotest.netlify.app';
 const mediaWikiDirectory = lang => Response.json({parse: {revid: 42, tocdata: {sections: [
   {hLevel: 2, index: '1', line: 'English'},

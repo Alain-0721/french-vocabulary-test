@@ -1,6 +1,14 @@
 # FranLumi · Cloudflare 与 Supabase 部署
 
-当前网站为 [franlumi.pages.dev](https://franlumi.pages.dev/)。Cloudflare Pages 提供页面、PWA 和 `/api/*` Worker；Supabase 提供认证、PostgreSQL 与头像存储。
+当前网站为 [franlumi.loc.cc](https://franlumi.loc.cc/)。Cloudflare Pages 提供页面、PWA 和 `/api/*` Worker；Supabase 提供认证、PostgreSQL 与头像存储。
+
+## 生产域名与旧站兼容
+
+Yunamo 将 `franlumi.loc.cc` 委派给 Cloudflare。根域的代理 CNAME 指向同一账户的 `franlumi.pages.dev`，绑定在 Pages 项目 `franlumi` 上。正式发布仍使用 `main` 分支。
+
+旧站网页会在启动时保留书签路径并前往新站。检测到旧站本机记录时，页面先提供[备份入口](https://franlumi.pages.dev/?backup=1#/settings)。在原浏览器导出完整备份，再到[新站设置](https://franlumi.loc.cc/#/settings)导入。已同步的记录直接登录原账号读取。已安装的网页应用仍属于旧网址，换到新站后可重新安装。
+
+保留旧站的 API、离线资源和登录回调。全站重定向会影响旧 APK 和本机备份。Supabase Auth 的 Site URL 指向 `https://franlumi.loc.cc/`，允许新旧网址回调。无需重新建立账号或数据库。
 
 ## 数据库与认证
 
@@ -13,7 +21,7 @@
 在环境或未提交的 `.env.local` 中提供：
 
 ```text
-VITE_SITE_URL=https://franlumi.pages.dev/
+VITE_SITE_URL=https://franlumi.loc.cc/
 VITE_SUPABASE_URL=https://<project>.supabase.co
 VITE_SUPABASE_ANON_KEY=<公开 anon 或 publishable key>
 ```

@@ -1,18 +1,65 @@
 /* Compact additions to the vocabulary workspace. */
-.study-quiz .study-word-row{position:relative}
 .study-quiz .study-word-top .dp-word-trigger>span{text-align:center}
 .np-mistake-review .dp-word-list{padding-left:21px}
-.study-word-actions{grid-area:mnemonic;position:absolute;top:37px;left:-2px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:20px}
-.study-word-row .study-word-actions .study-mnemonic-toggle,.study-word-row .study-manual-toggle{position:static;left:auto;width:22px;height:22px;min-height:22px;padding:0;display:grid;place-items:center;border:1px solid transparent;border-radius:4px;background:transparent;color:#8599b5;cursor:pointer}
 .study-quiz .study-word-row:has(>.study-word-bottom .study-word-actions){padding-block:14px}
-.study-quiz .study-word-bottom.has-mnemonic{margin-top:8px}
+
+/* Reserve the controls' full width. Only the translation column wraps. */
+.study-quiz .study-word-bottom.has-mnemonic {
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+  grid-template-areas: "actions votes answer";
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+}
+.study-quiz.layout-right .study-word-bottom.has-mnemonic {
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  grid-template-areas: "actions answer votes";
+}
+.study-word-actions {
+  grid-area: actions;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.study-word-actions:empty {
+  display: none;
+}
+.study-word-actions > button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #8599b5;
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .study-quiz .study-word-bottom.has-mnemonic {
+    gap: 6px;
+  }
+  .study-word-bottom .dp-answer {
+    text-wrap: pretty;
+  }
+  .study-word-actions > button {
+    width: 34px;
+    height: 34px;
+    border-color: var(--line, #e5e9f2);
+  }
+}
+@media (min-width: 350px) and (max-width: 760px) {
+  .study-word-actions {
+    flex-direction: row;
+  }
+}
 .study-word-row .study-manual-toggle:hover{color:#b76a78;background:#fcf4f5;border-color:#efdce0}
 .study-word-row .study-manual-toggle[aria-pressed=true]{color:#b76a78;background:#faecef;border-color:#e9c8ce}
 .study-word-row .study-manual-toggle:focus-visible{outline:2px solid #b76a78;outline-offset:2px}
 :root[data-preview-theme=dark] .study-word-row .study-manual-toggle:hover{color:#e6acb7;background:#38272d;border-color:#68404a}
 :root[data-preview-theme=dark] .study-word-row .study-manual-toggle[aria-pressed=true]{color:#e6acb7;background:#432b32;border-color:#7a4853}
 @media(max-width:479px){.np-mistake-review .dp-word-list{padding-left:12px}}
-@media(min-width:480px){.study-word-actions{top:41px;left:-1px}}
 .dp-page-heading.inner:has(>.word-topic-switch){position:relative}
 .dp-page-heading.inner>.word-topic-switch{position:absolute;right:0;top:24px;z-index:2;flex:none}
 .dp-page-heading.inner:has(>.dp-button.icon-only)>.word-topic-switch{top:42px}

@@ -31,7 +31,7 @@ export async function handleDictionary(request, cors = {}, fetcher = fetch, cont
     const options = {
       fetcher,
       signal: request.signal,
-      headers: {'User-Agent': 'FranLumiDictionary/1.0 (https://franlumi.pages.dev/)'},
+      headers: {'User-Agent': 'FranLumiDictionary/1.0 (https://franlumi.loc.cc/)'},
     };
     const result = source === 'en' ? await fetchWiktionary(term, options) : await fetchWiktionaryPage(term, source, options);
     if (result.status === 429) return withCors(json({error: '在线查词暂时限流，请稍后再试。'}, 429));

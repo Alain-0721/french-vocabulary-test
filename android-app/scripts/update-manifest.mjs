@@ -9,6 +9,6 @@ copyFileSync(apk,compatibleApk);
 const manifest={schema:1,packageId:config.packageId,versionName:config.appVersion,versionCode:config.appVersionCode,
  apkUrl:`https://github.com/Alain-0721/french-vocabulary-test/releases/download/v${config.appVersion}/Franmotest-${config.appVersion}-Android.apk`,
  sha256:createHash('sha256').update(readFileSync(apk)).digest('hex'),size:statSync(apk).size,
- notes:`FranLumi ${config.appVersion} 新增查找空间，支持法汉维基词典、变位全览、阅读点词和生词本。改进省音和短语检索，以及深色界面和学习记录同步。`};
+ notes:`FranLumi ${config.appVersion} 修复课本过关、每日检测和易错复习中助记按钮遮挡中文释义的问题。网站和 App 已切换至 franlumi.loc.cc。`};
 writeFileSync(new URL('../../website/public/android-update.json',import.meta.url),JSON.stringify(manifest,null,2)+'\n');
 console.log(`Android update metadata ready: ${manifest.versionName}, build ${manifest.versionCode}`);

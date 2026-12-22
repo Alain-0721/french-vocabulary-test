@@ -1,6 +1,6 @@
 {
   "name": "edito-b1-atelier",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -25,7 +25,7 @@
     "test:critical": "node scripts/test-cloud-pull.mjs && node scripts/test-growth-retention.mjs && node scripts/test-release-files.mjs",
     "check:release": "node scripts/release-files.mjs",
     "test:recovery": "node scripts/test-password-recovery.mjs && node scripts/test-supabase-account.mjs",
-    "test:cloudflare": "node scripts/test-cloudflare.mjs && node scripts/test-supabase-account.mjs && node scripts/test-migration-local.mjs",
+    "test:cloudflare": "node scripts/test-cloudflare.mjs && node scripts/test-supabase-account.mjs && node scripts/test-migration-local.mjs && node scripts/test-site-migration.mjs",
     "test:release": "node scripts/test-release-files.mjs",
     "test:optimizations": "node scripts/test-frontend-optimizations.mjs"
   },

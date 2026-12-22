@@ -23,6 +23,7 @@ import {
 import {DEFAULT_SPACE_AUDIO, normalizeSpaceAudioSettings} from '../space-transition.js';
 import {playSpaceTransitionAudio} from '../space-transition-audio.js';
 import {ensureAllBuiltinBooksLoaded, getLoadedBuiltinCount} from '../data/book-loader.js';
+import {legacySite, primarySite} from '../site-migration.js';
 
 export function SharedSettings({
   state,
@@ -170,6 +171,12 @@ export function SharedSettings({
           </button>
         </div>
         <small>导入前先核对范围，再确认恢复。兼容原词汇备份与语法预览备份。</small>
+        {production && location.origin === primarySite && (
+          <small>旧站的游客记录保存在原浏览器中。<a href={legacySite + '/?backup=1#/settings'} target="_blank" rel="noopener noreferrer">打开旧站导出完整备份</a></small>
+        )}
+        {production && location.origin === legacySite && (
+          <small>保存完整备份后，<a href={primarySite + '/#/settings'}>前往新站导入学习记录</a>。已同步的记录可直接登录原账号读取。</small>
+        )}
       </section>
 
       <section className="gl-settings-panel">

@@ -39,7 +39,7 @@ import {useFollowQuizWords} from './quiz-scroll.js';
 import {useStudyKeyboard} from './useStudyKeyboard.js';
 
 export const PRODUCTION =
-  import.meta.env?.VITE_SITE_URL?.replace(/\/$/, '') || 'https://franlumi.pages.dev';
+  import.meta.env?.VITE_SITE_URL?.replace(/\/$/, '') || 'https://franlumi.loc.cc';
 
 const short = p => p?.replace(/^U(\d+)P(\d+)$/, 'U$1 · P$2') || '';
 

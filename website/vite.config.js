@@ -87,7 +87,7 @@ export default defineConfig(({mode, command}) => {
     define: {
       'import.meta.env.VITE_NATIVE_APP': JSON.stringify(mode === 'android' || grammarPreview ? 'true' : 'false'),
     },
-    plugins: [react(), localDictionaryApi(), ...(cloudflare ? [pwaBuild(), cloudflareBuild()] : []), releaseFilesGuard()],
+    plugins: [react(), localDictionaryApi(), ...(cloudflare ? [pwaBuild(), cloudflareBuild(env.VITE_SITE_URL)] : []), releaseFilesGuard()],
     build: {
       chunkSizeWarningLimit: 900,
       ...(grammarPreview

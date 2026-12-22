@@ -1,16 +1,16 @@
 # FranLumi · 法语之光
 
-**FranLumi 2.2.0** 是法语学习系统。顶栏提供 **查找、单词、语法** 三个空间，并记住上次入口。网页版、离线 PWA 和 Android App 共用学习内容，登录后可同步学习记录和生词本。仓库另含 **1.0.8** 版 ChatGPT 词汇插件源码、三个 skill、HTML 卡片和 MCP 服务。
+**FranLumi 2.2.1** 是法语学习系统。顶栏提供 **查找、单词、语法** 三个空间，并记住上次入口。网页版、离线 PWA 和 Android App 共用学习内容，登录后可同步学习记录和生词本。仓库另含 **1.0.8** 版 ChatGPT 词汇插件源码、三个 skill、HTML 卡片和 MCP 服务。
 
 ## 在线学习网站
 
-**[打开学习网站](https://franlumi.pages.dev/)**
+**[打开学习网站](https://franlumi.loc.cc/)**
 
-https://franlumi.pages.dev/
+https://franlumi.loc.cc/
 
-[语法使用教程](https://franlumi.pages.dev/#/grammar/about) · [单词使用教程](https://franlumi.pages.dev/#/words/about) · [词库生成与导入教程](website/AI词库生成与导入教程.md) · [下载与安装](https://github.com/Alain-0721/french-vocabulary-test/releases)
+[语法使用教程](https://franlumi.loc.cc/#/grammar/about) · [单词使用教程](https://franlumi.loc.cc/#/words/about) · [词库生成与导入教程](website/AI词库生成与导入教程.md) · [下载与安装](https://github.com/Alain-0721/french-vocabulary-test/releases)
 
-**[下载 FranLumi 2.2.0 安卓 APK](https://github.com/Alain-0721/french-vocabulary-test/releases/download/v2.2.0/FranLumi-2.2.0-Android.apk)** · [安卓安装说明](android-app/INSTALL.md)。支持 Android 6.0 及以上，内置四本课本词库、离线词典和语法内容。旧版 App 用户可以检查更新并覆盖安装。账号登录与云同步需要联网。
+**[下载 FranLumi 2.2.1 安卓 APK](https://github.com/Alain-0721/french-vocabulary-test/releases/download/v2.2.1/FranLumi-2.2.1-Android.apk)** · [安卓安装说明](android-app/INSTALL.md)。支持 Android 6.0 及以上，内置四本课本词库、离线词典和语法内容。旧版 App 用户可以检查更新并覆盖安装。账号登录与云同步需要联网。
 
 **2.1.7 更新**：学习记录新增“成长之路”，以每日、每周、每月、累计曲线展示达标与复习情况；新增主动错题本和“已巩固”管理。课本过关、每日检测、易错复习统一提供“翻译 / 题目”切换，题目支持选择、判断和双向检测。成长达标需至少 3 个不同轮次、最近 5 次错误率严格低于 30%，且最近一次答对。
 
